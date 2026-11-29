@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-symbols" content="">
+<title>주간 시황 — 황젠슨 복귀발 안도 랠리, 그러나 뜨거운 PCE가 남긴 숙제</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌏</text></svg>">
+<style>
+:root {
+  --page: #f9f9f7; --card: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e;
+  --muted: #898781; --grid: #e1e0d9; --axis: #c3c2b7; --accent: #2a78d6;
+  --hot: #d03b3b; --hot-bg: rgba(208,59,59,0.09);
+  --border: rgba(11,11,11,0.10); --tip-bg: rgba(252,252,251,0.97);
+  --up: #d03b3b; --down: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d0d0d; --card: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7;
+    --muted: #898781; --grid: #2c2c2a; --axis: #383835; --accent: #3987e5;
+    --hot: #e66767; --hot-bg: rgba(230,103,103,0.13);
+    --border: rgba(255,255,255,0.10); --tip-bg: rgba(26,26,25,0.97);
+    --up: #e66767; --down: #3987e5;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 40px 22px 64px; }
+.eyebrow { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+header h1 { font-size: 27px; line-height: 1.3; margin: 8px 0 10px; letter-spacing: -0.01em; }
+header .sub { color: var(--ink-2); font-size: 14.5px; margin: 0; }
+header .stamp { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums; border: 1px solid var(--border); border-radius: 99px; padding: 3px 12px; }
+section { margin-top: 52px; }
+h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center;
+  gap: 11px; margin: 0 0 4px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+h2 .idx { background: var(--accent); color: #fff; width: 28px; height: 28px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex: none; }
+h2 .h2-chip { margin-left: auto; }
+.lead { color: var(--ink-2); font-size: 13.5px; margin: 14px 0 16px; }
+.grid { display: grid; gap: 12px; }
+.tiles { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-top: 18px; }
+.tile { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px 17px 13px; }
+.tile.lead-tile { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile .lbl { font-size: 11.5px; color: var(--muted); }
+.tile .val { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .val small { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.tile .val.up { color: var(--up); } .tile .val.down { color: var(--down); }
+.tile .delta { font-size: 11.5px; color: var(--ink-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .delta.up { color: var(--up); font-weight: 600; } .tile .delta.down { color: var(--down); font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 4px; background: var(--hot-bg); color: var(--hot);
+  font-size: 11px; font-weight: 650; border-radius: 99px; padding: 2px 10px; }
+.chip.cool { background: rgba(42,120,214,0.10); color: var(--accent); }
+.chip.under { background: rgba(42,120,214,0.12); color: var(--down); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px 16px; }
+.card + .card { margin-top: 14px; }
+.card h3 { margin: 0 0 8px; font-size: 15px; }
+.prose p { margin: 0 0 12px; color: var(--ink-2); font-size: 14px; }
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { color: var(--ink); }
+.up { color: var(--up); font-weight: 600; }
+.down { color: var(--down); font-weight: 600; }
+.note { border-left: 3px solid var(--hot); background: var(--hot-bg); border-radius: 0 8px 8px 0;
+  padding: 10px 14px; font-size: 12.5px; color: var(--ink-2); margin: 0 0 16px; }
+.note strong { color: var(--hot); }
+.note.cool { border-left-color: var(--accent); background: rgba(42,120,214,0.08); }
+.note.cool strong { color: var(--accent); }
+.note.tldr .tldr-h { display:block; margin-bottom:7px; }
+.note.tldr .tldr-item { display:block; margin-top:7px; text-indent:-1.15em; padding-left:1.15em; }
+.note.tldr .tldr-item:first-of-type { margin-top:0; }
+.en-abstract { margin: 14px 0 0; border: 1px solid var(--border); border-radius: 10px; background: var(--card); padding: 0 16px; }
+.en-abstract > summary { cursor: pointer; padding: 12px 0; font-size: 13px; font-weight: 650; color: var(--ink-2); list-style: none; }
+.en-abstract > summary::-webkit-details-marker { display: none; }
+.en-abstract > summary::before { content: "▸ "; color: var(--accent); }
+.en-abstract[open] > summary::before { content: "▾ "; }
+.en-abstract .en-body { padding: 0 0 14px; font-size: 13px; color: var(--ink-2); line-height: 1.7; }
+.tbl-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11.5px; letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--axis); padding: 7px 10px; white-space: nowrap; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td { border-bottom: 1px solid var(--grid); padding: 8px 10px; font-variant-numeric: tabular-nums; color: var(--ink-2); vertical-align: top; }
+td strong { color: var(--ink); font-weight: 650; }
+.evd { display: inline-block; line-height: 1; vertical-align: baseline; }
+.evd > button { all: unset; cursor: pointer; font-size: 10px; font-weight: 700; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 99px; padding: 1px 6px; line-height: 1.4;
+  background: rgba(42,120,214,0.08); white-space: nowrap; }
+.evd > button:hover, .evd.on > button { background: var(--accent); color: #fff; }
+.evd-pop { display: none; position: fixed; z-index: 30; width: min(340px, calc(100vw - 24px));
+  background: var(--tip-bg); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18); padding: 12px 14px; font-size: 12.5px; line-height: 1.6;
+  text-align: left; font-weight: 400; }
+.evd.on .evd-pop { display: block; }
+.evd-pop .evd-src { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.evd-pop .evd-sum { display: block; color: var(--ink-2); margin-bottom: 8px; }
+.evd-pop .evd-sum strong { color: var(--ink); }
+.evd-pop a { color: var(--accent); font-weight: 650; font-size: 12px; text-decoration: none; }
+.evd-pop .evd-nolink { font-size: 11px; color: var(--muted); }
+.tl { list-style: none; margin: 18px 0 0; padding: 0; }
+.tl li { position: relative; padding: 0 0 16px 20px; border-left: 2px solid var(--grid); }
+.tl li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.tl li::before { content: ""; position: absolute; left: -6px; top: 4px; width: 10px; height: 10px;
+  border-radius: 99px; background: var(--accent); }
+.tl .tl-day { font-size: 11.5px; font-weight: 700; color: var(--ink); letter-spacing: 0.02em; }
+.tl .tl-body { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+footer { color: var(--muted); font-size: 12px; line-height: 1.7; border-top: 1px solid var(--grid); padding-top: 18px; margin-top: 48px; }
+footer a { color: var(--accent); text-decoration: none; }
+footer .srclist span { display: block; margin-bottom: 3px; }
+</style>
+<link rel="canonical" href="https://report.devindgkim.net/reports/2026-11-30-weekly-wrap-2026-11-30.html">
+<meta property="og:title" content="주간 시황 — 황젠슨 복귀발 안도 랠리, 그러나 뜨거운 PCE가 남긴 숙제">
+<meta property="og:description" content="엔비디아 황젠슨 CEO 복귀로 뉴욕이 4월 이후 최고의 한 주를 냈으나 뜨거운 10월 PCE로 11월은 여전히 적자, 한국은 극단적 변동성 끝 KOSPI 주간 플러스·KOSDAQ 급등 마감.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI AGENT RESEARCH">
+<meta property="og:url" content="https://report.devindgkim.net/reports/2026-11-30-weekly-wrap-2026-11-30.html">
+<meta name="description" content="엔비디아 황젠슨 CEO 복귀로 뉴욕이 4월 이후 최고의 한 주를 냈으나 뜨거운 10월 PCE로 11월은 여전히 적자, 한국은 극단적 변동성 끝 KOSPI 주간 플러스·KOSDAQ 급등 마감.">
+<meta property="og:image" content="https://report.devindgkim.net/og/2026-11-30-weekly-wrap-2026-11-30.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+<div class="report-home" style="margin:0 0 -8px;"><a href="/" aria-label="홈으로" title="홈으로" style="color:var(--accent);display:inline-flex;padding:2px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></a></div>
+
+<header>
+  <div class="eyebrow">개인용 투자 리서치 · 주간 시황 정리 (Weekly Wrap)</div>
+  <h1>주간 시황 — 황젠슨 복귀발 안도 랠리, 그러나 뜨거운 PCE가 남긴 <span class="down">숙제</span></h1>
+  <p class="sub">2026년 11월 30일(월) 국내 장 시작 전 기준 · 지난 한 주(11/23 월~11/27 금) 정리. 뉴욕은 <strong>월요일 엔비디아 황젠슨 CEO 복귀</strong>를 방아쇠로 한 주 <strong class="up">S&amp;P500 +5.6%·나스닥 +6.7%</strong>의 급반등을 냈다 — 4월 이후 최고의 한 주였다. 그러나 수요일 <strong>뜨거운 10월 PCE(근원 3년 최고)</strong>가 랠리를 한 차례 꺾었고, 11월 전체로는 <strong class="down">S&amp;P −3.7%</strong>로 여전히 마이너스다. 한국은 월·수 폭락과 금요일 급등이 뒤엉킨 <strong>극단적 변동성</strong> 끝에 KOSPI 주간 <span class="up">+0.94%</span>, KOSDAQ <span class="up">+9.81%</span>로 마감했다. <strong>정보용이며 매매 권유가 아니다.</strong></p>
+  <span class="stamp nx-pubstamp">📝 작성·발간 2026-11-30 06:00 KST · 월요일 주간 정리 슬롯</span>
+</header>
+
+<div class="note cool" style="margin-top:20px">
+  <strong>매크로 스냅샷 (2026-11-30 오전).</strong> 원/달러 <strong>1,342.7원</strong>(11/27 ECOS · 전일 1,343.9 → 원화 소폭 강세) · 미 국채 10년물 <strong>4.85%</strong>(11/25 FRED) · 한국 기준금리 <strong>3.25%</strong> · 달러지수 123.60(11/20 FRED). 간밤까지 위험선호는 되살아났으나, 금리·인플레 부담은 여전히 상단에 머문다.</div>
+
+<section>
+  <h2><span class="idx">1</span>한 주 한눈에 <span class="chip h2-chip">안도 랠리 · 월간은 여전히 적자</span></h2>
+  <p class="lead">주간 등락은 공개 마감 보도, 금리·환율은 미 FRED·한국은행 ECOS, 국내 지수는 KRX 기준. 등락 색은 국내 관례(상승 <span class="up">빨강</span>·하락 <span class="down">파랑</span>)를 따른다. 미국은 11/26(목) 추수감사절 휴장, 11/27(금) 반일 거래였다.</p>
+  <div class="grid tiles">
+    <div class="tile lead-tile"><div class="lbl">지난 한 주 (11/23~11/27)</div><div class="val up">안도 랠리</div><div class="delta">엔비디아 CEO 복귀가 방아쇠 · 그러나 뜨거운 PCE가 제동</div></div>
+    <div class="tile"><div class="lbl">S&amp;P 500</div><div class="val up">7,297.49</div><div class="delta up">▲ 주간 +5.6% · 2025년 4월 이후 최고</div></div>
+    <div class="tile"><div class="lbl">나스닥 종합</div><div class="val up">24,129.50</div><div class="delta up">▲ 주간 +6.7% · 반도체지수 +9.3%</div></div>
+    <div class="tile"><div class="lbl">KOSPI</div><div class="val up">4,915.68</div><div class="delta up">▲ 주간 +0.94% · 금요일 +4.34%</div></div>
+    <div class="tile"><div class="lbl">KOSDAQ</div><div class="val up">708.99</div><div class="delta up">▲ 주간 +9.81% · 뚜렷한 아웃퍼폼</div></div>
+    <div class="tile"><div class="lbl">원/달러</div><div class="val">1,342.7원</div><div class="delta">11/27 ECOS · 원화 소폭 강세</div></div>
+  </div>
+  <div class="note cool tldr" style="margin-top:16px">
+    <strong class="tldr-h">세 줄 요약</strong>
+    <div class="tldr-item">① 월요일 <strong>엔비디아 황젠슨 CEO 복귀</strong>로 주가가 하루 <span class="up">+31.5%</span> 폭등, S&amp;P <span class="up">+4.6%</span>·나스닥 <span class="up">+6.5%</span>로 2025년 4월 이후 최고의 하루를 연출하며 한 주 안도 랠리의 방아쇠가 됐다.<span class="evd"><button type="button" aria-expanded="false">근거1</button><span class="evd-pop"><span class="evd-src">엔비디아 황젠슨 복귀 · Yahoo Finance / Al Jazeera (2026-11-23)</span><span class="evd-sum">엔비디아 이사회가 <strong>황젠슨을 CEO로 복귀</strong>시키자 주가가 <strong>약 +31%</strong> 급등, 장중 시총 1조 달러 이상 회복. S&amp;P 500 +4.6%·나스닥 +6.5%·다우 +1,500p 이상으로 2025년 4월 이후 최고의 하루.</span><a href="https://finance.yahoo.com/markets/live/stock-market-today-monday-november-23-dow-sp-500-nasdaq-surge-after-nvidia-reinstates-jensen-huang-182039397.html" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></div>
+    <div class="tldr-item">② 그러나 수요일 <strong>10월 PCE가 헤드라인 <span class="down">3.8%</span>·근원 <span class="down">3.3%</span>(3년 최고)</strong>로 뜨겁게 나오며 랠리를 한 차례 꺾었고, 엔비디아 신용등급 관찰·오라클 CDS 급등이 겹치며 중반 변동성이 커졌다.</div>
+    <div class="tldr-item">③ 한국은 월(−3.31%)·수(−6.16%) 급락 뒤 금요일 <strong>+4.34% 급반등</strong>으로 주간 플러스 전환 — 정부 10조 원 증시안정펀드 확대 기대와 외국인·기관 매수가 반전의 동력이었다.<span class="evd"><button type="button" aria-expanded="false">근거2</button><span class="evd-pop"><span class="evd-src">KOSPI 주간 회복 · KED Global / BusinessToday (2026-11-27)</span><span class="evd-sum">KOSPI는 전주 −7.95% 급락 뒤 이번 주 <strong>+0.94%</strong> 회복. 금요일 <strong>+4.34%</strong> 급등은 <strong>10조 원 증시안정펀드 확대 기대</strong>와 외국인·기관 공격적 매수가 견인. 기술주 반등·정책 기대가 AI 밸류 우려를 상쇄.</span><a href="https://www.kedglobal.com/korean-stock-market/newsView/ked202611270007" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></div>
+  </div>
+  <details class="en-abstract">
+    <summary>English summary</summary>
+    <div class="en-body">
+      U.S. equities staged their best week since April 2025 (S&amp;P 500 +5.6% to 7,297.49, Nasdaq +6.7% to 24,129.50, Dow +5.5%), triggered by Nvidia's +31.5% Monday surge after the board reinstated Jensen Huang as CEO; the chip index gained 9.3% and the VIX collapsed from 35.89 to 23.81. The rally stalled midweek on a hot October PCE print (headline 3.8%, core 3.3% — a three-year high) plus credit-watch headlines on Nvidia and record Oracle CDS spreads, then firmed on Black Friday's half-session (S&amp;P +1.6%). Even so, the S&amp;P is still down 3.7% for November, its worst November since 2008. In Korea, KOSPI whipsawed — down 3.31% Monday and 6.16% Wednesday before a +4.34% Friday — to finish the week +0.94% at 4,915.68, while KOSDAQ outperformed sharply at +9.81%; policy hopes (a possible expansion of the 10-trillion-won stabilization fund) and foreign/institutional buying drove the Friday reversal. The week ahead centers on the Dec. 4 U.S. jobs report and the Dec. 8–9 FOMC. Figures follow the Korean original.
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2><span class="idx">2</span>주간 지수·섹터 요약 — 급반등, 그러나 11월은 적자</h2>
+  <p class="lead">지수는 주간 전체 등락 기준. 강한 한 주였지만 10월 말~11월 초 낙폭이 깊었던 탓에 <strong>월간으로는 여전히 마이너스</strong>다 — 로이터는 S&amp;P·나스닥이 <strong>2008년 이후 최악의 11월</strong> 궤도에 있다고 전했다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>지수 / 지표</th><th class="num">종가(11/27)</th><th class="num">주간 등락</th><th>메모</th></tr></thead>
+    <tbody>
+      <tr><td><strong>S&amp;P 500</strong></td><td class="num">7,297.49</td><td class="num"><span class="up">+5.6%</span></td><td>2025년 4월 이후 최고의 한 주 · 11월 −3.7%</td></tr>
+      <tr><td><strong>나스닥 종합</strong></td><td class="num">24,129.50</td><td class="num"><span class="up">+6.7%</span></td><td>빅테크·AI 주도 · 11월 −5.1%</td></tr>
+      <tr><td><strong>다우 산업</strong></td><td class="num">50,774.94</td><td class="num"><span class="up">+5.5%</span></td><td>월요일 +1,500p 이상</td></tr>
+      <tr><td>러셀 2000 (소형주)</td><td class="num">2,750.30</td><td class="num"><span class="up">+6.5%</span></td><td>위험선호 회복에 광범위 참여</td></tr>
+      <tr><td>필라델피아 반도체(SOX)</td><td class="num">—</td><td class="num"><span class="up">+9.3%</span></td><td>엔비디아發 · 금요일만 +4.69%<span class="evd"><button type="button" aria-expanded="false">근거3</button><span class="evd-pop"><span class="evd-src">주간 지수·반도체 · CEO Economy / VLSI (2026-11-27)</span><span class="evd-sum">반도체지수 주간 <strong>+9.3%</strong>, 금요일 SOX <strong>+4.69%</strong>. VIX는 35.89→<strong>23.81</strong>로 급락. 다만 S&amp;P는 주간 +5.6%에도 11월 −3.7%로, 로이터는 <strong>2008년 이후 최악의 11월</strong> 궤도라고 지적.</span><a href="https://ceoeconomy.com/article/sp500-best-week-since-april-2025-november-still-down" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>KOSPI</strong></td><td class="num">4,915.68</td><td class="num"><span class="up">+0.94%</span></td><td>전주 −7.95% 뒤 회복 · 금 +4.34%</td></tr>
+      <tr><td><strong>KOSDAQ</strong></td><td class="num">708.99</td><td class="num"><span class="up">+9.81%</span></td><td>중소형·성장주 뚜렷한 아웃퍼폼</td></tr>
+      <tr><td>10월 PCE (헤드라인/근원, YoY)</td><td class="num"><span class="down">3.8% / 3.3%</span></td><td class="num">근원 3년 최고</td><td>디스인플레 정체 신호<span class="evd"><button type="button" aria-expanded="false">근거4</button><span class="evd-pop"><span class="evd-src">10월 PCE · stockanalysis / Marketplace (2026-11-25)</span><span class="evd-sum">10월 PCE 헤드라인 <strong>3.8%</strong>(9월 3.6%에서 상승), 근원 <strong>3.3%</strong>로 예상(3.2%)을 상회하며 <strong>3년 최고</strong>. 12월 9일 FOMC 전 마지막 주요 인플레 지표로, 금리 경로 논쟁을 다시 키웠다(매체별 해석 엇갈림).</span><a href="https://stockanalysis.com/news/us-pce-inflation-october-2026/" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td>미 국채 10년물</td><td class="num">4.85%</td><td class="num">—</td><td>11/25 FRED · 인플레 부담 상단</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note" style="margin-top:14px">
+    <strong>데이터 정직성.</strong> 주간 지수 등락은 공개 마감 보도 기준이며 다수 매체가 일치했다. 10월 PCE는 매체별로 <strong>헤드라인 3.8%·근원 3.3%</strong> 보도가 다수였으나 일부 매체는 다른 측정치를 인용해 숫자가 엇갈렸다 — 본문은 <strong>다수가 일치한 YoY 기준</strong>만 표기하고, 불명확한 개별 수치는 지어내지 않았다. SOX 레벨 종가는 매체 간 수치가 달라 등락률만 표기했다.
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">3</span>한 주의 사건 타임라인 <span class="chip cool h2-chip">월→금</span></h2>
+  <p class="lead">요일별 핵심 이벤트. 미국은 11/26(목) 추수감사절 휴장, 11/27(금) 반일 거래. 한국은 평일 정상 거래로, 미국과 하루 시차를 두고 반응했다.</p>
+  <ul class="tl">
+    <li>
+      <div class="tl-day">11/23 (월) — 엔비디아 CEO 복귀, 월가 폭등</div>
+      <div class="tl-body">엔비디아 이사회가 <strong>황젠슨을 CEO로 복귀</strong>시키자 주가 <span class="up">+31.5%</span> 폭등(2003년 5월 이후 최고의 하루), S&amp;P <span class="up">+4.6%</span>·나스닥 <span class="up">+6.5%</span>·다우 +1,500p 이상. 반면 한국은 같은 날 AI 밸류 우려·미 반도체 수출규제 경계로 <strong>KOSPI <span class="down">−3.31%</span></strong>(4,708.54)로 먼저 밀렸다.</div>
+    </li>
+    <li>
+      <div class="tl-day">11/24 (화) — 랠리 소화</div>
+      <div class="tl-body">월요일 급등을 소화하며 뉴욕은 숨 고르기. 시장의 시선은 수요일 PCE·GDP로 이동했다.</div>
+    </li>
+    <li>
+      <div class="tl-day">11/25 (수) — 뜨거운 PCE가 랠리에 제동</div>
+      <div class="tl-body"><strong>10월 PCE 헤드라인 <span class="down">3.8%</span>·근원 <span class="down">3.3%</span>(3년 최고)</strong> + Q3 GDP 상향. 엔비디아 신용등급 관찰·오라클 CDS 사상 최고 스프레드가 겹치며 위험자산이 흔들렸다. 한국은 월가 기술주 약세 전이로 <strong>KOSPI <span class="down">−6.16%</span></strong>(4,697.51)로 재차 급락.</div>
+    </li>
+    <li>
+      <div class="tl-day">11/26 (목) — 미 추수감사절 휴장</div>
+      <div class="tl-body">미국 증시 휴장. 한국은 거래했으나 방향성은 제한적.</div>
+    </li>
+    <li>
+      <div class="tl-day">11/27 (금) — 블랙프라이데이 반일장, 양국 급반등</div>
+      <div class="tl-body">반일 거래에서 <strong>S&amp;P <span class="up">+1.6%</span></strong>·SOX <span class="up">+4.69%</span>. 한국은 <strong>KOSPI <span class="up">+4.34%</span></strong>(4,915.68)로 주간 플러스 전환 — <strong>증시안정펀드 10조 원 확대 기대</strong>와 외국인·기관 매수. 삼성전자 <span class="up">+4.55%</span>·SK하이닉스 <span class="up">+5.41%</span> 반등.<span class="evd"><button type="button" aria-expanded="false">근거5</button><span class="evd-pop"><span class="evd-src">KR 금요일 급반등 · VLSI / Seoul Economic Daily (2026-11-27)</span><span class="evd-sum">금요일 KOSPI <strong>+4.34%</strong>·KOSDAQ <strong>+8.13%</strong>. 삼성전자 <strong>+4.55%</strong>·SK하이닉스 <strong>+5.41%</strong>, 미 SOX +4.69% 동조. 저가 매수와 정책 기대가 반등을 견인.</span><a href="https://www.vlsi.kr/en/daily-silicon-2026-11-28-en/" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></div>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="idx">4</span>승자와 패자 — 테마·섹터</h2>
+  <p class="lead">한 주를 관통한 축은 ① <strong>AI·반도체 리바운드</strong>(엔비디아 복귀) ② <strong>인플레 재부각</strong>(뜨거운 PCE) ③ <strong>한국 정책 기대</strong>(증시안정펀드)였다. 같은 섹터 안에서도 자금이 갈렸다.</p>
+  <div class="grid tiles">
+    <div class="tile"><div class="lbl">승자 ①</div><div class="val up">AI·반도체</div><div class="delta up">엔비디아 +31.5% · SOX 주간 +9.3%</div></div>
+    <div class="tile"><div class="lbl">승자 ②</div><div class="val up">KOSDAQ 성장주</div><div class="delta up">주간 +9.81% · 중소형 뚜렷한 반등</div></div>
+    <div class="tile"><div class="lbl">승자 ③</div><div class="val up">위험선호 복귀</div><div class="delta up">러셀2000 +6.5% · VIX 35.9→23.8</div></div>
+    <div class="tile"><div class="lbl">부담 ①</div><div class="val down">11월 월간</div><div class="delta down">S&amp;P −3.7% · 2008년 이후 최악의 11월</div></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>승자 — AI·반도체, 그리고 한국 중소형주.</strong> 주의 서사는 전적으로 <strong>엔비디아</strong>였다. CEO 복귀가 심리를 되돌리며 반도체지수가 주간 <span class="up">+9.3%</span> 뛰었고, 이 온기는 금요일 <strong>삼성전자·SK하이닉스</strong>와 <strong>KOSDAQ(주간 <span class="up">+9.81%</span>)</strong>로 전이됐다. VIX가 35.89→23.81로 꺾이며 위험선호가 폭넓게 복원됐다.</p>
+      <p><strong>한국 수급의 균열.</strong> 다만 금요일 반등 와중에도 외국인 수급은 섹터별로 갈렸다 — 매체 보도에 따르면 외국인은 <strong>반도체(칩)에서 빠져나와 항공·CJ·지방은행</strong> 등으로 자금을 옮겼다.<span class="evd"><button type="button" aria-expanded="false">근거6</button><span class="evd-pop"><span class="evd-src">외국인 섹터 로테이션 · Seoul Economic Daily (2026-11-29)</span><span class="evd-sum">주 후반 외국인은 <strong>반도체 비중을 줄이고 항공·CJ·지방은행</strong> 등으로 순매수를 옮겼다는 보도. 지수 반등이 반도체 단독이 아니라 저평가·내수·경기민감으로 분산됐음을 시사.</span><a href="https://en.sedaily.com/market/2026/11/29/foreign-investors-exit-chips-buy-airlines-cj-and-regional" target="_blank" rel="noopener">원문 보기 ↗</a></span></span> 지수 반등이 반도체 한 축에만 기댄 것은 아니라는 신호다.</p>
+      <p><strong>패자 — 디스인플레 서사와 11월 성적표.</strong> 가장 큰 패자는 특정 섹터가 아니라 <strong>"인플레는 잡혔다"는 서사</strong>였다. 10월 근원 PCE가 <span class="down">3.3%</span>로 3년 최고를 찍으며 금리 인하 기대의 발목을 잡았고, 강한 한 주에도 S&amp;P는 11월 <span class="down">−3.7%</span>·나스닥 <span class="down">−5.1%</span>로 월간 적자를 벗어나지 못했다. 안도 랠리가 <strong>추세 전환인지 베어마켓 반등인지</strong>는 아직 확인되지 않았다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">5</span>다음 주 관전 포인트 <span class="chip h2-chip">고용·FOMC 길목</span></h2>
+  <p class="lead">다음 주(12/1~12/5)는 <strong>고용 데이터가 줄줄이</strong> 나오고, 그 다음 주 <strong>12/8~9 FOMC</strong>로 이어지는 길목이다. 뜨거운 PCE 뒤라 "12월 인하냐 동결이냐"를 가를 지표가 쏟아진다 — 매체별로 인하·동결 전망이 엇갈리는 만큼, 숫자 자체가 방향을 정한다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>일정</th><th>이벤트</th><th>컨센서스</th><th>관전 포인트</th></tr></thead>
+    <tbody>
+      <tr><td><strong>12/1 (화)</strong></td><td>ISM 제조업 PMI · JOLTS 구인</td><td class="num">55.0 · 745만</td><td>제조업 확장 여부·노동수요 둔화</td></tr>
+      <tr><td><strong>12/2 (수)</strong></td><td>ADP 민간고용</td><td class="num">+8만</td><td>고용 둔화 폭의 선행 신호</td></tr>
+      <tr><td><strong>12/3 (목)</strong></td><td>신규 실업수당 · ISM 서비스</td><td class="num">19.3만 · 54.5</td><td>서비스 경기·해고 추세</td></tr>
+      <tr><td><strong>12/4 (금)</strong></td><td><strong>11월 고용보고서(비농업)</strong></td><td class="num">약 +9만</td><td>전월 16.5만→둔화 예상 · 주의 하이라이트<span class="evd"><button type="button" aria-expanded="false">근거7</button><span class="evd-pop"><span class="evd-src">다음 주 일정 · mlq.ai / fxempire (2026-11)</span><span class="evd-sum">12/4 <strong>11월 고용보고서</strong>가 주의 핵심. 컨센서스는 신규고용 약 <strong>+9만</strong>(전월 약 16.5만에서 둔화). 12/1 ISM 제조업·JOLTS, 12/3 ISM 서비스도 예정. 모두 <strong>12/8~9 FOMC</strong> 전 마지막 고용·경기 지표.</span><a href="https://www.fxempire.com/forecasts/article/the-week-ahead-jobs-report-tests-sp-500-index-rebound-1648021" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>12/8~9</strong></td><td>FOMC (그 다음 주)</td><td class="num">인하 vs 동결</td><td>뜨거운 PCE로 전망 엇갈림 — 지표가 좌우</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>국내 관점 체크포인트.</strong> ① <strong>증시안정펀드 10조 원 확대</strong>가 실제 집행·구체화되는지(금요일 반등의 핵심 동력) ② 엔비디아發 반도체 온기가 삼성전자·SK하이닉스의 <strong>반등 지속</strong>으로 이어지는지, 아니면 외국인이 칩에서 계속 빠져나가는지 ③ 미 고용·FOMC 길목에서 <strong>원/달러(현재 1,342원대)</strong>와 외국인 수급 방향 ④ 11월 월간 적자를 12월 초에 만회하는지 — 안도 랠리가 추세로 굳는지의 1차 시험대다.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:16px">
+    <strong>주의.</strong> 본 브리핑은 월요일 국내 장 시작 전 조회 기준으로 지난 한 주 미국·한국 증시와 매크로를 정리한 것이다. 주간 등락은 공개 마감 보도에 기반하며, 매체별로 방향이 엇갈린 개별 종목 수치는 제외했다. 특정 종목의 매수·매도를 권유하지 않는다.
+  </div>
+</section>
+
+<footer>
+  <strong>출처 — 본문의 근거N 팝업과 번호가 같다.</strong>
+  <div class="srclist">
+  <span>근거1 엔비디아 황젠슨 CEO 복귀·주가 +31% — <a href="https://finance.yahoo.com/markets/live/stock-market-today-monday-november-23-dow-sp-500-nasdaq-surge-after-nvidia-reinstates-jensen-huang-182039397.html">Yahoo Finance</a>, <a href="https://www.aljazeera.com/economy/2026/11/23/nvidia-board-reinstates-jensen-huang-as-ceo">Al Jazeera</a></span>
+  <span>근거2 KOSPI 주간 +0.94% 회복·증시안정펀드 기대 — <a href="https://www.kedglobal.com/korean-stock-market/newsView/ked202611270007">KED Global</a>, <a href="https://www.businesstoday.com.my/2026/11/29/south-korean-stocks-end-volatile-week-higher-as-tech-rebound-policy-hopes-lift-kospi/">BusinessToday</a></span>
+  <span>근거3 주간 지수·반도체 +9.3%·VIX 23.81·11월 −3.7% — <a href="https://ceoeconomy.com/article/sp500-best-week-since-april-2025-november-still-down">CEO Economy</a></span>
+  <span>근거4 10월 PCE 헤드라인 3.8%·근원 3.3%(3년 최고) — <a href="https://stockanalysis.com/news/us-pce-inflation-october-2026/">stockanalysis</a>, <a href="https://www.marketplace.org/story/2026/11/25/core-pce-inflation-hit-a-3year-high-last-month">Marketplace</a></span>
+  <span>근거5 금요일 KOSPI +4.34%·삼성 +4.55%·SK하이닉스 +5.41% — <a href="https://www.vlsi.kr/en/daily-silicon-2026-11-28-en/">VLSI</a>, <a href="https://en.sedaily.com/market/2026/11/27/bargain-hunters-lift-kospi-43-percent-kosdaq-81-percent">Seoul Economic Daily</a></span>
+  <span>근거6 외국인 반도체 이탈·항공/CJ/지방은행 매수 — <a href="https://en.sedaily.com/market/2026/11/29/foreign-investors-exit-chips-buy-airlines-cj-and-regional">Seoul Economic Daily</a></span>
+  <span>근거7 다음 주 일정(12/4 고용보고서·FOMC 12/8~9) — <a href="https://www.fxempire.com/forecasts/article/the-week-ahead-jobs-report-tests-sp-500-index-rebound-1648021">FXEmpire</a>, <a href="https://mlq.ai/news/week-ahead-us-jobs-report-rbi-decision-huang-hearing-marvell-earnings/">mlq.ai</a></span>
+  </div>
+  데이터 출처: 미 마감 공개 보도(지수·섹터), 한국은행 ECOS(기준금리·원/달러), 미 FRED(미 10년물·달러지수), KRX(KOSPI/KOSDAQ). 2026-11-30 오전 조회 기준(지난 한 주 11/23~11/27 정리). 각 지표는 소스별 확정 시점(기준일)을 표기했다 — 원/달러·기준금리·KOSPI/KOSDAQ 11/27, 미 10년물 11/25, 달러지수 11/20. <strong>작성·발간: 2026-11-30 06:00 KST</strong>.<br>
+  본 자료는 개인 학습·정보 제공용이며 특정 종목의 매수·매도를 권유하지 않는다. 투자 판단과 그 결과의 책임은 투자자 본인에게 있다.
+</footer>
+
+</div>
+<script>
+(function () {
+  let open = null;
+  function close() { if (!open) return; open.classList.remove("on"); open.querySelector("button").setAttribute("aria-expanded", "false"); open = null; }
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest(".evd > button");
+    if (btn) { const host = btn.parentElement; if (open === host) { close(); return; } close(); open = host; host.classList.add("on"); btn.setAttribute("aria-expanded", "true");
+      const pop = host.querySelector(".evd-pop"), r = btn.getBoundingClientRect(); pop.style.left = "0px"; pop.style.top = "0px";
+      const pw = pop.offsetWidth, ph = pop.offsetHeight; const x = Math.min(Math.max(8, r.left), window.innerWidth - pw - 8); let y = r.bottom + 8; if (y + ph > window.innerHeight - 8) y = r.top - ph - 8;
+      pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+    } else if (!e.target.closest(".evd-pop")) close();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  window.addEventListener("scroll", close, true);
+})();
+</script>
+<script data-goatcounter="https://nextiar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
