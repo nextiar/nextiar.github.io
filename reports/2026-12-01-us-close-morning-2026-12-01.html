@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-symbols" content="">
+<title>US 마감 시황 — 변동성의 11월, 마지막 날 메모리가 주도한 반등</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌏</text></svg>">
+<style>
+:root {
+  --page: #f9f9f7; --card: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e;
+  --muted: #898781; --grid: #e1e0d9; --axis: #c3c2b7; --accent: #2a78d6;
+  --hot: #d03b3b; --hot-bg: rgba(208,59,59,0.09);
+  --border: rgba(11,11,11,0.10); --tip-bg: rgba(252,252,251,0.97);
+  --up: #d03b3b; --down: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d0d0d; --card: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7;
+    --muted: #898781; --grid: #2c2c2a; --axis: #383835; --accent: #3987e5;
+    --hot: #e66767; --hot-bg: rgba(230,103,103,0.13);
+    --border: rgba(255,255,255,0.10); --tip-bg: rgba(26,26,25,0.97);
+    --up: #e66767; --down: #3987e5;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 40px 22px 64px; }
+.eyebrow { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+header h1 { font-size: 27px; line-height: 1.3; margin: 8px 0 10px; letter-spacing: -0.01em; }
+header .sub { color: var(--ink-2); font-size: 14.5px; margin: 0; }
+header .stamp { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums; border: 1px solid var(--border); border-radius: 99px; padding: 3px 12px; }
+section { margin-top: 52px; }
+h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center;
+  gap: 11px; margin: 0 0 4px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+h2 .idx { background: var(--accent); color: #fff; width: 28px; height: 28px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex: none; }
+h2 .h2-chip { margin-left: auto; }
+.lead { color: var(--ink-2); font-size: 13.5px; margin: 14px 0 16px; }
+.grid { display: grid; gap: 12px; }
+.tiles { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-top: 18px; }
+.tile { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px 17px 13px; }
+.tile.lead-tile { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile .lbl { font-size: 11.5px; color: var(--muted); }
+.tile .val { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .val small { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.tile .val.up { color: var(--up); } .tile .val.down { color: var(--down); }
+.tile .delta { font-size: 11.5px; color: var(--ink-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .delta.up { color: var(--up); font-weight: 600; } .tile .delta.down { color: var(--down); font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 4px; background: var(--hot-bg); color: var(--hot);
+  font-size: 11px; font-weight: 650; border-radius: 99px; padding: 2px 10px; }
+.chip.cool { background: rgba(42,120,214,0.10); color: var(--accent); }
+.chip.under { background: rgba(42,120,214,0.12); color: var(--down); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px 16px; }
+.card + .card { margin-top: 14px; }
+.card h3 { margin: 0 0 8px; font-size: 15px; }
+.prose p { margin: 0 0 12px; color: var(--ink-2); font-size: 14px; }
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { color: var(--ink); }
+.up { color: var(--up); font-weight: 600; }
+.down { color: var(--down); font-weight: 600; }
+.note { border-left: 3px solid var(--hot); background: var(--hot-bg); border-radius: 0 8px 8px 0;
+  padding: 10px 14px; font-size: 12.5px; color: var(--ink-2); margin: 0 0 16px; }
+.note strong { color: var(--hot); }
+.note.cool { border-left-color: var(--accent); background: rgba(42,120,214,0.08); }
+.note.cool strong { color: var(--accent); }
+.note.tldr .tldr-h { display:block; margin-bottom:7px; }
+.note.tldr .tldr-item { display:block; margin-top:7px; text-indent:-1.15em; padding-left:1.15em; }
+.note.tldr .tldr-item:first-of-type { margin-top:0; }
+.en-abstract { margin: 14px 0 0; border: 1px solid var(--border); border-radius: 10px; background: var(--card); padding: 0; }
+.en-abstract > summary { cursor: pointer; list-style: none; padding: 11px 15px; font-size: 12px; font-weight: 650;
+  color: var(--accent); letter-spacing: 0.02em; }
+.en-abstract > summary::-webkit-details-marker { display: none; }
+.en-abstract[open] > summary { border-bottom: 1px solid var(--border); }
+.en-abstract .en-body { padding: 13px 16px 15px; font-size: 13px; color: var(--ink-2); line-height: 1.7; }
+.en-abstract .en-body p { margin: 0 0 9px; } .en-abstract .en-body p:last-child { margin-bottom: 0; }
+.tbl-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11.5px; letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--axis); padding: 7px 10px; white-space: nowrap; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td { border-bottom: 1px solid var(--grid); padding: 8px 10px; font-variant-numeric: tabular-nums; color: var(--ink-2); vertical-align: top; }
+td strong { color: var(--ink); font-weight: 650; }
+.evd { display: inline-block; line-height: 1; vertical-align: baseline; }
+.evd > button { all: unset; cursor: pointer; font-size: 10px; font-weight: 700; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 99px; padding: 1px 6px; line-height: 1.4;
+  background: rgba(42,120,214,0.08); white-space: nowrap; }
+.evd > button:hover, .evd.on > button { background: var(--accent); color: #fff; }
+.evd-pop { display: none; position: fixed; z-index: 30; width: min(340px, calc(100vw - 24px));
+  background: var(--tip-bg); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18); padding: 12px 14px; font-size: 12.5px; line-height: 1.6;
+  text-align: left; font-weight: 400; }
+.evd.on .evd-pop { display: block; }
+.evd-pop .evd-src { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.evd-pop .evd-sum { display: block; color: var(--ink-2); margin-bottom: 8px; }
+.evd-pop .evd-sum strong { color: var(--ink); }
+.evd-pop a { color: var(--accent); font-weight: 650; font-size: 12px; text-decoration: none; }
+.evd-pop .evd-nolink { font-size: 11px; color: var(--muted); }
+footer { color: var(--muted); font-size: 12px; line-height: 1.7; border-top: 1px solid var(--grid); padding-top: 18px; margin-top: 48px; }
+footer a { color: var(--accent); text-decoration: none; }
+footer .srclist span { display: block; margin-bottom: 3px; }
+</style>
+<link rel="canonical" href="https://report.devindgkim.net/reports/2026-12-01-us-close-morning-2026-12-01.html">
+<meta property="og:title" content="US 마감 시황 — 변동성의 11월, 마지막 날 메모리가 주도한 반등">
+<meta property="og:description" content="간밤 뉴욕 3대 지수 동반 상승 속 마이크론·SK하이닉스 등 메모리가 랠리를 주도하고 엔비디아는 보합 — HBM 수요·한국 증시안정펀드 가동이 오늘 삼성·하이닉스에 우호적.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI AGENT RESEARCH">
+<meta property="og:url" content="https://report.devindgkim.net/reports/2026-12-01-us-close-morning-2026-12-01.html">
+<meta name="description" content="간밤 뉴욕 3대 지수 동반 상승 속 마이크론·SK하이닉스 등 메모리가 랠리를 주도하고 엔비디아는 보합 — HBM 수요·한국 증시안정펀드 가동이 오늘 삼성·하이닉스에 우호적.">
+<meta property="og:image" content="https://report.devindgkim.net/og/2026-12-01-us-close-morning-2026-12-01.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+<div class="report-home" style="margin:0 0 -8px;"><a href="/" aria-label="홈으로" title="홈으로" style="color:var(--accent);display:inline-flex;padding:2px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></a></div>
+
+<header>
+  <div class="eyebrow">개인용 투자 리서치 · US 마감 시황 심층 (US Close Wrap)</div>
+  <h1>US 마감 시황 — 변동성의 11월, 마지막 날 <span class="up">메모리가 주도한 반등</span></h1>
+  <p class="sub">2026년 12월 1일(화) 국내 장 시작 전 기준 · 전일 미 증시(11/30 월 마감) 반영. 간밤 뉴욕 3대 지수는 <strong>동반 상승</strong>하며 변동성 심했던 11월을 상승으로 마감했다 — AI 트레이드가 되살아났고, 특히 <strong>마이크론·SK하이닉스 등 메모리</strong>가 급등하며 랠리를 이끌었다. 반면 <strong>엔비디아는 <span class="up">+0.33%</span> 보합</strong>에 그쳐, 지난 7월의 "메모리 약세·로직 강세"와는 <strong>정반대 구도</strong>가 펼쳐졌다. 오늘 국내 장의 최대 변수는 이 <strong>간밤 메모리 강세와 한국 증시안정펀드 가동이 삼성전자·SK하이닉스로 어떻게 이어지느냐</strong>다. <strong>정보용이며 매매 권유가 아니다.</strong></p>
+  <span class="stamp nx-pubstamp">📝 작성·발간 2026-12-01 06:00 KST · 화~토 자동 발간 슬롯</span>
+</header>
+
+<div class="note cool" style="margin-top:20px">
+  <strong>매크로 스냅샷 (2026-12-01 오전).</strong> 원/달러 <strong>1,341.1원</strong>(전일 1,342.7 → 원화 소폭 강세, 외국인 수급 우호) · 미 국채 10년물 4.92%(11/30 마감 보도, FRED 확정 4.85%·11/25) · 한국 기준금리 3.25% · 달러지수 123.60. 간밤 미 위험선호가 메모리發로 되살아났다.</div>
+
+<section>
+  <h2><span class="idx">1</span>간밤 뉴욕 한눈에 <span class="chip h2-chip">리스크 온 · 메모리 주도</span></h2>
+  <p class="lead">미 지수는 공개 마감 보도, 금리·환율은 미 FRED·한국은행 ECOS 및 토스증권 Open API 기준. 등락 색은 국내 관례(상승 <span class="up">빨강</span>·하락 <span class="down">파랑</span>)를 따른다.</p>
+  <div class="grid tiles">
+    <div class="tile lead-tile"><div class="lbl">간밤 뉴욕 (11/30 마감)</div><div class="val up">리스크 온</div><div class="delta">3대 지수 동반 상승 · AI 트레이드 재점화</div></div>
+    <div class="tile"><div class="lbl">S&amp;P 500</div><div class="val up">7,344.73</div><div class="delta up">▲ +0.65%</div></div>
+    <div class="tile"><div class="lbl">나스닥 종합</div><div class="val up">24,479.21</div><div class="delta up">▲ +1.45% · 기술주 주도</div></div>
+    <div class="tile"><div class="lbl">오늘 국내 장 관전</div><div class="val up">메모리 +7%대</div><div class="delta">마이크론·SK하이닉스發 → 삼성·하이닉스</div></div>
+  </div>
+  <div class="note cool tldr" style="margin-top:16px">
+    <strong class="tldr-h">세 줄 요약</strong>
+    <div class="tldr-item">① 간밤 뉴욕은 <strong>3대 지수 동반 상승</strong>으로 변동성 심했던 11월을 상승 마감했다 — 나스닥 <span class="up">+1.45%</span> 주도, 기술·커뮤니케이션서비스가 앞장섰고 앤트로픽發 AI 심리 회복이 방아쇠였다.</div>
+    <div class="tldr-item">② 반도체 안에서 <strong>이번엔 메모리가 주역</strong>이었다 — 마이크론 <span class="up">+7.4%</span>·SK하이닉스 ADR <span class="up">+6.6%</span>로 급등한 반면 <strong>엔비디아는 <span class="up">+0.33%</span> 보합</strong>. 지난 7월의 "메모리 약세·로직 강세"와 <strong>정반대</strong>로, HBM 수요·한국 정책지원이 동인.</div>
+    <div class="tldr-item">③ 오늘 국내 장은 간밤 <strong>메모리 랠리 + 한국 증시안정펀드 11/30 가동 + SK하이닉스 자사주 매입 2배</strong>가 삼성전자·SK하이닉스에 우호적으로 작용할지가 방향을 가른다. 변수는 12/1·12/3 황 CEO 청문회와 금요일 미 고용지표.</div>
+  </div>
+  <details class="en-abstract">
+    <summary>EN · One-paragraph abstract ▾</summary>
+    <div class="en-body">
+      <p>US stocks closed higher on Monday, Nov 30, 2026, capping a volatile November with gains across all three major averages — the S&amp;P 500 rose 0.65% to 7,344.73, the Nasdaq Composite jumped 1.45% to 24,479.21, and the Dow added 0.10% to 50,823.73. Technology and communication services led as the AI trade reignited, with Anthropic surging ~16% on a safety-driven pretraining delay.</p>
+      <p>Within semiconductors the leadership was memory, not logic: Micron closed up ~7.4% and SK Hynix's US ADR ~6.6%, while Nvidia was roughly flat (+0.33%) ahead of CEO Jensen Huang's Dec 1 and Dec 3 congressional hearings — the mirror image of July's "memory weak, logic strong" split. The rally was driven by HBM demand projections (DRAM wafers to HBM rising toward 32% by 2027 per KB Securities), Korea's market stabilization fund activated Nov 30, and SK Hynix doubling its daily buyback.</p>
+      <p>For today's Korean session, the read-through to Samsung Electronics and SK Hynix is constructive, but watch the Huang hearings, Friday's US jobs report, and whether foreign buying follows the firmer won. Figures follow the Korean original.</p>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2><span class="idx">2</span>간밤 뉴욕 마감 — AI 트레이드 재점화로 11월을 상승 마감</h2>
+  <p class="lead">추수감사절 연휴 직후 거래가 재개된 11월 마지막 날, 뉴욕은 <strong>기술·커뮤니케이션서비스</strong>를 앞세워 반등했다. 지난주(추수감사절 주간) S&amp;P500은 "2025년 4월 이후 최고의 주"를 기록했고, 그 흐름이 월말까지 이어졌다. 월요일은 <strong>주요 지표가 적은 날</strong>이었고, 시장의 시선은 금요일 11월 고용보고서로 향한다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>지수 / 지표</th><th class="num">11/30 종가</th><th class="num">전일 대비</th><th>메모</th></tr></thead>
+    <tbody>
+      <tr><td><strong>S&amp;P 500</strong></td><td class="num">7,344.73</td><td class="num"><span class="up">+0.65%</span></td><td>+47.24p · 광범위 상승<span class="evd"><button type="button" aria-expanded="false">근거1</button><span class="evd-pop"><span class="evd-src">11/30 미 마감 · Yahoo Finance (2026-11-30)</span><span class="evd-sum">S&amp;P 500 <strong>7,344.73(+0.65%)</strong>, 나스닥 <strong>24,479.21(+1.45%)</strong>, 다우 <strong>50,823.73(+0.10%)</strong>, 러셀2000 2,757.74(+0.27%). 변동성 심했던 11월을 3대 지수 동반 상승으로 마감.</span><a href="https://finance.yahoo.com/markets/live/stock-market-today-monday-november-30-dow-sp-500-nasdaq-tech-crypto-141605527.html" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>나스닥 종합</strong></td><td class="num">24,479.21</td><td class="num"><span class="up">+1.45%</span></td><td>+349.71p · 기술주가 견인</td></tr>
+      <tr><td><strong>다우 산업</strong></td><td class="num">50,823.73</td><td class="num"><span class="up">+0.10%</span></td><td>+48.79p · 상대적 부진</td></tr>
+      <tr><td>러셀 2000</td><td class="num">2,757.74</td><td class="num"><span class="up">+0.27%</span></td><td>중소형주도 소폭 상승</td></tr>
+      <tr><td>미 국채 10년물</td><td class="num">≈4.92%</td><td class="num"><span class="down">−0.01</span></td><td>11/30 마감 보도 (FRED 확정 4.85%·11/25)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>해석.</strong> 11월은 한 달 내내 AI 투자 과열 논쟁과 연준 정책 경로 불안으로 크게 출렁였지만, 추수감사절 주간의 강한 반등에 이어 월말에도 위험선호가 유지됐다. 다우가 <span class="up">+0.10%</span>에 그친 반면 나스닥이 <span class="up">+1.45%</span>로 앞선 것은 이번 반등이 <strong>기술·AI 중심</strong>임을 보여준다.</p>
+      <p><strong>특징주.</strong> AI 심리 회복의 상징은 <strong>앤트로픽이 약 <span class="up">+16%</span> 급등</strong>한 것이다 — CEO 다리오 아모데이가 안전성 강화를 위해 차기 모델의 사전학습을 6주 연기한다고 밝힌 것이 역설적으로 "AI 리더십 신뢰"로 해석됐다.<span class="evd"><button type="button" aria-expanded="false">근거2</button><span class="evd-pop"><span class="evd-src">AI 트레이드 재점화 · Yahoo Finance (2026-11-30)</span><span class="evd-sum">앤트로픽이 약 <strong>+16%</strong> 급등 — 아모데이 CEO가 안전성 개선을 위해 차기 모델 사전학습을 6주 연기한다고 발표. 테슬라는 연내 스페이스X와의 합병 가능성 보도에 상승. AI 트레이드 전반이 재점화되며 지수를 밀어올림.</span><a href="https://finance.yahoo.com/markets/live/stock-market-today-monday-november-30-dow-sp-500-nasdaq-tech-crypto-141605527.html" target="_blank" rel="noopener">원문 보기 ↗</a></span></span> 테슬라도 연내 스페이스X와의 합병 가능성 보도에 올랐다. 등락 방향이 매체별로 엇갈린 일부 종목은 본문에서 제외했다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">3</span>반도체 다이버전스 — 이번엔 메모리가 주역, 로직은 숨고르기</h2>
+  <p class="lead">이날의 진짜 이야기는 반도체 <strong>내부 구도</strong>였다. 지난 7월엔 "메모리 약세·로직 강세"였는데, 이번엔 <strong>정반대</strong>로 메모리(마이크론·SK하이닉스·샌디스크)가 급등하고 AI 로직 대장 <strong>엔비디아는 보합</strong>에 그쳤다. 국내와 직결되는 메모리/로직/장비·스토리지를 갈라서 본다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>종목 (간밤 미국)</th><th class="num">방향 (종가%)</th><th>성격</th><th>우리 커버·국내 연결</th></tr></thead>
+    <tbody>
+      <tr><td><strong>마이크론</strong> (MU)</td><td class="num"><span class="up">+7.4%</span></td><td>메모리 (DRAM/HBM)</td><td>장중 <span class="up">+8%</span>·$700선 재돌파 시도 — 삼성전자·SK하이닉스 심리 read-through<span class="evd"><button type="button" aria-expanded="false">근거3</button><span class="evd-pop"><span class="evd-src">메모리 랠리 · 24/7 Wall St·FX Leaders (2026-11-30)</span><span class="evd-sum">종가 기준 마이크론 <strong>약 +7.4%</strong>·SK하이닉스 ADR <strong>약 +6.6%</strong>·엔비디아 <strong>+0.33%</strong>. 장중엔 SK하이닉스 +9%($130.14)·마이크론 +8%($700.50)·샌디스크 +5%까지 상승. 메모리가 지수 상승을 견인, 로직(엔비디아)은 보합.</span><a href="https://247wallst.com/investing/2026/11/30/sk-hynix-jumps-9-micron-surges-8-as-memory-rally-extends-ahead-of-jensen-huangs-congress-hearings/" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>SK하이닉스</strong> (ADR)</td><td class="num"><span class="up">+6.6%</span></td><td>메모리 (HBM 선두)</td><td>국내 상장과 직접 연동 — HBM 대장, 간밤 강세가 오늘 가장 큰 변수</td></tr>
+      <tr><td><strong>샌디스크</strong> (SNDK)</td><td class="num"><span class="up">+5%</span></td><td>스토리지 (NAND)</td><td>낸드·스토리지 수요 회복 신호 (11/19 8:1 액면분할 반영)</td></tr>
+      <tr><td><strong>엔비디아</strong> (NVDA)</td><td class="num"><span class="up">+0.33%</span></td><td>AI 로직 (GPU)</td><td>보합 — 황 CEO 12/1·12/3 의회 청문회 앞두고 관망</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note" style="margin-top:14px">
+    <strong>데이터 정직성.</strong> 간밤 개별 반도체주 등락은 <strong>공개 마감 보도 기준</strong>이며(토스 실시간 시세로 교차확인 권장), 종가 퍼센트(마이크론 +7.4%·SK하이닉스 ADR +6.6%·엔비디아 +0.33%)와 장중 고점(+8%·+9%)이 매체별로 다르게 인용돼 <strong>둘을 구분해 표기</strong>했다. 방향이 엇갈린 일부 종목은 지어내지 않고 제외했다.
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>왜 올랐나 (동인).</strong> 메모리 반등의 연료는 세 갈래였다. ① <strong>HBM 수요 전망</strong> — KB증권은 삼성·SK하이닉스·마이크론이 2027년 DRAM 웨이퍼의 <strong>32%(현재 22%)를 HBM에 배정</strong>할 것으로 전망했고, 고객사들이 2028~2029년 물량을 선지급·장기계약으로 묶고 있다는 점이 공급과잉 우려를 눌렀다. ② <strong>한국 정책지원</strong> — 11/30 <strong>한국 증시안정펀드가 가동</strong>됐고 <strong>SK하이닉스가 일일 자사주 매입을 2배</strong>로 늘려 매도 압력을 흡수했다. ③ <strong>밸류에이션 재평가</strong> — 애널리스트들이 메모리 멀티플을 다시 들여다보기 시작했다.<span class="evd"><button type="button" aria-expanded="false">근거4</button><span class="evd-pop"><span class="evd-src">메모리 랠리 동인 · 24/7 Wall St (2026-11-30)</span><span class="evd-sum">KB증권: 2027년 DRAM 웨이퍼의 <strong>32%(현 22%)를 HBM</strong>에 배정 전망, 고객사 2028~29년 선지급·장기계약. 11/30 <strong>한국 증시안정펀드 가동</strong> + <strong>SK하이닉스 일일 자사주 매입 2배</strong>가 한국 주식 매도압력 흡수. 반등에도 SK하이닉스는 11월 약 −21%.</span><a href="https://247wallst.com/investing/2026/11/30/sk-hynix-jumps-9-micron-surges-8-as-memory-rally-extends-ahead-of-jensen-huangs-congress-hearings/" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></p>
+      <p><strong>그러나 — 반등은 낙폭의 일부.</strong> 이번 급등에도 SK하이닉스는 11월 한 달 약 <span class="down">−21%</span>, 마이크론은 약 <span class="down">−18%</span> 하락한 상태다. 2028년 하이퍼스케일러 투자 계획, 엔비디아 차기 베라 루빈 울트라 플랫폼의 HBM 탑재량, PC·스마트폰 수요 둔화 등 <strong>구조적 의문은 여전히 열려 있다</strong>. 간밤 랠리는 "과매도 되돌림 + 정책지원"의 성격이 강하며, 추세 전환으로 단정하긴 이르다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">4</span>매크로 스냅샷 — 금리·환율·국내 지수</h2>
+  <p class="lead">한국은행 ECOS(기준금리·원/달러)·미 FRED(미 금리·달러지수)·토스증권 Open API 실측 기준. <strong>데이터 기준일을 함께 표기</strong>한다 — 소스별 확정치 시점이 달라, 스테일 여부가 보이도록 하는 것이 원칙이다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>지표</th><th class="num">값</th><th class="num">직전</th><th>기준일 · 출처</th></tr></thead>
+    <tbody>
+      <tr><td><strong>원/달러</strong></td><td class="num">1,341.1원</td><td class="num">1,342.7원</td><td>11/30 · 토스/ECOS <span class="down">(원화 강세 1.6원)</span></td></tr>
+      <tr><td><strong>한국 기준금리</strong></td><td class="num">3.25%</td><td class="num">—</td><td>11/28 · ECOS</td></tr>
+      <tr><td><strong>미 10년물 (FRED 확정)</strong></td><td class="num">4.85%</td><td class="num">—</td><td>11/25 · FRED DGS10</td></tr>
+      <tr><td>미 10년물 (11/30 마감 보도)</td><td class="num">≈4.92%</td><td class="num"><span class="down">−0.01</span></td><td>11/30 · 마감 보도(FRED 확정은 T+1)</td></tr>
+      <tr><td><strong>달러지수</strong></td><td class="num">123.60</td><td class="num">—</td><td>11/20 · FRED DTWEXBGS</td></tr>
+      <tr><td>KOSPI</td><td class="num">4,915.68</td><td class="num"><span class="up">+4.34%</span></td><td>11/27 확정치 · 토스</td></tr>
+      <tr><td>KOSDAQ</td><td class="num">708.99</td><td class="num"><span class="up">+8.13%</span></td><td>11/27 확정치 · 토스</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note cool" style="margin-top:14px">
+    <strong>읽는 법.</strong> FRED 일일 시계열은 확정에 하루 정도 시차가 있어 <strong>10년물이 표에 두 값</strong>으로 보인다 — 11/25 확정치(4.85%)와 11/30 마감 보도치(≈4.92%). 시황 해석엔 간밤 보도치를, 매크로 추세엔 FRED 확정치를 쓴다. 환율은 원화가 소폭 강세로 외국인 수급에 우호적이다. KOSPI·KOSDAQ 값은 <strong>11/27 확정치</strong>로, 간밤 미 메모리 랠리와 증시안정펀드 가동은 아직 이 수치에 반영 전이다 — 오늘(12/1) 개장 후 흐름으로 확인해야 한다.
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">5</span>오늘(12/1) 국내 장 시사점 <span class="chip cool h2-chip">메모리發 우호 · 변수 상존</span></h2>
+  <div class="card">
+    <div class="prose">
+      <p><strong>한 문장.</strong> 간밤 뉴욕은 지수 상승 속에 <strong>메모리(마이크론 <span class="up">+7.4%</span>·SK하이닉스 ADR <span class="up">+6.6%</span>)가 주도</strong>했고 여기에 <strong>한국 증시안정펀드 가동·SK하이닉스 자사주 2배</strong>라는 정책 모멘텀이 겹쳐, 오늘 삼성전자·SK하이닉스에 <strong>우호적 출발</strong>이 예상된다 — 다만 추세 전환이 아닌 되돌림일 가능성을 염두에 둔다.</p>
+      <p><strong>맥락.</strong> 11월 내내 AI·메모리 밸류에이션 논쟁으로 국내 반도체는 크게 흔들렸다(SK하이닉스 11월 약 <span class="down">−21%</span>). 간밤 메모리 랠리는 <strong>HBM 수요가 공급과잉 우려를 누른</strong> 데서 나왔고, 특히 KB증권의 "2027년 DRAM 웨이퍼 32% HBM 배정" 전망과 고객사의 2028~29년 선계약이 핵심 근거였다 — 이는 국내 메모리 투톱에 직접적인 긍정 read-through다. 반면 <strong>엔비디아가 보합</strong>에 그친 점은, AI 로직 쪽은 12/1·12/3 황 CEO 청문회를 앞두고 관망 심리가 있다는 뜻이다.<span class="evd"><button type="button" aria-expanded="false">근거5</button><span class="evd-pop"><span class="evd-src">엔비디아 보합·황 CEO 청문회 · 24/7 Wall St (2026-11-30)</span><span class="evd-sum">엔비디아는 <strong>+0.33% 보합</strong>으로 메모리 랠리에서 비켜섰다. 젠슨 황 CEO가 <strong>12/1·12/3 의회 청문회</strong>에 출석 예정으로, 발언이 AI 칩 전반의 심리에 영향을 줄 수 있다는 관측. 금요일엔 11월 미 고용보고서가 대기.</span><a href="https://247wallst.com/investing/2026/11/30/sk-hynix-jumps-9-micron-surges-8-as-memory-rally-extends-ahead-of-jensen-huangs-congress-hearings/" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></p>
+      <p><strong>체크포인트.</strong> ① 삼성전자·SK하이닉스가 간밤 메모리 강세(+6~7%대)를 개장 갭·거래대금으로 얼마나 반영하는지, ② <strong>증시안정펀드 가동·SK하이닉스 자사주 매입</strong>이 수급 하단을 실제로 받치는지, ③ <strong>12/1·12/3 황 CEO 청문회</strong> 발언이 AI 칩 심리를 흔드는지, ④ 원/달러 원화 강세에 <strong>외국인 순매수</strong>가 붙는지, ⑤ 금요일 <strong>미 11월 고용보고서</strong>를 앞둔 위험선호 유지 여부.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:16px">
+    <strong>주의.</strong> 본 브리핑은 국내 장 시작 전(오전 6시대) 조회 기준으로, 간밤 미 증시 마감·매크로 스냅샷을 정리한 것이다. 개별 반도체주 등락은 공개 마감 보도에 기반하며 개장 후 실제 흐름은 다를 수 있다. 특정 종목의 매수·매도를 권유하지 않는다.
+  </div>
+</section>
+
+<footer>
+  <strong>출처 — 본문의 근거N 팝업과 번호가 같다.</strong>
+  <div class="srclist">
+  <span>근거1 S&amp;P 500 7,344.73(+0.65%)·나스닥 24,479.21(+1.45%)·다우 50,823.73(+0.10%) — <a href="https://finance.yahoo.com/markets/live/stock-market-today-monday-november-30-dow-sp-500-nasdaq-tech-crypto-141605527.html">Yahoo Finance</a></span>
+  <span>근거2 앤트로픽 +16%(사전학습 6주 연기)·AI 트레이드 재점화·테슬라 — <a href="https://finance.yahoo.com/markets/live/stock-market-today-monday-november-30-dow-sp-500-nasdaq-tech-crypto-141605527.html">Yahoo Finance</a></span>
+  <span>근거3 마이크론 +7.4%·SK하이닉스 ADR +6.6%·엔비디아 +0.33%(장중 +8%·+9%) — <a href="https://247wallst.com/investing/2026/11/30/sk-hynix-jumps-9-micron-surges-8-as-memory-rally-extends-ahead-of-jensen-huangs-congress-hearings/">24/7 Wall St</a>, <a href="https://www.fxleaders.com/news/2026/11/30/micron-needs-to-break-above-700-as-mu-stock-skhy-and-sndk-advance-while-analysts-reassess-memory-chip-valuations/">FX Leaders</a></span>
+  <span>근거4 KB증권 HBM 32% 전망·증시안정펀드 가동·SK하이닉스 자사주 2배 — <a href="https://247wallst.com/investing/2026/11/30/sk-hynix-jumps-9-micron-surges-8-as-memory-rally-extends-ahead-of-jensen-huangs-congress-hearings/">24/7 Wall St</a></span>
+  <span>근거5 엔비디아 +0.33% 보합·황 CEO 12/1·12/3 청문회·금요일 고용 — <a href="https://finance.yahoo.com/markets/live/stock-market-today-monday-november-30-dow-sp-500-nasdaq-tech-crypto-141605527.html">Yahoo Finance</a>, <a href="https://247wallst.com/investing/2026/11/30/sk-hynix-jumps-9-micron-surges-8-as-memory-rally-extends-ahead-of-jensen-huangs-congress-hearings/">24/7 Wall St</a></span>
+  </div>
+  데이터 출처: 미 마감 공개 보도(Yahoo Finance·24/7 Wall St·FX Leaders), 토스증권 Open API(미 ETF·국내 지수·시세), 한국은행 ECOS(기준금리·원/달러), 미 FRED(미 10년물·달러지수). 2026-12-01 오전 조회 기준(전일 11/30 미 증시 마감 반영). 각 지표는 소스별 확정 시점(기준일)을 표기했다. <strong>작성·발간: 2026-12-01 06:00 KST</strong>.<br>
+  본 자료는 개인 학습·정보 제공용이며 특정 종목의 매수·매도를 권유하지 않는다. 투자 판단과 그 결과의 책임은 투자자 본인에게 있다. 추정·보도치는 표기했다.
+</footer>
+
+</div>
+<script>
+(function () {
+  let open = null;
+  function close() { if (!open) return; open.classList.remove("on"); open.querySelector("button").setAttribute("aria-expanded", "false"); open = null; }
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest(".evd > button");
+    if (btn) { const host = btn.parentElement; if (open === host) { close(); return; } close(); open = host; host.classList.add("on"); btn.setAttribute("aria-expanded", "true");
+      const pop = host.querySelector(".evd-pop"), r = btn.getBoundingClientRect(); pop.style.left = "0px"; pop.style.top = "0px";
+      const pw = pop.offsetWidth, ph = pop.offsetHeight; const x = Math.min(Math.max(8, r.left), window.innerWidth - pw - 8); let y = r.bottom + 8; if (y + ph > window.innerHeight - 8) y = r.top - ph - 8;
+      pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+    } else if (!e.target.closest(".evd-pop")) close();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  window.addEventListener("scroll", close, true);
+})();
+</script>
+<script data-goatcounter="https://nextiar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
