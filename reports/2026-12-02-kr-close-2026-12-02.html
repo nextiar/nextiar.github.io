@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-symbols" content="">
+<title>코스피 마감 시황 — 외국인 5일째 사자에 5,300선 회복, 코스닥은 강보합</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌏</text></svg>">
+<style>
+:root {
+  --page: #f9f9f7; --card: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e;
+  --muted: #898781; --grid: #e1e0d9; --axis: #c3c2b7; --accent: #2a78d6;
+  --hot: #d03b3b; --hot-bg: rgba(208,59,59,0.09);
+  --border: rgba(11,11,11,0.10); --tip-bg: rgba(252,252,251,0.97);
+  --up: #d03b3b; --down: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d0d0d; --card: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7;
+    --muted: #898781; --grid: #2c2c2a; --axis: #383835; --accent: #3987e5;
+    --hot: #e66767; --hot-bg: rgba(230,103,103,0.13);
+    --border: rgba(255,255,255,0.10); --tip-bg: rgba(26,26,25,0.97);
+    --up: #e66767; --down: #3987e5;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 40px 22px 64px; }
+.eyebrow { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+header h1 { font-size: 27px; line-height: 1.3; margin: 8px 0 10px; letter-spacing: -0.01em; }
+header .sub { color: var(--ink-2); font-size: 14.5px; margin: 0; }
+header .stamp { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums; border: 1px solid var(--border); border-radius: 99px; padding: 3px 12px; }
+section { margin-top: 52px; }
+h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center;
+  gap: 11px; margin: 0 0 4px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+h2 .idx { background: var(--accent); color: #fff; width: 28px; height: 28px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex: none; }
+h2 .h2-chip { margin-left: auto; }
+.lead { color: var(--ink-2); font-size: 13.5px; margin: 14px 0 16px; }
+.grid { display: grid; gap: 12px; }
+.tiles { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-top: 18px; }
+.tile { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px 17px 13px; }
+.tile.lead-tile { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile .lbl { font-size: 11.5px; color: var(--muted); }
+.tile .val { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .val small { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.tile .val.up { color: var(--up); } .tile .val.down { color: var(--down); }
+.tile .delta { font-size: 11.5px; color: var(--ink-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .delta.up { color: var(--up); font-weight: 600; } .tile .delta.down { color: var(--down); font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 4px; background: var(--hot-bg); color: var(--hot);
+  font-size: 11px; font-weight: 650; border-radius: 99px; padding: 2px 10px; }
+.chip.cool { background: rgba(42,120,214,0.10); color: var(--accent); }
+.chip.under { background: rgba(42,120,214,0.12); color: var(--down); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px 16px; }
+.card + .card { margin-top: 14px; }
+.card h3 { margin: 0 0 8px; font-size: 15px; }
+.prose p { margin: 0 0 12px; color: var(--ink-2); font-size: 14px; }
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { color: var(--ink); }
+.up { color: var(--up); font-weight: 600; }
+.down { color: var(--down); font-weight: 600; }
+.note { border-left: 3px solid var(--hot); background: var(--hot-bg); border-radius: 0 8px 8px 0;
+  padding: 10px 14px; font-size: 12.5px; color: var(--ink-2); margin: 0 0 16px; }
+.note strong { color: var(--hot); }
+.note.cool { border-left-color: var(--accent); background: rgba(42,120,214,0.08); }
+.note.cool strong { color: var(--accent); }
+.note.tldr .tldr-h { display:block; margin-bottom:7px; }
+.note.tldr .tldr-item { display:block; margin-top:7px; text-indent:-1.15em; padding-left:1.15em; }
+.note.tldr .tldr-item:first-of-type { margin-top:0; }
+.en-abstract { margin: 14px 0 0; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--card); padding: 0 14px; font-size: 13px; }
+.en-abstract > summary { cursor: pointer; padding: 11px 0; font-weight: 650; color: var(--ink-2);
+  font-size: 12.5px; letter-spacing: 0.01em; list-style: none; }
+.en-abstract > summary::-webkit-details-marker { display: none; }
+.en-abstract > summary::before { content: "▸ "; color: var(--accent); }
+.en-abstract[open] > summary::before { content: "▾ "; }
+.en-abstract p { color: var(--ink-2); font-size: 13px; line-height: 1.6; margin: 0 0 11px; }
+.tbl-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11.5px; letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--axis); padding: 7px 10px; white-space: nowrap; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td { border-bottom: 1px solid var(--grid); padding: 8px 10px; font-variant-numeric: tabular-nums; color: var(--ink-2); vertical-align: top; }
+td strong { color: var(--ink); font-weight: 650; }
+.evd { display: inline-block; line-height: 1; vertical-align: baseline; }
+.evd > button { all: unset; cursor: pointer; font-size: 10px; font-weight: 700; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 99px; padding: 1px 6px; line-height: 1.4;
+  background: rgba(42,120,214,0.08); white-space: nowrap; }
+.evd > button:hover, .evd.on > button { background: var(--accent); color: #fff; }
+.evd-pop { display: none; position: fixed; z-index: 30; width: min(340px, calc(100vw - 24px));
+  background: var(--tip-bg); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18); padding: 12px 14px; font-size: 12.5px; line-height: 1.6;
+  text-align: left; font-weight: 400; }
+.evd.on .evd-pop { display: block; }
+.evd-pop .evd-src { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.evd-pop .evd-sum { display: block; color: var(--ink-2); margin-bottom: 8px; }
+.evd-pop .evd-sum strong { color: var(--ink); }
+.evd-pop a { color: var(--accent); font-weight: 650; font-size: 12px; text-decoration: none; }
+.evd-pop .evd-nolink { font-size: 11px; color: var(--muted); }
+footer { color: var(--muted); font-size: 12px; line-height: 1.7; border-top: 1px solid var(--grid); padding-top: 18px; margin-top: 48px; }
+footer a { color: var(--accent); text-decoration: none; }
+footer .srclist span { display: block; margin-bottom: 3px; }
+</style>
+<link rel="canonical" href="https://report.devindgkim.net/reports/2026-12-02-kr-close-2026-12-02.html">
+<meta property="og:title" content="코스피 마감 시황 — 외국인 5일째 사자에 5,300선 회복, 코스닥은 강보합">
+<meta property="og:description" content="코스피가 외국인 9,540억원 순매수(5일 연속)에 +1.22% 오른 5,348.86으로 5,300선을 회복했고, 코스닥은 +0.07% 강보합 마감했다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI AGENT RESEARCH">
+<meta property="og:url" content="https://report.devindgkim.net/reports/2026-12-02-kr-close-2026-12-02.html">
+<meta name="description" content="코스피가 외국인 9,540억원 순매수(5일 연속)에 +1.22% 오른 5,348.86으로 5,300선을 회복했고, 코스닥은 +0.07% 강보합 마감했다.">
+<meta property="og:image" content="https://report.devindgkim.net/og/2026-12-02-kr-close-2026-12-02.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+<div class="report-home" style="margin:0 0 -8px;"><a href="/" aria-label="홈으로" title="홈으로" style="color:var(--accent);display:inline-flex;padding:2px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></a></div>
+
+<header>
+  <div class="eyebrow">개인용 투자 리서치 · 코스피 마감 시황 심층 (KR Market Close)</div>
+  <h1>코스피 마감 시황 — 외국인 5일째 '사자'에 <span class="up">5,300선 회복</span>, 코스닥은 강보합</h1>
+  <p class="sub">2026년 12월 2일(수) 국내 증시 마감 기준. 코스피는 <strong>외국인 9,540억원 순매수</strong>에 힘입어 <strong><span class="up">+1.22%</span> 오른 5,348.86</strong>으로 <strong>5거래일 연속 상승</strong> 마감했다. 장중 <strong>5,400선을 터치</strong>하고 삼성전자가 장중 20만원을 돌파했으나, 기관·개인의 동반 차익실현에 오름폭을 줄였다. 코스닥은 <span class="up">+0.07%</span> 강보합(732.21). <strong>증시안정기금(증안펀드) 등장</strong>과 원화 강세가 반등의 버팀목이었다. <strong>정보용이며 매매 권유가 아니다.</strong></p>
+  <span class="stamp nx-pubstamp">📝 작성·발간 2026-12-02 16:00 KST · 평일 마감 자동 발간 슬롯</span>
+</header>
+
+<div class="note cool" style="margin-top:20px">
+  <strong>매크로 스냅샷 (2026-12-02 마감).</strong> 원/달러 <strong>1,333.7원</strong>(전일 1,341.1 → 원화 강세 7.4원, 외국인 수급 우호) · 한국 기준금리 3.25% · 미 국채 10년물 4.94% · 달러지수 123.99. 간밤 미 증시는 Nvidia 조사 여파로 AI 투자 불안이 재점화되며 소폭 조정(SPY <span class="down">−0.39%</span>)됐으나, 국내는 외국인 수급과 증안펀드 재료가 이를 상쇄했다.</div>
+
+<section>
+  <h2><span class="idx">1</span>오늘 마감 한눈에 <span class="chip h2-chip">외국인 주도 · 5일 연속 상승</span></h2>
+  <p class="lead">지수·수급·환율은 당일 마감 보도(연합뉴스·한국경제·국제뉴스) 및 한국은행 ECOS·미 FRED 기준. KRX Open API 확정치는 익일(12-03) 반영돼, 오늘 종가는 마감 보도치를 쓴다. 등락 색은 국내 관례(상승 <span class="up">빨강</span>·하락 <span class="down">파랑</span>).</p>
+  <div class="grid tiles">
+    <div class="tile lead-tile"><div class="lbl">KOSPI (12/2 마감 보도)</div><div class="val up">5,348.86</div><div class="delta up">▲ +64.28 (+1.22%) · 5거래일째 상승</div></div>
+    <div class="tile"><div class="lbl">KOSDAQ (12/2 마감 보도)</div><div class="val up">732.21</div><div class="delta up">▲ +0.49 (+0.07%) · 강보합</div></div>
+    <div class="tile"><div class="lbl">코스피 외국인 수급</div><div class="val up">+9,540억</div><div class="delta">5일 연속 순매수 · 기관·개인은 매도</div></div>
+    <div class="tile"><div class="lbl">원/달러</div><div class="val up">1,333.7원</div><div class="delta up">▼ 7.4원 원화 강세 (수급 우호)</div></div>
+  </div>
+  <div class="note cool tldr" style="margin-top:16px">
+    <strong class="tldr-h">세 줄 요약</strong>
+    <div class="tldr-item">① 코스피는 <strong>외국인 9,540억원 순매수</strong>(5거래일 연속)에 <strong><span class="up">+1.22%</span> 오른 5,348.86</strong>으로 5,300선을 회복했다. 장중 <strong>5,400선 터치</strong> 후 기관·개인 차익실현에 오름폭을 일부 반납했다.</div>
+    <div class="tldr-item">② 주도주는 <strong>반도체·부품</strong> — SK하이닉스 <span class="up">+2.46%</span>(129.1만), 삼성전자 <span class="up">+1.19%</span>(장중 20만원 돌파), 삼성전기 <span class="up">+5.63%</span>·LS일렉트릭 <span class="up">+7.14%</span>. 업종별로는 의료정밀·통신·보험이 강세, 전기가스·증권·부동산이 약세였다.</div>
+    <div class="tldr-item">③ <strong>증시안정기금(증안펀드) 등장</strong>과 원화 강세(원/달러 1,333.7원)가 반등을 뒷받침했다. 코스닥은 외국인만 사고 기관·개인이 팔며 <span class="up">+0.07%</span> 강보합에 그쳤다.</div>
+  </div>
+  <details class="en-abstract">
+    <summary>English summary</summary>
+    <p>The KOSPI closed up <strong>1.22% at 5,348.86</strong> on Dec 2, 2026, its fifth straight gain, as foreign investors bought a net KRW 954.0bn and lifted the index back above 5,300 — though institutions and retail both sold, trimming an intraday touch of the 5,400 level. Leadership came from semis and components: SK Hynix +2.46%, Samsung Electronics +1.19% (briefly topping KRW 200,000), Samsung Electro-Mechanics +5.63% and LS Electric +7.14%; by sector, precision instruments, telecom and insurance led while utilities, brokers and real estate lagged. The KOSDAQ ended barely higher (+0.07% at 732.21) as only foreigners bought. A newly deployed market-stabilization fund and a firmer won (USD/KRW 1,333.7) underpinned the rebound, offsetting an overnight US pullback tied to renewed AI-capex jitters. Watch tomorrow for whether foreign buying extends and whether the 5,400 ceiling gives way. Figures follow the Korean original.</p>
+  </details>
+</section>
+
+<section>
+  <h2><span class="idx">2</span>지수·업종 마감 요약 — 반도체가 끌고, 지수 상단은 차익실현</h2>
+  <p class="lead">코스피는 강세 출발해 장중 5,400선을 터치했으나 기관·개인 매물에 오름폭을 줄여 5,300선에서 마감했다. 상승은 <strong>반도체 대형주·부품주</strong>가 주도했고, 업종 색은 의료정밀·통신·보험이 짙은 반면 전기가스·증권·부동산은 눌렸다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>지수 / 업종</th><th class="num">종가·등락</th><th>메모</th></tr></thead>
+    <tbody>
+      <tr><td><strong>KOSPI</strong></td><td class="num"><span class="up">5,348.86 (+1.22%)</span></td><td>+64.28p · 5거래일 연속 상승 · 장중 5,400선 터치 후 반납<span class="evd"><button type="button" aria-expanded="false">근거1</button><span class="evd-pop"><span class="evd-src">코스피 마감 · 한국경제 (2026-12-02)</span><span class="evd-sum">코스피 <strong>+1.22% 5,348.86</strong> 마감, 외국인 5일째 순매수로 5,300선 회복. 장중 5,400선 터치 후 차익실현에 오름폭 축소.</span><a href="https://www.hankyung.com/article/2026120249946" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>KOSDAQ</strong></td><td class="num"><span class="up">732.21 (+0.07%)</span></td><td>+0.49p · 강보합 · 외국인만 순매수</td></tr>
+      <tr><td>의료정밀</td><td class="num"><span class="up">+4.45%</span></td><td>업종 강세 1위</td></tr>
+      <tr><td>통신</td><td class="num"><span class="up">+2.29%</span></td><td>방어주·배당 선호</td></tr>
+      <tr><td>보험</td><td class="num"><span class="up">+1.35%</span></td><td>금리 민감 가치주</td></tr>
+      <tr><td>전기가스</td><td class="num"><span class="down">−2.05%</span></td><td>업종 약세 1위<span class="evd"><button type="button" aria-expanded="false">근거2</button><span class="evd-pop"><span class="evd-src">업종별 등락 · 파이낸셜뉴스 (2026-12-02)</span><span class="evd-sum">강세: 의료정밀 <strong>+4.45%</strong>·통신 +2.29%·보험 +1.35%. 약세: 전기가스 <strong>−2.05%</strong>·증권 −2.01%·부동산 −1.44%. 개인·기관 동반 매도 속 외국인이 지수 방어.</span><a href="https://www.fnnews.com/news/202612021409451965" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td>증권</td><td class="num"><span class="down">−2.01%</span></td><td>지수 상단 차익실현 영향</td></tr>
+      <tr><td>부동산</td><td class="num"><span class="down">−1.44%</span></td><td>금리·경기 민감</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>해석.</strong> 지수는 올랐지만 성격은 <strong>"외국인 혼자 끌어올린 반도체 장세"</strong>에 가까웠다. 코스피 대장주 삼성전자·SK하이닉스가 장중 각각 20만원·130만원을 회복하며 지수를 밀어올렸고, 삼성전기·LS일렉트릭 등 <strong>AI 인프라·전력기기 부품주</strong>가 동반 강세를 보였다. 반면 증권·부동산·전기가스처럼 지수 상단에서 차익실현 압력을 받은 업종은 밀렸다.</p>
+      <p><strong>상단 저항.</strong> 장중 5,400선을 터치했다가 반납한 것은 <strong>기관(−9,951억)·개인(−8,448억)의 동반 매도</strong>가 외국인 매수를 상쇄했기 때문이다. 5,300선 회복은 분명한 긍정 신호지만, 5,400선은 아직 차익실현 매물벽으로 남아 있다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">3</span>수급 — 외국인 5일째 사자, 기관·개인은 차익실현 <span class="chip cool h2-chip">외국인 주도</span></h2>
+  <p class="lead">코스피·코스닥 투자자별 순매수는 당일 마감 보도(국제뉴스·파이낸셜뉴스) 기준. KRX Open API는 투자자별 수급을 제공하지 않아, 당일 수급은 마감 보도치를 사용한다(정직 표기). 개별 종목의 대량보유(5%룰) 신호는 DART 기준으로 별도 확인한다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>시장 · 투자자</th><th class="num">외국인</th><th class="num">기관</th><th class="num">개인</th></tr></thead>
+    <tbody>
+      <tr><td><strong>코스피</strong></td><td class="num"><span class="up">+9,540억</span></td><td class="num"><span class="down">−9,951억</span></td><td class="num"><span class="down">−8,448억</span></td></tr>
+      <tr><td><strong>코스닥</strong></td><td class="num"><span class="up">+1,826억</span></td><td class="num"><span class="down">−1,407억</span></td><td class="num"><span class="down">−385억</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note cool" style="margin-top:14px">
+    <strong>수급 읽는 법.</strong> 양 시장 모두 <strong>외국인 홀로 순매수 → 기관·개인은 순매도</strong>로 동일한 구도다. 외국인이 코스피를 <strong>5거래일 연속</strong> 사들였다는 점이 핵심으로, 원화 강세(원/달러 7.4원 하락)가 환차익 측면에서 외국인 매수를 뒷받침했다.<span class="evd"><button type="button" aria-expanded="false">근거3</button><span class="evd-pop"><span class="evd-src">투자자별 순매수 · 국제뉴스 (2026-12-02)</span><span class="evd-sum">코스피 외국인 <strong>+9,540억</strong> 순매수(5일 연속), 기관 −9,951억·개인 −8,448억 순매도. 코스닥은 외국인 +1,826억, 기관 −1,407억·개인 −385억.</span><a href="https://www.gukjenews.com/news/articleView.html?idxno=3770107" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></div>
+  <div class="tbl-scroll" style="margin-top:14px">
+  <table>
+    <thead><tr><th>특징주 (거래대금·등락 상위)</th><th class="num">종가</th><th class="num">등락</th><th>성격</th></tr></thead>
+    <tbody>
+      <tr><td><strong>SK하이닉스</strong> (000660)</td><td class="num">1,291,000</td><td class="num"><span class="up">+2.46%</span></td><td>거래대금 1위 · HBM·메모리 대표주<span class="evd"><button type="button" aria-expanded="false">근거4</button><span class="evd-pop"><span class="evd-src">대형주 마감 · 위키트리 (2026-12-02)</span><span class="evd-sum">삼성전자 <strong>19만5,500원(+1.19%)</strong> 장중 20만원 돌파, SK하이닉스 <strong>129만1,000원(+2.46%)</strong>. 반도체 대형주가 지수 방어의 1등 공신.</span><a href="https://www.wikitree.co.kr/articles/1179784" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>삼성전자</strong> (005930)</td><td class="num">195,500</td><td class="num"><span class="up">+1.19%</span></td><td>거래대금 2위 · 장중 20만원 돌파</td></tr>
+      <tr><td><strong>삼성전기</strong> (009150)</td><td class="num">994,000</td><td class="num"><span class="up">+5.63%</span></td><td>AI·부품 — 토스 거래대금 상위</td></tr>
+      <tr><td><strong>LS일렉트릭</strong> (010120)</td><td class="num">151,400</td><td class="num"><span class="up">+7.14%</span></td><td>전력기기·AI 인프라 수혜</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note" style="margin-top:14px">
+    <strong>데이터 정직성.</strong> 특징주 종가·등락은 토스 Open API 랭킹(거래대금·장중)과 당일 마감 보도를 교차확인해 <strong>방향이 일치한 종목만</strong> 실었다. 삼성전자 등락률은 토스 장중 스냅샷(+0.98%)과 마감 보도치(+1.19%)에 소폭 차이가 있어 <strong>마감 보도 종가(195,500·+1.19%)</strong>를 채택했다. 급등락 랭킹의 소형주 중 매체별 수치가 엇갈리는 종목은 지어내지 않고 제외했다.
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">4</span>매크로 — 원화 강세·간밤 미국 잔영</h2>
+  <p class="lead">한국은행 ECOS(기준금리·원/달러)·미 FRED(미 금리·달러지수)·토스 Open API(미 ETF 프록시) 기준. <strong>데이터 기준일을 함께 표기</strong>한다 — 소스별 확정 시점이 달라, 스테일 여부가 보이도록 하는 것이 원칙이다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>지표</th><th class="num">값</th><th class="num">직전</th><th>기준일 · 출처</th></tr></thead>
+    <tbody>
+      <tr><td><strong>원/달러</strong></td><td class="num">1,333.7원</td><td class="num">1,341.1원</td><td>12/1 · ECOS <span class="down">(원화 강세 7.4원)</span></td></tr>
+      <tr><td><strong>한국 기준금리</strong></td><td class="num">3.25%</td><td class="num">동결</td><td>11/29 · ECOS</td></tr>
+      <tr><td><strong>미 10년물 (FRED 확정)</strong></td><td class="num">4.94%</td><td class="num">—</td><td>11/27 · FRED DGS10</td></tr>
+      <tr><td><strong>달러지수</strong></td><td class="num">123.99</td><td class="num">—</td><td>11/27 · FRED DTWEXBGS</td></tr>
+      <tr><td>미 S&amp;P 500 ETF (SPY 프록시)</td><td class="num">736.18$</td><td class="num"><span class="down">−0.39%</span></td><td>12/1 마감 · 토스 Open API</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>간밤 미국.</strong> 12월 1일(화) 미 증시는 <strong>Nvidia 관련 조사 여파로 AI 투자 불안이 재점화</strong>되며 소폭 조정됐다(SPY <span class="down">−0.39%</span> 프록시). 이 여파로 아시아 증시는 장중 혼조세로 출발했으나, 일본 닛케이가 미 기술주 강세·엔저에 61,000선을 회복하는 등 하방은 제한적이었다.<span class="evd"><button type="button" aria-expanded="false">근거5</button><span class="evd-pop"><span class="evd-src">간밤 미국·아시아 잔영 (2026-12-02)</span><span class="evd-sum">전일(12/1) 미 증시는 Nvidia 조사 여파로 AI 투자 불안 재점화, 아시아 혼조 출발. 닛케이는 미 기술주 강세·엔저에 61,000선 회복. SPY 프록시 −0.39%(토스).</span><span class="evd-nolink">※ 토스 Open API(SPY) + 뉴스 아카이브 교차 — 개별 매체 직접 링크는 구글뉴스 리다이렉트라 생략.</span></span></span></p>
+      <p><strong>환율·금리.</strong> 원/달러는 전일 1,341.1원에서 <strong>1,333.7원으로 7.4원 하락(원화 강세)</strong>했다. 원화 강세는 외국인의 환차익 유인을 키워 코스피 5거래일 연속 순매수와 맞물린다. 미 10년물은 FRED 확정 기준 4.94%로 높은 레벨을 유지 중이며, 국내 기준금리는 3.25%로 동결 상태다.</p>
+    </div>
+  </div>
+  <div class="note cool" style="margin-top:14px">
+    <strong>읽는 법.</strong> FRED 일일 시계열은 확정에 시차가 있어 미 10년물·달러지수는 11/27 확정치를 표기했다. 간밤 미국 잔영은 토스 SPY 프록시(12/1 마감)로 방향을 확인했다 — 지수 레벨 자체가 아니라 "AI 투자 심리 조정"이라는 방향성이 국내 반도체주에 주는 read-through가 핵심이다. 오늘 국내는 그 조정을 외국인 수급·증안펀드 재료가 상쇄했다.
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">5</span>내일(다음 거래일) 관전 포인트 <span class="chip h2-chip">5,400선 돌파 여부</span></h2>
+  <div class="card">
+    <div class="prose">
+      <p><strong>한 문장.</strong> 외국인 5일 연속 순매수가 6일째로 이어질지, 그리고 오늘 터치만 하고 반납한 <strong>5,400선을 돌파</strong>할지가 산타랠리 지속의 분수령이다.</p>
+      <p><strong>체크포인트.</strong> ① <strong>외국인 수급의 연속성</strong> — 원화 강세가 유지되는 한 매수가 이어질 가능성이 있으나, 기관·개인의 차익실현 매물벽(오늘 합계 약 1.8조원 순매도)을 외국인 혼자 뚫을 수 있는지. ② <strong>반도체 대형주</strong> — 삼성전자의 20만원·SK하이닉스의 130만원 안착 여부, 간밤 미국 AI 투자 불안(Nvidia 조사)이 국내 메모리·HBM 심리에 추가 전이되는지. ③ <strong>증시안정기금 후속 논의</strong> — 증안펀드 실탄 규모·집행 방식에 대한 후속 보도가 반등 재료를 연장할지.<span class="evd"><button type="button" aria-expanded="false">근거6</button><span class="evd-pop"><span class="evd-src">증시안정기금 반등 재료 (2026-12-02)</span><span class="evd-sum">증안펀드(증시안정기금) 등장이 코스피 반등 재료로 거론되며 후속 논의에 관심. 증시 상승세에 투자자 예탁금 90조원 육박, '빚투'는 감소세 지속.</span><span class="evd-nolink">※ 당일 다수 매체(연합인포맥스·매일경제 등) 보도 — 개별 직접 링크는 구글뉴스 리다이렉트라 생략.</span></span></span> ④ <strong>원/달러 방향</strong> — 1,330원 초반에서 추가 하락(원화 강세)이 이어지면 외국인 매수에 우호적.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:16px">
+    <strong>주의.</strong> 본 시황은 2026-12-02(수) 국내 장 마감 기준으로 당일 지수·수급·매크로를 정리한 것이다. 지수·수급 수치는 당일 마감 보도 기준이며 KRX Open API 확정치는 익일(12-03) 반영된다. 개별 종목은 시황 맥락으로 언급한 것일 뿐 매수·매도 투자의견이 아니다. 특정 종목의 매매를 권유하지 않는다.
+  </div>
+</section>
+
+<footer>
+  <strong>출처 — 본문의 근거N 팝업과 번호가 같다.</strong>
+  <div class="srclist">
+  <span>근거1 코스피 +1.22% 5,348.86 마감·외국인 5일째 순매수 — <a href="https://www.hankyung.com/article/2026120249946">한국경제</a></span>
+  <span>근거2 업종별 등락(의료정밀 +4.45%·전기가스 −2.05% 등) — <a href="https://www.fnnews.com/news/202612021409451965">파이낸셜뉴스</a></span>
+  <span>근거3 투자자별 순매수(외국인 +9,540억 등) — <a href="https://www.gukjenews.com/news/articleView.html?idxno=3770107">국제뉴스</a></span>
+  <span>근거4 삼성전자 19만5,500원·SK하이닉스 129만1,000원 — <a href="https://www.wikitree.co.kr/articles/1179784">위키트리</a></span>
+  <span>근거5 간밤 미국·아시아 잔영(Nvidia 조사·AI 불안) — 토스 Open API(SPY 프록시) + 뉴스 아카이브 교차(직접 링크 생략)</span>
+  <span>근거6 증시안정기금 반등 재료·예탁금 90조 육박 — 당일 다수 매체 보도(직접 링크 생략)</span>
+  </div>
+  데이터 출처: 토스증권 Open API(미 ETF 프록시·시장 랭킹·종목 시세), 당일 국내 증시 마감 공개 보도, 한국은행 ECOS(기준금리·원/달러), 미 FRED(미 10년물·달러지수). 2026-12-02 16:00 KST 마감 기준. 지수·수급은 마감 보도치이며 KRX Open API 확정치는 익일(12-03) 반영된다. 각 지표는 소스별 확정 시점(기준일)을 표기했다. <strong>작성·발간: 2026-12-02 16:00 KST</strong>.<br>
+  본 자료는 개인 학습·정보 제공용이며 특정 종목의 매수·매도를 권유하지 않는다. 투자 판단과 그 결과의 책임은 투자자 본인에게 있다.
+</footer>
+
+</div>
+<script>
+(function () {
+  let open = null;
+  function close() { if (!open) return; open.classList.remove("on"); open.querySelector("button").setAttribute("aria-expanded", "false"); open = null; }
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest(".evd > button");
+    if (btn) { const host = btn.parentElement; if (open === host) { close(); return; } close(); open = host; host.classList.add("on"); btn.setAttribute("aria-expanded", "true");
+      const pop = host.querySelector(".evd-pop"), r = btn.getBoundingClientRect(); pop.style.left = "0px"; pop.style.top = "0px";
+      const pw = pop.offsetWidth, ph = pop.offsetHeight; const x = Math.min(Math.max(8, r.left), window.innerWidth - pw - 8); let y = r.bottom + 8; if (y + ph > window.innerHeight - 8) y = r.top - ph - 8;
+      pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+    } else if (!e.target.closest(".evd-pop")) close();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  window.addEventListener("scroll", close, true);
+})();
+</script>
+<script data-goatcounter="https://nextiar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
