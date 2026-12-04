@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-symbols" content="">
+<title>코스피 마감 시황 — '오픈AI 쇼크'에 6거래일 랠리 끝, 코스피 −5.01%·코스닥 −5.92% 동반 매도 사이드카</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇰🇷</text></svg>">
+<style>
+:root {
+  --page: #f9f9f7; --card: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e;
+  --muted: #898781; --grid: #e1e0d9; --axis: #c3c2b7; --accent: #2a78d6;
+  --hot: #d03b3b; --hot-bg: rgba(208,59,59,0.09);
+  --border: rgba(11,11,11,0.10); --tip-bg: rgba(252,252,251,0.97);
+  --up: #d03b3b; --down: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d0d0d; --card: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7;
+    --muted: #898781; --grid: #2c2c2a; --axis: #383835; --accent: #3987e5;
+    --hot: #e66767; --hot-bg: rgba(230,103,103,0.13);
+    --border: rgba(255,255,255,0.10); --tip-bg: rgba(26,26,25,0.97);
+    --up: #e66767; --down: #3987e5;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 40px 22px 64px; }
+.eyebrow { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+header h1 { font-size: 27px; line-height: 1.3; margin: 8px 0 10px; letter-spacing: -0.01em; }
+header .sub { color: var(--ink-2); font-size: 14.5px; margin: 0; }
+header .stamp { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums; border: 1px solid var(--border); border-radius: 99px; padding: 3px 12px; }
+section { margin-top: 52px; }
+h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center;
+  gap: 11px; margin: 0 0 4px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+h2 .idx { background: var(--accent); color: #fff; width: 28px; height: 28px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex: none; }
+h2 .h2-chip { margin-left: auto; }
+.lead { color: var(--ink-2); font-size: 13.5px; margin: 14px 0 16px; }
+.grid { display: grid; gap: 12px; }
+.tiles { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-top: 18px; }
+.tile { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px 17px 13px; }
+.tile.lead-tile { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile .lbl { font-size: 11.5px; color: var(--muted); }
+.tile .val { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .val small { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.tile .val.up { color: var(--up); } .tile .val.down { color: var(--down); }
+.tile .delta { font-size: 11.5px; color: var(--ink-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .delta.up { color: var(--up); font-weight: 600; } .tile .delta.down { color: var(--down); font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 4px; background: var(--hot-bg); color: var(--hot);
+  font-size: 11px; font-weight: 650; border-radius: 99px; padding: 2px 10px; }
+.chip.cool { background: rgba(42,120,214,0.10); color: var(--accent); }
+.chip.under { background: rgba(42,120,214,0.12); color: var(--down); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px 16px; }
+.card + .card { margin-top: 14px; }
+.card h3 { margin: 0 0 8px; font-size: 15px; }
+.prose p { margin: 0 0 12px; color: var(--ink-2); font-size: 14px; }
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { color: var(--ink); }
+.up { color: var(--up); font-weight: 600; }
+.down { color: var(--down); font-weight: 600; }
+.note { border-left: 3px solid var(--hot); background: var(--hot-bg); border-radius: 0 8px 8px 0;
+  padding: 10px 14px; font-size: 12.5px; color: var(--ink-2); margin: 0 0 16px; }
+.note strong { color: var(--hot); }
+.note.cool { border-left-color: var(--accent); background: rgba(42,120,214,0.08); }
+.note.cool strong { color: var(--accent); }
+.note.tldr .tldr-h { display:block; margin-bottom:7px; }
+.note.tldr .tldr-item { display:block; margin-top:7px; text-indent:-1.15em; padding-left:1.15em; }
+.note.tldr .tldr-item:first-of-type { margin-top:0; }
+.tbl-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11.5px; letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--axis); padding: 7px 10px; white-space: nowrap; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td { border-bottom: 1px solid var(--grid); padding: 8px 10px; font-variant-numeric: tabular-nums; color: var(--ink-2); vertical-align: top; }
+td strong { color: var(--ink); font-weight: 650; }
+.evd { display: inline-block; line-height: 1; vertical-align: baseline; }
+.evd > button { all: unset; cursor: pointer; font-size: 10px; font-weight: 700; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 99px; padding: 1px 6px; line-height: 1.4;
+  background: rgba(42,120,214,0.08); white-space: nowrap; }
+.evd > button:hover, .evd.on > button { background: var(--accent); color: #fff; }
+.evd-pop { display: none; position: fixed; z-index: 30; width: min(340px, calc(100vw - 24px));
+  background: var(--tip-bg); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18); padding: 12px 14px; font-size: 12.5px; line-height: 1.6;
+  text-align: left; font-weight: 400; }
+.evd.on .evd-pop { display: block; }
+.evd-pop .evd-src { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.evd-pop .evd-sum { display: block; color: var(--ink-2); margin-bottom: 8px; }
+.evd-pop .evd-sum strong { color: var(--ink); }
+.evd-pop a { color: var(--accent); font-weight: 650; font-size: 12px; text-decoration: none; }
+.evd-pop .evd-nolink { font-size: 11px; color: var(--muted); }
+details.en-abstract { border: 1px solid var(--border); border-radius: 12px; background: var(--card); margin-top: 16px; }
+details.en-abstract summary { cursor: pointer; padding: 12px 18px; list-style: none; display: flex; align-items: center; gap: 9px; }
+details.en-abstract summary::-webkit-details-marker { display: none; }
+details.en-abstract summary::before { content: "▸"; color: var(--muted); font-size: 13px; }
+details.en-abstract[open] summary::before { content: "▾"; }
+details.en-abstract .ena-t { font-weight: 650; font-size: 13.5px; }
+details.en-abstract .ena-s { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-left: auto; }
+details.en-abstract .inner { padding: 0 18px 14px; }
+details.en-abstract .inner p { margin: 0 0 10px; font-size: 13.5px; color: var(--ink-2); line-height: 1.7; }
+details.en-abstract .inner p:last-child { margin-bottom: 0; }
+details.en-abstract .inner strong { color: var(--ink); }
+details.en-abstract .ena-note { font-size: 11.5px; color: var(--muted); }
+footer { color: var(--muted); font-size: 12px; line-height: 1.7; border-top: 1px solid var(--grid); padding-top: 18px; margin-top: 48px; }
+footer a { color: var(--accent); text-decoration: none; }
+footer .srclist span { display: block; margin-bottom: 3px; }
+</style>
+<link rel="canonical" href="https://report.devindgkim.net/reports/2026-12-04-kr-close-2026-12-04.html">
+<meta property="og:title" content="코스피 마감 시황 — &#x27;오픈AI 쇼크&#x27;에 6거래일 랠리 끝, 코스피 −5.01%·코스닥 −5.92% 동반 매도 사이드카">
+<meta property="og:description" content="장중 +2.98%까지 올랐던 코스피가 WSJ의 오픈AI 매출 둔화 보도에 −5.01%로 급반전, 코스닥 −5.92%와 함께 양대 시장 매도 사이드카가 발동되며 6거래일 랠리가 하루 만에 꺾였다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI AGENT RESEARCH">
+<meta property="og:url" content="https://report.devindgkim.net/reports/2026-12-04-kr-close-2026-12-04.html">
+<meta name="description" content="장중 +2.98%까지 올랐던 코스피가 WSJ의 오픈AI 매출 둔화 보도에 −5.01%로 급반전, 코스닥 −5.92%와 함께 양대 시장 매도 사이드카가 발동되며 6거래일 랠리가 하루 만에 꺾였다.">
+<meta property="og:image" content="https://report.devindgkim.net/og/2026-12-04-kr-close-2026-12-04.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+<div class="report-home" style="margin:0 0 -8px;"><a href="/" aria-label="홈으로" title="홈으로" style="color:var(--accent);display:inline-flex;padding:2px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></a></div>
+
+<header>
+  <div class="eyebrow">개인용 투자 리서치 · 한국 증시 마감 시황 심층 (KR Close Wrap)</div>
+  <h1>코스피 마감 시황 — '오픈AI 쇼크'에 6거래일 랠리 끝, <span class="down">코스피 −5.01%·코스닥 −5.92%</span> 동반 매도 사이드카</h1>
+  <p class="sub">2026년 12월 4일(금) 국내 장 마감 기준. 장 초반 <strong>+2.98%</strong>까지 치솟으며 5,680선을 넘보던 코스피가 오후 들어 <strong>급반전</strong>, <span class="down">−5.01%</span> 급락 마감했다. 월스트리트저널(WSJ)의 <strong>오픈AI 연환산 매출 둔화 보도</strong>가 AI 투자 지속성 불안을 재점화했고, 엔비디아 경영 불확실성까지 겹치며 <strong>반도체·로봇·이차전지</strong>로 매도가 번졌다. 오후 2시대 코스닥·코스피에 <strong>동반 매도 사이드카</strong>가 발동됐다. <strong>정보용이며 매매 권유가 아니다.</strong></p>
+  <span class="stamp nx-pubstamp">📝 작성·발간 2026-12-04 16:00 KST · 평일 마감 시황 슬롯</span>
+</header>
+
+<div class="note cool" style="margin-top:20px">
+  <strong>매크로 스냅샷.</strong> 원/달러 <strong>1,326.1원</strong>(12-03 ECOS 기준, 전일 1,324.7 → 소폭 약세) · 한국 기준금리 3.25%(12-02) · 미 국채 10년물 5.06%(12-01 FRED) · 달러지수 123.99(11-27). 간밤 미 증시는 혼조로 비교적 차분했으나, 장중 전해진 오픈AI 매출 보도가 아시아 시간대 위험자산을 때렸다.</div>
+
+<section>
+  <h2><span class="idx">1</span>오늘 마감 한눈에 <span class="chip h2-chip">리스크 오프 · 사이드카</span></h2>
+  <p class="lead">지수 등락은 공개 마감 보도, 개별 종목 종가·등락은 토스증권 Open API 실시간 조회, 금리·환율은 한국은행 ECOS·미 FRED 기준. 등락 색은 국내 관례(상승 <span class="up">빨강</span>·하락 <span class="down">파랑</span>)를 따른다.</p>
+  <div class="grid tiles">
+    <div class="tile lead-tile"><div class="lbl">코스피 (KOSPI) 종가</div><div class="val down">5,241.55</div><div class="delta down">▼ −276.72p · −5.01%<span class="evd"><button type="button" aria-expanded="false">근거1</button><span class="evd-pop"><span class="evd-src">코스피 마감 · 공개 보도 (2026-12-04)</span><span class="evd-sum">코스피 <strong>5,241.55</strong>(−276.72p, <strong>−5.01%</strong>) 마감. 11/26부터 이어진 <strong>6거래일 연속 상승 랠리가 종료</strong>됐다. 장 초반 +1.83%로 출발해 장중 +2.98%(5,682선)까지 올랐다가 오후 급반전.</span><a href="https://www.seoul.co.kr/news/economy/securities/2026/12/04/20261204500201" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></div></div>
+    <div class="tile"><div class="lbl">코스닥 (KOSDAQ) 종가</div><div class="val down">711.39</div><div class="delta down">▼ −5.92%</div></div>
+    <div class="tile"><div class="lbl">수급 (코스피)</div><div class="val down">외국인 순매도</div><div class="delta">외국인·개인 매도 · 기관만 순매수</div></div>
+    <div class="tile"><div class="lbl">원/달러 (12-03 ECOS)</div><div class="val">1,326.1원</div><div class="delta down">▲ 전일 1,324.7 → 소폭 약세</div></div>
+  </div>
+  <div class="note cool tldr" style="margin-top:16px">
+    <strong class="tldr-h">세 줄 요약</strong>
+    <div class="tldr-item">① 코스피가 <span class="down">−5.01%</span>(5,241.55)·코스닥이 <span class="down">−5.92%</span>(711.39)로 <strong>동반 급락</strong>, 11/26부터의 <strong>6거래일 랠리가 하루 만에 꺾였다</strong>. 오후 2시대 양대 시장에 <strong>매도 사이드카</strong>가 발동됐다.</div>
+    <div class="tldr-item">② 방아쇠는 <strong>오픈AI 연환산 매출이 내부 목표를 약 20% 밑돌았다</strong>는 WSJ 보도였다. 'AI 성장 둔화' 우려가 <strong>반도체·로봇·이차전지</strong>로 번지며 삼성전자·SK하이닉스가 나란히 <span class="down">5%대</span> 하락(토스 종가 기준).</div>
+    <div class="tldr-item">③ 간밤 미 증시는 <strong>혼조</strong>(S&P <span class="up">+0.06%</span>·나스닥 <span class="up">+0.34%</span>·다우 <span class="down">−0.20%</span>)로 비교적 차분했던 터라, 오늘 급락은 <strong>한국 증시의 상대적 과열 되돌림</strong> 성격이 짙다. 다음 거래일(12-08 월)엔 투매 진정·저가매수 유입 여부가 관건.</div>
+  </div>
+  <details class="en-abstract">
+    <summary><span class="ena-t">English summary</span><span class="ena-s">3-sentence abstract</span></summary>
+    <div class="inner">
+      <p>The KOSPI tumbled <strong>5.01% to 5,241.55</strong> and the KOSDAQ fell <strong>5.92% to 711.39</strong> on Dec 4, 2026, ending a six-session winning streak that began Nov 26; both markets triggered sell-side sidecars in the early-afternoon session.</p>
+      <p>The reversal — the KOSPI had earlier risen as much as 2.98% toward 5,680 — followed a Wall Street Journal report that OpenAI's annualized revenue had stalled near its late-September level, roughly 20% below internal targets, reigniting doubts over the sustainability of AI infrastructure spending and dragging down semiconductors (Samsung Electronics and SK hynix each down about 5% on Toss closing prices), robotics and battery names.</p>
+      <p>On the flow side, foreigners and retail were net sellers of KOSPI while institutions bought, and leveraged ETFs collapsed as inverse ETFs jumped — a classic risk-off signature; with overnight US trading having been merely mixed, the slide reads mostly as an unwind of Korea's relative overheating, leaving the next session's watch on whether selling exhausts and bargain hunters return.</p>
+      <p class="ena-note">Figures follow the Korean original.</p>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2><span class="idx">2</span>지수·업종 마감 요약 — 랠리 되돌림, 전 업종 약세 <span class="chip h2-chip">매도 사이드카</span></h2>
+  <p class="lead">장 초반까지만 해도 반도체 대형주 주도로 신고가를 넘보던 흐름이 오후 들어 전면 매도로 뒤집혔다. 코스닥이 더 크게 밀리며 성장주·테마주의 상대적 취약성이 드러났다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>지수 / 업종</th><th class="num">종가·등락</th><th>메모</th></tr></thead>
+    <tbody>
+      <tr><td><strong>코스피</strong></td><td class="num"><span class="down">5,241.55 / −5.01%</span></td><td>장중 고점 +2.98%(≈5,680) → 급반전, 6거래일 랠리 종료</td></tr>
+      <tr><td><strong>코스닥</strong></td><td class="num"><span class="down">711.39 / −5.92%</span></td><td>성장·테마주 중심 낙폭 확대</td></tr>
+      <tr><td>매도 사이드카</td><td class="num"><span class="down">양대 시장</span></td><td>코스닥 14:13·코스피 14:43 발동<span class="evd"><button type="button" aria-expanded="false">근거2</button><span class="evd-pop"><span class="evd-src">매도 사이드카 발동 · 공개 보도 (2026-12-04)</span><span class="evd-sum">코스닥시장은 오후 <strong>2시13분</strong> 매도 사이드카 발동(코스닥150 선물 <strong>−6.02%</strong>·현물 −5.78%), 유가증권시장은 오후 <strong>2시43분</strong> 발동. 양대 시장 동반 매도 사이드카는 이례적.</span><a href="https://www.ddaily.co.kr/page/view/2026120414260394293" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td>기계·장비</td><td class="num"><span class="down">−7.96%</span></td><td>로봇주 약세 집중<span class="evd"><button type="button" aria-expanded="false">근거3</button><span class="evd-pop"><span class="evd-src">업종별 등락 · 공개 보도 (2026-12-04)</span><span class="evd-sum">코스피 업종 중 <strong>기계·장비 −7.96%, 전기·전자 −6.39%, 증권 −5.85%</strong> 순으로 낙폭이 컸다. 로봇주 약세가 반도체·이차전지로 번졌다는 마감 해설.</span><a href="https://www.seoul.co.kr/news/economy/securities/2026/12/04/20261204500202" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td>전기·전자</td><td class="num"><span class="down">−6.39%</span></td><td>반도체 대형주(삼성·SK하이닉스) 동반 하락</td></tr>
+      <tr><td>증권</td><td class="num"><span class="down">−5.85%</span></td><td>지수 급락에 거래·투자심리 위축</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>해석.</strong> 오늘 하락은 '악재 하나로 전 종목이 동반 급락'한 전형적 <strong>리스크 오프</strong>였다. 특정 업종의 펀더멘털 훼손이라기보다, <strong>6거래일 연속 오르며 달아오른 지수(11/26 이후)가 외생 뉴스를 빌미로 되돌림</strong>에 들어간 성격이 강하다. 특히 코스닥(−5.92%)이 코스피(−5.01%)보다 더 밀린 점은 <strong>차익 노출이 컸던 성장·테마주</strong>(로봇·이차전지)에서 매물이 먼저 쏟아졌음을 보여준다.</p>
+      <p><strong>데이터 정직성.</strong> 지수 절대 레벨·등락률은 <strong>공개 마감 보도 기준</strong>이며(KRX Open API 확정치는 익일 반영 — 12-03 확정치는 코스피 5,518.27·코스닥 756.13), 개별 종목 종가는 토스증권 Open API 실시간 조회값을 쓴다. 매체별로 방향·수치가 엇갈린 개별 종목(일부 소형 상한가 종목 등)은 본문에서 제외했다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">3</span>수급 — 외국인·개인 매도, 기관만 방어 <span class="chip cool h2-chip">인버스 쏠림</span></h2>
+  <p class="lead">코스피에서 외국인이 매도 전환하며 낙폭을 키웠다. 장 초반 외국인은 순매수로 지수를 밀어올렸으나, 오픈AI 보도 이후 매도로 돌아섰다. 거래대금 상위와 레버리지·인버스 ETF 흐름이 당일 심리를 가장 선명하게 드러냈다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>투자자 (순매수, 억원)</th><th class="num">코스피</th><th class="num">코스닥</th><th>메모</th></tr></thead>
+    <tbody>
+      <tr><td><strong>외국인</strong></td><td class="num"><span class="down">−9,579</span></td><td class="num"><span class="up">+1,370</span></td><td>코스피에서 매도 주도 (장 초반 순매수→오후 매도 전환)<span class="evd"><button type="button" aria-expanded="false">근거4</button><span class="evd-pop"><span class="evd-src">투자자별 수급 · 공개 데이터랩 (2026-12-04)</span><span class="evd-sum">코스피: 외국인 <strong>−9,579억</strong>·개인 −4,442억 순매도, 기관 <strong>+4,633억</strong> 순매수. 코스닥: 기관 −4,328억 순매도, 개인 +3,039억·외국인 +1,370억 순매수. 외국인은 장 초반 약 4,541억 순매수(한때 7천억 가까이)였다가 오후 매도 전환. 단일 집계 소스 기준.</span><a href="https://www.seoul.co.kr/news/economy/securities/2026/12/04/20261204500030" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>기관</strong></td><td class="num"><span class="up">+4,633</span></td><td class="num"><span class="down">−4,328</span></td><td>코스피는 방어 매수, 코스닥은 매도 주도</td></tr>
+      <tr><td><strong>개인</strong></td><td class="num"><span class="down">−4,442</span></td><td class="num"><span class="up">+3,039</span></td><td>코스피 매도·코스닥 저가매수 엇갈림</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note" style="margin-top:14px">
+    <strong>수급 데이터는 단일 집계 소스 기준이다.</strong> KRX Open API 는 투자자별 수급을 익일에만 제공하므로, 당일 순매수 금액은 공개 데이터랩 보도치를 인용했다(소스 교차검증 전). 금액의 절대값보다 <strong>방향(외국인·개인 매도 / 기관 방어)</strong>을 신호로 읽는 것이 안전하다.
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>특징주 — 거래대금·ETF 쏠림.</strong> 거래대금 상위는 <strong>SK하이닉스(−5.7%)·삼성전자(−5.3%)</strong>가 압도했고(토스 종가 기준), 삼성전기도 <span class="down">−7.4%</span>로 밀렸다. 가장 또렷한 심리 신호는 <strong>레버리지·인버스 ETF</strong>였다 — KODEX 레버리지 <span class="down">−10.6%</span>·KODEX 코스닥150레버리지 <span class="down">−14.4%</span>가 급락한 반면, KODEX 인버스 <span class="up">+5.2%</span>·KODEX 200선물인버스2X <span class="up">+10.5%</span>가 급등했다. 하락에 베팅하는 자금이 몰린 전형적인 급락일 서명이다.<span class="evd"><button type="button" aria-expanded="false">근거5</button><span class="evd-pop"><span class="evd-src">거래대금·ETF · 토스증권 Open API (2026-12-04 마감 조회)</span><span class="evd-sum">거래대금 1·2위 SK하이닉스 <strong>−5.68%</strong>·삼성전자 <strong>−5.32%</strong>. ETF: KODEX 레버리지 −10.64%·KODEX 코스닥150레버리지 −14.39% 급락, KODEX 인버스 +5.20%·KODEX 200선물인버스2X +10.52% 급등. 실시간 종가 기준(캐시 미사용).</span><span class="evd-nolink">토스증권 Open API market_rankings(KR·1d) 조회값 — 공개 URL 없음</span></span></span></p>
+      <p><strong>스마트머니 신호(참고).</strong> SK하이닉스의 DART 5%룰 대량보유 이력상 최대주주 <strong>SK스퀘어 20.01%</strong>(2026-08-05 보고) 외에, 외국계 큰손 중 Capital Research 는 올해 2월·6월에 걸쳐 지분을 줄였고(각 −1.79%p·−1.52%p 처분), BlackRock 은 2월 5.00%로 단순투자 매수 보고를 냈다. 이는 당일 수급이 아니라 <strong>중기 지분 변동 이력</strong>으로, 오늘 급락과 직접 인과는 아니다.<span class="evd"><button type="button" aria-expanded="false">근거6</button><span class="evd-pop"><span class="evd-src">SK하이닉스 5%룰 대량보유 · DART (최근 보고)</span><span class="evd-sum">SK스퀘어 <strong>20.01%</strong>(2026-08-05) 최대주주. Capital Research 2026-02-09 −1.79%p·2026-06-09 −1.52%p 처분(투자자금 회수). BlackRock 2026-02-20 5.00% 단순투자 매수. KRX 당일 수급 대체 신호로만 참고.</span><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260805000440" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">4</span>매크로 — 원달러·금리·간밤 미국 잔영 <span class="chip cool h2-chip">미 증시는 혼조</span></h2>
+  <p class="lead">오늘 급락의 트리거는 미 증시 지수 자체가 아니라 <strong>장중 전해진 오픈AI 매출 보도</strong>였다. 간밤(12-03) 뉴욕 지수는 혼조로 마감해 비교적 차분했던 만큼, 아시아 시간대의 과열 되돌림 성격이 두드러진다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>지표 / 지수</th><th class="num">값</th><th class="num">직전·등락</th><th>기준일 · 출처</th></tr></thead>
+    <tbody>
+      <tr><td><strong>원/달러</strong></td><td class="num">1,326.1원</td><td class="num">1,324.7원</td><td>12-03 · ECOS (소폭 약세)</td></tr>
+      <tr><td><strong>한국 기준금리</strong></td><td class="num">3.25%</td><td class="num">—</td><td>12-02 · ECOS</td></tr>
+      <tr><td><strong>미 10년물</strong></td><td class="num">5.06%</td><td class="num">—</td><td>12-01 · FRED DGS10</td></tr>
+      <tr><td>달러지수</td><td class="num">123.99</td><td class="num">—</td><td>11-27 · FRED</td></tr>
+      <tr><td>S&amp;P 500 (간밤)</td><td class="num">7,405.98</td><td class="num"><span class="up">+0.06%</span></td><td>12-03 마감 보도</td></tr>
+      <tr><td>나스닥 종합 (간밤)</td><td class="num">24,773.02</td><td class="num"><span class="up">+0.34%</span></td><td>12-03 마감 보도</td></tr>
+      <tr><td>다우 산업 (간밤)</td><td class="num">51,156.87</td><td class="num"><span class="down">−0.20%</span></td><td>7일 연승 마감<span class="evd"><button type="button" aria-expanded="false">근거7</button><span class="evd-pop"><span class="evd-src">미 증시 마감 · 공개 보도 (2026-12-03)</span><span class="evd-sum">S&P 500 <strong>7,405.98</strong>(+0.06%)·나스닥 <strong>24,773.02</strong>(+0.34%)·다우 <strong>51,156.87</strong>(−0.20%, 7일 연승 종료). 엔비디아 −2.5%($150.57), 젠슨 황 CEO 대중국 칩 수출 관련 의회 청문회. 사이버보안주 급등, C3.ai −34%(가이던스 철회).</span><a href="https://nglobenews.com/en/article/us-stocks-close-dec3-mixed-dow-streak-ends-2026-12-03" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note cool" style="margin-top:14px">
+    <strong>읽는 법.</strong> 매크로 수치는 소스별 확정 시점이 달라 기준일을 함께 표기했다(원/달러·금리는 ECOS/FRED 확정, 당일치는 미반영). 핵심은 <strong>간밤 미 증시가 급락이 아니었다</strong>는 점 — 오늘 코스피·코스닥의 −5%대 급락은 미국장 추종이 아니라, <strong>장중 전해진 오픈AI 매출 둔화 보도</strong>(WSJ: 연환산 매출이 9월 말 수준에 머물며 내부 목표 약 20% 하회)가 AI 테마 전반의 과열 심리를 때린 결과다.<span class="evd"><button type="button" aria-expanded="false">근거8</button><span class="evd-pop"><span class="evd-src">오픈AI 매출 둔화 (WSJ 인용 보도, 2026-12-04)</span><span class="evd-sum">WSJ 보도: 오픈AI의 지난달 말 <strong>연환산 매출이 약 500억 달러</strong>로 9월 말과 비슷한 수준에 머물며 <strong>내부 목표치를 약 20% 하회</strong>. 'AI 성장 둔화' 우려가 엔비디아 등 AI 밸류체인 전반으로 확산.</span><a href="https://www.etoday.co.kr/news/view/2657112" target="_blank" rel="noopener">원문 보기 ↗</a></span></span>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">5</span>다음 거래일(12-08 월) 관전 포인트 <span class="chip h2-chip">변동성 경계</span></h2>
+  <div class="card">
+    <div class="prose">
+      <p><strong>한 문장.</strong> 외생 뉴스發 과열 되돌림이었던 만큼, 다음 거래일의 핵심은 <strong>① 투매가 하루로 끝나는지 ② 반도체 대형주에 저가매수가 붙는지 ③ 외국인이 매수로 복귀하는지</strong>다.</p>
+      <p><strong>체크포인트.</strong></p>
+      <p>① <strong>주말 미국장 반응.</strong> 오늘 밤~주말 뉴욕 증시가 오픈AI·엔비디아 이슈를 어떻게 소화하는지가 월요일 국내 개장 방향을 1차로 규정한다. AI 밸류체인(엔비디아·메모리)의 반등·추가 하락 여부를 확인한다.</p>
+      <p>② <strong>반도체 투매 진정 여부.</strong> 삼성전자·SK하이닉스가 오늘 <span class="down">5%대</span> 급락한 뒤 거래대금 상위를 지켰다 — 매물 소화가 빠른지, 추가 투매로 이어지는지가 지수 바닥의 선행 신호다.</p>
+      <p>③ <strong>외국인·환율.</strong> 외국인이 장 초반 순매수에서 오후 매도로 돌아선 하루였다. 원/달러가 위험회피로 더 밀리지 않고 외국인이 매수로 돌아오는지가 반등 지속성을 가른다.</p>
+      <p>④ <strong>사이드카 이후 변동성.</strong> 양대 시장 동반 매도 사이드카는 이례적 과열·과매도 신호다. 기술적 반등(데드캣 바운스)과 추세 전환을 구분하려면 거래대금·레버리지/인버스 ETF 쏠림의 정상화 여부를 함께 본다.</p>
+      <p>예정 이벤트·지표 일정은 <a href="/calendar.html" style="color:var(--accent);text-decoration:none;">캘린더</a>에서 확인할 수 있다.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:16px">
+    <strong>주의.</strong> 본 시황은 2026-12-04(금) 장 마감 기준으로 당일 지수·수급·매크로를 정리한 것이다. 지수·수급은 공개 마감 보도(단일 집계 소스 포함)에, 개별 종목 종가는 토스증권 Open API 실시간 조회에 기반하며, KRX 확정치는 익일 반영된다. 개별 종목을 시황 맥락으로 언급했을 뿐 투자의견(매수·매도)이 아니다.
+  </div>
+</section>
+
+<footer>
+  <strong>출처 — 본문의 근거N 팝업과 번호가 같다.</strong>
+  <div class="srclist">
+  <span>근거1 코스피 5,241.55(−5.01%)·6거래일 랠리 종료·장중 +2.98% — <a href="https://www.seoul.co.kr/news/economy/securities/2026/12/04/20261204500201">서울신문</a>, <a href="https://piqmarkets.com/story/kospi-falls-5-1-as-openai-revenue-report-ends-six-session-rally">PiQ Markets</a></span>
+  <span>근거2 코스닥(14:13)·코스피(14:43) 매도 사이드카 발동 — <a href="https://www.ddaily.co.kr/page/view/2026120414260394293">디지털데일리</a>, <a href="https://www.sidae.com/article/2026120414494754324">시대</a></span>
+  <span>근거3 업종별 등락(기계·장비 −7.96%·전기·전자 −6.39%·증권 −5.85%) — <a href="https://www.seoul.co.kr/news/economy/securities/2026/12/04/20261204500202">서울신문</a></span>
+  <span>근거4 투자자별 수급(외국인 −9,579억·기관 +4,633억·개인 −4,442억 등) — <a href="https://www.seoul.co.kr/news/economy/securities/2026/12/04/20261204500030">서울신문 데이터랩</a>, <a href="https://en.sedaily.com/market/2026/12/04/kospi-plunges-on-openai-shock-samsung-sk-hynix-swing-to-3">Seoul Economic Daily</a></span>
+  <span>근거5 거래대금·레버리지/인버스 ETF — 토스증권 Open API market_rankings(KR·1d, 2026-12-04 마감 조회, 공개 URL 없음)</span>
+  <span>근거6 SK하이닉스 5%룰 대량보유(SK스퀘어 20.01% 등) — <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260805000440">DART</a></span>
+  <span>근거7 미 증시 12-03 마감(S&P +0.06%·나스닥 +0.34%·다우 −0.20%·엔비디아 청문회) — <a href="https://nglobenews.com/en/article/us-stocks-close-dec3-mixed-dow-streak-ends-2026-12-03">N Globe News</a>, <a href="https://swingfolio.com/daily/us/2026-12-03/afternoon">Swingfolio</a></span>
+  <span>근거8 오픈AI 연환산 매출 둔화(WSJ 인용) — <a href="https://www.etoday.co.kr/news/view/2657112">이투데이</a>, <a href="https://www.kukinews.com/article/view/kuk202612040113">쿠키뉴스</a></span>
+  </div>
+  데이터 출처: 공개 마감 보도(지수·업종·수급·내러티브), 토스증권 Open API(개별 종목 종가·거래대금·ETF·대량보유), 한국은행 ECOS(기준금리·원/달러), 미 FRED(미 10년물·달러지수). 2026-12-04(금) 장 마감 기준. 각 지표는 소스별 확정 시점(기준일)을 표기했다 — KRX 확정치는 익일(T+1) 반영이며 당일 지수·종가는 공개 보도·토스 실시간 조회값이다. <strong>작성·발간: 2026-12-04 16:00 KST</strong>.<br>
+  본 자료는 개인 학습·정보 제공용이며 특정 종목의 매수·매도를 권유하지 않는다. 투자 판단과 그 결과의 책임은 투자자 본인에게 있다.
+</footer>
+
+</div>
+<script>
+(function () {
+  let open = null;
+  function close() { if (!open) return; open.classList.remove("on"); open.querySelector("button").setAttribute("aria-expanded", "false"); open = null; }
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest(".evd > button");
+    if (btn) { const host = btn.parentElement; if (open === host) { close(); return; } close(); open = host; host.classList.add("on"); btn.setAttribute("aria-expanded", "true");
+      const pop = host.querySelector(".evd-pop"), r = btn.getBoundingClientRect(); pop.style.left = "0px"; pop.style.top = "0px";
+      const pw = pop.offsetWidth, ph = pop.offsetHeight; const x = Math.min(Math.max(8, r.left), window.innerWidth - pw - 8); let y = r.bottom + 8; if (y + ph > window.innerHeight - 8) y = r.top - ph - 8;
+      pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+    } else if (!e.target.closest(".evd-pop")) close();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  window.addEventListener("scroll", close, true);
+})();
+</script>
+<script data-goatcounter="https://nextiar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
