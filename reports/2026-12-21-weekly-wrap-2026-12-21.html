@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-symbols" content="">
+<title>주간 시황 — 약세 출발을 뒤집은 AI 반등, 나스닥 +5.5% 주간 급등으로 마감</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗓️</text></svg>">
+<style>
+:root {
+  --page: #f9f9f7; --card: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e;
+  --muted: #898781; --grid: #e1e0d9; --axis: #c3c2b7; --accent: #2a78d6;
+  --hot: #d03b3b; --hot-bg: rgba(208,59,59,0.09);
+  --border: rgba(11,11,11,0.10); --tip-bg: rgba(252,252,251,0.97);
+  --up: #d03b3b; --down: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d0d0d; --card: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7;
+    --muted: #898781; --grid: #2c2c2a; --axis: #383835; --accent: #3987e5;
+    --hot: #e66767; --hot-bg: rgba(230,103,103,0.13);
+    --border: rgba(255,255,255,0.10); --tip-bg: rgba(26,26,25,0.97);
+    --up: #e66767; --down: #3987e5;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 40px 22px 64px; }
+.eyebrow { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+header h1 { font-size: 27px; line-height: 1.3; margin: 8px 0 10px; letter-spacing: -0.01em; }
+header .sub { color: var(--ink-2); font-size: 14.5px; margin: 0; }
+header .stamp { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums; border: 1px solid var(--border); border-radius: 99px; padding: 3px 12px; }
+section { margin-top: 52px; }
+h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center;
+  gap: 11px; margin: 0 0 4px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+h2 .idx { background: var(--accent); color: #fff; width: 28px; height: 28px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex: none; }
+h2 .h2-chip { margin-left: auto; }
+.lead { color: var(--ink-2); font-size: 13.5px; margin: 14px 0 16px; }
+.grid { display: grid; gap: 12px; }
+.tiles { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-top: 18px; }
+.tile { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px 17px 13px; }
+.tile.lead-tile { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile .lbl { font-size: 11.5px; color: var(--muted); }
+.tile .val { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .val small { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.tile .val.up { color: var(--up); } .tile .val.down { color: var(--down); }
+.tile .delta { font-size: 11.5px; color: var(--ink-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .delta.up { color: var(--up); font-weight: 600; } .tile .delta.down { color: var(--down); font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 4px; background: var(--hot-bg); color: var(--hot);
+  font-size: 11px; font-weight: 650; border-radius: 99px; padding: 2px 10px; }
+.chip.cool { background: rgba(42,120,214,0.10); color: var(--accent); }
+.chip.under { background: rgba(42,120,214,0.12); color: var(--down); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px 16px; }
+.card + .card { margin-top: 14px; }
+.card h3 { margin: 0 0 8px; font-size: 15px; }
+.prose p { margin: 0 0 12px; color: var(--ink-2); font-size: 14px; }
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { color: var(--ink); }
+.up { color: var(--up); font-weight: 600; }
+.down { color: var(--down); font-weight: 600; }
+.note { border-left: 3px solid var(--hot); background: var(--hot-bg); border-radius: 0 8px 8px 0;
+  padding: 10px 14px; font-size: 12.5px; color: var(--ink-2); margin: 0 0 16px; }
+.note strong { color: var(--hot); }
+.note.cool { border-left-color: var(--accent); background: rgba(42,120,214,0.08); }
+.note.cool strong { color: var(--accent); }
+.note.tldr .tldr-h { display:block; margin-bottom:7px; }
+.note.tldr .tldr-item { display:block; margin-top:7px; text-indent:-1.15em; padding-left:1.15em; }
+.note.tldr .tldr-item:first-of-type { margin-top:0; }
+.tbl-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11.5px; letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--axis); padding: 7px 10px; white-space: nowrap; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td { border-bottom: 1px solid var(--grid); padding: 8px 10px; font-variant-numeric: tabular-nums; color: var(--ink-2); vertical-align: top; }
+td strong { color: var(--ink); font-weight: 650; }
+.evd { display: inline-block; line-height: 1; vertical-align: baseline; }
+.evd > button { all: unset; cursor: pointer; font-size: 10px; font-weight: 700; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 99px; padding: 1px 6px; line-height: 1.4;
+  background: rgba(42,120,214,0.08); white-space: nowrap; }
+.evd > button:hover, .evd.on > button { background: var(--accent); color: #fff; }
+.evd-pop { display: none; position: fixed; z-index: 30; width: min(340px, calc(100vw - 24px));
+  background: var(--tip-bg); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18); padding: 12px 14px; font-size: 12.5px; line-height: 1.6;
+  text-align: left; font-weight: 400; }
+.evd.on .evd-pop { display: block; }
+.evd-pop .evd-src { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.evd-pop .evd-sum { display: block; color: var(--ink-2); margin-bottom: 8px; }
+.evd-pop .evd-sum strong { color: var(--ink); }
+.evd-pop a { color: var(--accent); font-weight: 650; font-size: 12px; text-decoration: none; }
+.evd-pop .evd-nolink { font-size: 11px; color: var(--muted); }
+details.en-abstract { border: 1px solid var(--border); border-radius: 12px; background: var(--card);
+  margin-top: 16px; }
+details.en-abstract summary { cursor: pointer; padding: 12px 18px; list-style: none;
+  display: flex; align-items: center; gap: 8px; }
+details.en-abstract summary::-webkit-details-marker { display: none; }
+details.en-abstract summary::before { content: "▸"; color: var(--muted); font-size: 13px; }
+details.en-abstract[open] summary::before { content: "▾"; }
+details.en-abstract .ena-t { font-weight: 650; font-size: 13.5px; }
+details.en-abstract .ena-s { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-left: auto; }
+details.en-abstract .inner { padding: 0 18px 14px; }
+details.en-abstract .inner p { margin: 0 0 10px; font-size: 13.5px; color: var(--ink-2); line-height: 1.7; }
+details.en-abstract .inner p:last-child { margin-bottom: 0; }
+details.en-abstract .inner strong { color: var(--ink); }
+details.en-abstract .ena-note { font-size: 11.5px; color: var(--muted); }
+footer { color: var(--muted); font-size: 12px; line-height: 1.7; border-top: 1px solid var(--grid); padding-top: 18px; margin-top: 48px; }
+footer a { color: var(--accent); text-decoration: none; }
+footer .srclist span { display: block; margin-bottom: 3px; }
+</style>
+<link rel="canonical" href="https://report.devindgkim.net/reports/2026-12-21-weekly-wrap-2026-12-21.html">
+<meta property="og:title" content="주간 시황 — 약세로 출발했다 뒤집힌 한 주, AI 반등으로 나스닥 +5.5% 주간 급등">
+<meta property="og:description" content="주 초반 AI 회의론·매파 금리로 급락했던 증시가 수·목·금 3연속 반등해 나스닥 +5.5%·S&amp;P500 +3.3% 주간 상승으로 마감했고, 마이크론은 사상 최대 실적에도 홀로 하락했다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI AGENT RESEARCH">
+<meta property="og:url" content="https://report.devindgkim.net/reports/2026-12-21-weekly-wrap-2026-12-21.html">
+<meta name="description" content="주 초반 AI 회의론·매파 금리로 급락했던 증시가 수·목·금 3연속 반등해 나스닥 +5.5%·S&amp;P500 +3.3% 주간 상승으로 마감했고, 마이크론은 사상 최대 실적에도 홀로 하락했다.">
+<meta property="og:image" content="https://report.devindgkim.net/og/2026-12-21-weekly-wrap-2026-12-21.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+<div class="report-home" style="margin:0 0 -8px;"><a href="/" aria-label="홈으로" title="홈으로" style="color:var(--accent);display:inline-flex;padding:2px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></a></div>
+
+<header>
+  <div class="eyebrow">개인용 투자 리서치 · 주간 시황 정리 (Weekly Wrap)</div>
+  <h1>주간 시황 — 약세로 출발했다 뒤집힌 한 주, <span class="up">AI 반등으로 나스닥 +5.5% 주간 급등</span></h1>
+  <p class="sub">2026년 12월 21일(월) 국내 장 시작 전 기준 · 지난 한 주(12/14 월~12/18 금) 미국·한국 증시와 매크로 정리. 주 초반 <strong>AI 지출 회의론과 매파적 금리 부담</strong>으로 급락했던 증시는 수요일부터 <strong>AI 랠리가 재점화</strong>되며 반전해, S&amp;P500이 <strong>2025년 4월 이후 최강의 3거래일 상승</strong>으로 한 주를 마쳤다. 그러나 메모리 대장 <strong>마이크론은 사상 최대 실적에도 홀로 하락</strong>했고, 국내는 <strong>외국인 11거래일 연속 순매도</strong>가 상단을 눌렀다. <strong>정보용이며 매매 권유가 아니다.</strong></p>
+  <span class="stamp nx-pubstamp">📝 작성·발간 2026-12-21 KST · 월요일 주간 정리 슬롯</span>
+</header>
+
+<div class="note cool" style="margin-top:20px">
+  <strong>매크로 스냅샷 (주말 기준).</strong> 원/달러 <strong>1,349.9원</strong>(12/18 · ECOS, 직전 1,350.8 → 소폭 원화 강세) · 미 국채 10년물 <strong>4.99%</strong>(12/17 · FRED) · 한국 기준금리 <strong>3.25%</strong>(12/18) · 달러지수 125.16(12/11 · FRED). 미 연준은 지난주(12/9) 켈빈 워시 의장 체제에서 <strong>기준금리를 25bp 인상(4.00~4.25%)</strong>했고, 10년물이 5% 선에 바짝 붙은 고금리 환경 속에서도 주 후반 위험선호가 되살아났다.</div>
+
+<section>
+  <h2><span class="idx">1</span>한 주 한눈에 <span class="chip cool h2-chip">약세 출발 → 강세 반전</span></h2>
+  <p class="lead">미 지수는 공개 마감 보도, 금리·환율은 토스증권 Open API·미 FRED·한국은행 ECOS 기준. 주간 등락은 전주 금요일 종가 대비 한 주 변화다. 등락 색은 국내 관례(상승 <span class="up">빨강</span>·하락 <span class="down">파랑</span>).</p>
+  <div class="grid tiles">
+    <div class="tile lead-tile"><div class="lbl">한 주 성격 (12/14~18)</div><div class="val up">반전 랠리</div><div class="delta">월·화 급락 → 수·목·금 3연속 급반등</div></div>
+    <div class="tile"><div class="lbl">S&amp;P 500 (주간)</div><div class="val up">7,301.33</div><div class="delta up">▲ +3.33% · 금 종가 +1.46%</div></div>
+    <div class="tile"><div class="lbl">나스닥 종합 (주간)</div><div class="val up">24,888.18</div><div class="delta up">▲ +5.51% · AI 주도</div></div>
+    <div class="tile"><div class="lbl">KOSPI (주간)</div><div class="val up">5,150.48</div><div class="delta up">▲ +1.7% · 외국인은 연속 순매도</div></div>
+  </div>
+  <div class="note cool tldr" style="margin-top:16px">
+    <strong class="tldr-h">세 줄 요약</strong>
+    <div class="tldr-item">① 지난주 뉴욕은 <strong>월·화 급락 후 수·목·금 3연속 반등</strong>으로 뒤집혔다 — S&amp;P500 <span class="up">+3.33%</span>·나스닥 <span class="up">+5.51%</span>·다우 <span class="up">+1.19%</span>, 변동성지수(VIX)는 주간 <span class="down">−25%</span>로 급락. "2025년 4월 이후 최강의 3일 상승"이란 평가가 나왔다.</div>
+    <div class="tldr-item">② 상승은 <strong>AI 랠리 재점화</strong>가 이끌었고 기술주(섹터 주간 <span class="up">+7.8%</span>)가 독주했으나, 메모리 대장 <strong>마이크론은 사상 최대 분기 실적에도 NAND 수요·성장 둔화 우려로 홀로 약세</strong>(주 후반 −6~7%대)였다 — "AI 전부가 한 방향"이 아니었다.</div>
+    <div class="tldr-item">③ 국내 KOSPI는 주간 <span class="up">+1.7%</span>(코스닥 <span class="up">+5.5%</span>)로 올랐지만, 12/16 장중 4,862까지 밀렸다 반등하는 급등락을 거쳤고 <strong>외국인은 11거래일 연속 순매도</strong>로 상단을 눌렀다. 삼성전자·SK하이닉스는 뉴욕 랠리를 온전히 따라가지 못했다.</div>
+  </div>
+  <details class="en-abstract">
+    <summary><span class="ena-t">🌐 English Summary</span><span class="ena-s">EN brief</span></summary>
+    <div class="inner" lang="en">
+      <p><strong>Weekly wrap (Dec 14–18, 2026).</strong> U.S. equities began the week with a sharp risk-off slide on AI-spending doubts and a hawkish rate backdrop, then reversed into their strongest three-day run since April 2025. The S&amp;P 500 ended the week up 3.33% at 7,301.33, the Nasdaq Composite jumped 5.51% to 24,888.18, and the Dow added 1.19%; the VIX fell about 25% on the week.</p>
+      <p>Leadership was narrow: Technology led all sectors (+7.8% on the week) on a renewed AI rally, with Apple leading Friday's advance. Memory bellwether Micron bucked the trend, falling roughly 6–7% after record quarterly revenue as investors fixated on slowing growth and softening NAND demand.</p>
+      <p>In Korea the KOSPI rose about 1.7% (KOSDAQ +5.5%) but swung hard — dipping intraday near 4,862 mid-week before recovering — as foreign investors sold for an 11th straight session and Samsung/SK Hynix lagged Wall Street.</p>
+      <p>Week ahead: a holiday-shortened session with Wednesday's November PCE the key read — the first inflation print since the Fed's Dec 9 hike. Markets close early Thursday and shut Friday for Christmas.</p>
+      <p class="ena-note">Figures follow the Korean original.</p>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2><span class="idx">2</span>주간 지수·섹터 요약 — 숫자로 본 반전</h2>
+  <p class="lead">주초 낙폭을 주 후반 랠리가 모두 메우고도 남은 한 주였다. 지수 종가·등락은 공개 마감 보도 수치를 우선한다. 주간 등락은 전주 금요일 종가 대비.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>지수 / 지표</th><th class="num">12/18(금) 종가</th><th class="num">금요일 등락</th><th class="num">주간 등락</th><th>메모</th></tr></thead>
+    <tbody>
+      <tr><td><strong>S&amp;P 500</strong></td><td class="num">7,301.33</td><td class="num"><span class="up">+1.46%</span></td><td class="num"><span class="up">+3.33%</span></td><td>11개 전 섹터 이틀 연속 상승<span class="evd"><button type="button" aria-expanded="false">근거1</button><span class="evd-pop"><span class="evd-src">미 증시 12/18 마감 · 마감 보도 (2026-12-18)</span><span class="evd-sum">금요일 S&amp;P500 <strong>+1.46%(7,301.33)</strong>·나스닥 <strong>+1.92%(24,888.18)</strong>·다우 <strong>+1.23%(49,574.63)</strong>로 3거래일 연속 상승, 11개 전 섹터가 이틀째 올랐다. 주간으로는 S&amp;P +3.33%·나스닥 +5.51%·다우 +1.19%.</span><a href="https://ceoeconomy.com/article/nyse-market-close-2026-12-18" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>나스닥 종합</strong></td><td class="num">24,888.18</td><td class="num"><span class="up">+1.92%</span></td><td class="num"><span class="up">+5.51%</span></td><td>AI·기술주 주도, 주간 최대 상승</td></tr>
+      <tr><td><strong>다우 산업</strong></td><td class="num">49,574.63</td><td class="num"><span class="up">+1.23%</span></td><td class="num"><span class="up">+1.19%</span></td><td>+600.84p, 상대적 소폭</td></tr>
+      <tr><td><strong>KOSPI</strong></td><td class="num">5,150.48</td><td class="num"><span class="down">−0.06%</span></td><td class="num"><span class="up">+1.7%</span></td><td>12/17 5,153.66(+2.26%) 후 보합 마감</td></tr>
+      <tr><td><strong>KOSDAQ</strong></td><td class="num">743.46<small> (12/17)</small></td><td class="num">—</td><td class="num"><span class="up">+5.5%</span></td><td>코스피 대비 4주 연속 아웃퍼폼</td></tr>
+      <tr><td>VIX (변동성지수)</td><td class="num">—</td><td class="num">—</td><td class="num"><span class="down">−25.2%</span></td><td>주간 급락 = 공포 완화</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note cool" style="margin-top:14px">
+    <strong>섹터.</strong> 미국은 <strong>기술(<span class="up">+7.8%</span>)</strong>과 <strong>유틸리티(<span class="up">+2.8%</span>)</strong>가 주간 리더였다. AI 랠리가 기술주를 끌어올린 가운데, 데이터센터 전력 수요 테마로 유틸리티가 동반 강세를 보인 구도다. 금요일에는 S&amp;P500 11개 전 섹터가 이틀 연속 상승하며 상승의 폭이 넓어졌다.
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">3</span>한 주의 사건 타임라인 — 요일별로 본 반전</h2>
+  <p class="lead">같은 한 주 안에서 서사가 정반대로 뒤집혔다. S&amp;P500 일간 경로로 보면 월요일 급락 → 화요일 저점(장중 6,893.46) → 수·목·금 연속 반등이다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>날짜(KST 기준 간밤)</th><th>시장</th><th>핵심 사건</th></tr></thead>
+    <tbody>
+      <tr><td><strong>12/14(월)</strong></td><td><span class="down">급락</span></td><td>AI 지출 회의론·매파 금리 재부각으로 S&amp;P500 <span class="down">−1.47%</span>. 연초 희망적 출발이 반도체·AI주 의구심에 하루 만에 매도로 반전.<span class="evd"><button type="button" aria-expanded="false">근거2</button><span class="evd-pop"><span class="evd-src">12/14 월 급락 · 마감 보도 (2026-12-14)</span><span class="evd-sum">월요일 S&amp;P500 <strong>−1.47%</strong>. AI 투자 지속성에 대한 의구심과 매파적 금리 환경(12/9 연준 25bp 인상 직후)이 겹쳐 주요 지수가 1%+ 하락. 직전 주 다우는 −3.5%로 2주 연속 하락한 터였다.</span><a href="https://orientink.substack.com/p/wall-street-reverses-as-ai-doubt" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>12/15(화)</strong></td><td><span class="down">저점</span></td><td>S&amp;P500 장중 <span class="down">6,893.46</span>까지 밀리며 주간 저점. 국내는 외국인 매도 확대로 KOSPI <span class="down">−2.36%</span>.</td></tr>
+      <tr><td><strong>12/16(수)</strong></td><td><span class="up">반등 시작</span></td><td>S&amp;P500 <span class="up">+1.2%</span>로 바닥 확인. 국내 KOSPI는 장중 <span class="down">4,862.12</span>까지 급락했다가 5,000선을 지켜냄.</td></tr>
+      <tr><td><strong>12/17(목)</strong></td><td><span class="up">본격 랠리</span></td><td>AI 랠리 재점화로 S&amp;P500 <span class="up">+3.2%</span> 급등. 국내도 뉴욕 반등에 KOSPI <span class="up">+2.26%</span>(5,153.66)·KOSDAQ <span class="up">+1.49%</span>로 동반 상승.</td></tr>
+      <tr><td><strong>12/18(금)</strong></td><td><span class="up">상승 마무리</span></td><td>3연속 상승 완성, S&amp;P500 <span class="up">+1.46%</span>. 애플이 상승 주도, 마이크론은 실적 발표 후 하락. 약 <strong>7.6조 달러 규모 옵션 만기(쿼드러플 위칭)</strong>가 겹침.<span class="evd"><button type="button" aria-expanded="false">근거3</button><span class="evd-pop"><span class="evd-src">12/18 금 마감·옵션만기 · 마감 보도 (2026-12-18)</span><span class="evd-sum">금요일 3거래일 연속 상승으로 2025년 4월 이후 최강의 3일 랠리를 완성. 애플이 상승을 이끌고 마이크론은 하락. 금요일은 약 <strong>7.6조 달러 규모 옵션 만기</strong>가 집중되는 쿼드러플 위칭 데이.</span><a href="https://beinsure.com/news/sp-500-and-nasdaq-composite-recorded-strongest-three-day-gains-since-april-2025/" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note" style="margin-top:14px">
+    <strong>데이터 정직성.</strong> 요일별 일간 등락은 공개 마감 보도 기준이며, 국내 지수 종가·등락률은 토스증권 Open API 실측(KOSPI 12/17 종가 5,153.66·+2.26%, KOSDAQ 743.46·+1.49%)과 교차확인했다. 매체별로 방향·수치가 엇갈리는 개별 종목은 본문에서 제외했다.
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">4</span>승자와 패자 — AI는 올랐지만 메모리는 갈렸다</h2>
+  <p class="lead">한 주의 진짜 이야기는 "AI 랠리" 한 덩어리가 아니라 그 안의 균열이다. AI 로직·플랫폼은 질주했지만 메모리는 사상 최대 실적에도 홀로 밀렸다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>구분</th><th>대상</th><th>한 주 성격</th></tr></thead>
+    <tbody>
+      <tr><td><strong class="up">승자</strong></td><td>기술 섹터 (+7.8%)</td><td>AI 랠리 재점화의 직접 수혜. 나스닥 주간 <span class="up">+5.51%</span>를 견인.</td></tr>
+      <tr><td><strong class="up">승자</strong></td><td>애플 (AAPL)</td><td>금요일 상승을 주도하며 지수 마무리 랠리의 선봉.</td></tr>
+      <tr><td><strong class="up">승자</strong></td><td>유틸리티 (+2.8%)</td><td>데이터센터 전력 수요 테마로 기술주와 동반 강세.</td></tr>
+      <tr><td><strong class="up">승자</strong></td><td>KOSDAQ (+5.5%)</td><td>코스피 대비 4주 연속 2.5%p+ 아웃퍼폼, 성장·테마주 강세.</td></tr>
+      <tr><td><strong class="down">패자</strong></td><td>마이크론 (MU)</td><td>사상 최대 분기 매출에도 <strong>성장 둔화·NAND 수요 우려</strong>로 주 후반 <span class="down">−6~7%대</span> 하락.<span class="evd"><button type="button" aria-expanded="false">근거4</button><span class="evd-pop"><span class="evd-src">마이크론 FY1Q 실적 · 마감 보도 (2026-12-18)</span><span class="evd-sum">마이크론은 분기 매출 <strong>사상 최대</strong>를 기록하고 가이던스도 컨센 상회, 자사주 매입 한도 확대를 발표했음에도 주가는 <strong>약 6~7% 하락</strong>. 성장률 둔화와 NAND 플래시 수요 약화 경계가 매도 사유. HBM은 2027년 연간 물량이 완판됐다고 밝힘. (매체별 낙폭이 −6~8%로 다소 엇갈려 범위로 표기.)</span><a href="https://www.vlsi.kr/en/weekly-silicon-2026-12-20-en/" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong class="down">부진</strong></td><td>삼성전자·SK하이닉스</td><td>뉴욕 랠리를 온전히 추종 못함 — 12/18 삼성 <span class="down">−0.5%</span>·하이닉스 보합. 외국인·개인 매도.<span class="evd"><button type="button" aria-expanded="false">근거5</button><span class="evd-pop"><span class="evd-src">KR 반도체·외국인 수급 · 마감 보도 (2026-12-18)</span><span class="evd-sum">12/18 삼성전자 <strong>−0.5%</strong>, SK하이닉스는 강보합. 외국인·개인 순매도로 칩주가 월가 랠리를 따라가지 못했고, 외국인은 12/18까지 <strong>11거래일 연속 순매도</strong>. KOSPI는 5,150.48로 보합 마감.</span><a href="https://www.brecorder.com/news/40454247/south-korean-shares-end-flat-log-weekly-gain-on-tech-deals" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>왜 중요한가.</strong> 마이크론은 분기 매출 신기록과 함께 <strong>HBM 2027년 물량 완판</strong>을 밝혔는데도 주가가 빠졌다. 시장이 메모리를 볼 때 "지금 실적"이 아니라 <strong>성장률의 2차 미분(둔화 속도)과 NAND 사이클</strong>을 가격에 반영하고 있다는 신호다. 이 read-through는 국내 삼성전자·SK하이닉스의 심리에 직접 닿는다 — 지난주 둘이 뉴욕 랠리를 온전히 따라가지 못한 것도 같은 맥락이다. "AI = 무조건 상승"이 아니라 <strong>로직/플랫폼 vs 메모리의 다이버전스</strong>가 계속되는 국면으로 읽는 게 안전하다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">5</span>다음 주 관전 포인트 <span class="chip h2-chip">PCE·연휴 단축장</span></h2>
+  <div class="card">
+    <div class="prose">
+      <p><strong>한 문장.</strong> 크리스마스 연휴로 <strong>거래일이 4일로 짧아진</strong> 주이며, 수요일(12/23) <strong>11월 PCE 물가</strong>가 12/9 연준 인상 이후 시장이 받는 <strong>첫 인플레이션 확인</strong>이라는 점이 최대 변수다.</p>
+      <p><strong>예정된 일정.</strong> ① <strong>12/23(수) 11월 PCE</strong> — 헤드라인 전년비 <span class="down">+3.75%</span> 예상(10월 +3.8%에서 둔화), 근원 PCE 전월비 +0.2% 전망. 같은 날 <strong>내구재 주문·3분기 GDP 최종치</strong>도 발표. ② <strong>12/24(목) 조기 폐장</strong>(미 동부 오후 1시), <strong>12/25(금) 휴장</strong>. ③ <strong>앤트로픽(Anthropic)의 나스닥100 편입</strong>이 12/21(월) 개장 전 발효 — 패시브 리밸런싱 매수가 100억 달러+로 추정된다.<span class="evd"><button type="button" aria-expanded="false">근거6</button><span class="evd-pop"><span class="evd-src">다음 주 일정·PCE 전망 · 주간 전망 (2026-12-20)</span><span class="evd-sum">12/21 주간은 거래일 4일의 연휴 단축장. 수요일(12/23) 11월 PCE(헤드라인 전년비 3.75% 예상, 근원 전월비 +0.2%)·내구재·3분기 GDP 최종치 발표. 목요일 조기 폐장, 금요일 크리스마스 휴장. 앤트로픽 나스닥100 편입이 월요일 개장 전 발효(패시브 매수 100억 달러+ 추정).</span><a href="https://premarketdaily.com/2026/12/20/can-november-pce-settle-the-inflation-debate-after-the-feds-rate-hike/" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></p>
+      <p><strong>체크포인트.</strong> ① PCE가 예상대로 둔화하면 "연준 인상 사이클 종료" 기대가 강화되며 산타랠리에 연료가 되지만, <strong>근원이 예상을 웃돌면</strong> 10년물 5% 선 돌파 압력으로 되돌아올 수 있다. ② 국내는 <strong>외국인 순매도(11거래일 연속)가 끊기는지</strong>가 KOSPI 5,150선 안착의 관건 — 원/달러 1,350선 안정과 맞물린다. ③ 마이크론發 메모리 경계가 삼성전자·SK하이닉스로 얼마나 전이·완화되는지. ④ 연말 거래량이 얇아 <strong>옵션 만기 직후 변동성</strong>이 과대 표현될 수 있어 방향 해석에 주의.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:16px">
+    <strong>주의.</strong> 본 리포트는 월요일 국내 장 시작 전 기준으로 <strong>지난 한 주(12/14~12/18)</strong>를 정리한 것이다. 지수·금리·환율은 소스별 데이터 기준일을 표기했고(미 지수는 마감 보도, 국내·금리·환율은 토스 Open API·FRED·ECOS), 매체별로 엇갈리는 개별 종목 수치는 범위로 표기하거나 제외했다. 특정 종목의 매수·매도를 권유하지 않는다.
+  </div>
+</section>
+
+<footer>
+  <strong>출처 — 본문의 근거N 팝업과 번호가 같다.</strong>
+  <div class="srclist">
+  <span>근거1 12/18 미 마감 S&amp;P +1.46%(7,301.33)·나스닥 +1.92%·다우 +1.23%, 주간 +3.33%/+5.51%/+1.19% — <a href="https://ceoeconomy.com/article/nyse-market-close-2026-12-18">CEO Economy</a>, <a href="https://wiseview.ai/news/stock-market-week-in-review-week-of-2026-12-14">WiseView</a></span>
+  <span>근거2 12/14 월 S&amp;P −1.47%, AI 회의론·매파 금리(12/9 연준 25bp 인상 4.00~4.25%) — <a href="https://orientink.substack.com/p/wall-street-reverses-as-ai-doubt">Orient Ink</a>, <a href="https://www.nasdaq.com/articles/stock-market-news-dec-14-2026">Nasdaq</a></span>
+  <span>근거3 3연속 상승·2025년 4월 이후 최강 3일·약 7.6조 달러 옵션 만기 — <a href="https://beinsure.com/news/sp-500-and-nasdaq-composite-recorded-strongest-three-day-gains-since-april-2025/">Beinsure</a>, <a href="https://myweeklystock.substack.com/p/weekly-market-recap-dec-14-18-markets">My Weekly Stock</a></span>
+  <span>근거4 마이크론 사상 최대 매출에도 −6~7% 하락(성장 둔화·NAND 우려)·HBM 2027 완판 — <a href="https://www.vlsi.kr/en/weekly-silicon-2026-12-20-en/">VLSI</a>, <a href="https://tldrdailynews.com/news/business/business/micron-posts-record-earnings-but-stock-slides-as-memory-cycle-fears-persist-fgmq6m3-9g">TLDR</a></span>
+  <span>근거5 KR 12/18 삼성 −0.5%·하이닉스 보합, 외국인 11거래일 연속 순매도, KOSPI 5,150.48 — <a href="https://www.brecorder.com/news/40454247/south-korean-shares-end-flat-log-weekly-gain-on-tech-deals">Business Recorder</a>, <a href="https://en.sedaily.com/market/2026/12/18/kospi-slips-to-5150-despite-wall-street-rally">Seoul Economic Daily</a></span>
+  <span>근거6 12/21 주간 일정: 12/23 11월 PCE(3.75% 예상)·GDP·내구재, 목 조기폐장·금 휴장, 앤트로픽 나스닥100 편입 — <a href="https://premarketdaily.com/2026/12/20/can-november-pce-settle-the-inflation-debate-after-the-feds-rate-hike/">Premarket Daily</a>, <a href="https://tradingeconomics.com/articles/12182026183700.htm">Trading Economics</a></span>
+  </div>
+  데이터 출처: 토스증권 Open API(국내 지수·금리·환율 스냅샷), 미 증시 마감 공개 보도, 한국은행 ECOS(기준금리·원/달러), 미 FRED(미 10년물·달러지수). 2026-12-21 오전 작성 기준, 지난 한 주(12/14~12/18) 정리. 각 지표는 소스별 확정 시점(기준일)을 표기했다 — 원/달러·기준금리 12/18, 미 10년물 12/17, 달러지수 12/11. <strong>작성·발간: 2026-12-21 KST</strong>.<br>
+  본 자료는 개인 학습·정보 제공용이며 특정 종목의 매수·매도를 권유하지 않는다. 투자 판단과 그 결과의 책임은 투자자 본인에게 있다.
+</footer>
+
+</div>
+<script>
+(function () {
+  let open = null;
+  function close() { if (!open) return; open.classList.remove("on"); open.querySelector("button").setAttribute("aria-expanded", "false"); open = null; }
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest(".evd > button");
+    if (btn) { const host = btn.parentElement; if (open === host) { close(); return; } close(); open = host; host.classList.add("on"); btn.setAttribute("aria-expanded", "true");
+      const pop = host.querySelector(".evd-pop"), r = btn.getBoundingClientRect(); pop.style.left = "0px"; pop.style.top = "0px";
+      const pw = pop.offsetWidth, ph = pop.offsetHeight; const x = Math.min(Math.max(8, r.left), window.innerWidth - pw - 8); let y = r.bottom + 8; if (y + ph > window.innerHeight - 8) y = r.top - ph - 8;
+      pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+    } else if (!e.target.closest(".evd-pop")) close();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  window.addEventListener("scroll", close, true);
+})();
+</script>
+<script data-goatcounter="https://nextiar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
