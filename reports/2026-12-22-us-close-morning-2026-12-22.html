@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-symbols" content="">
+<title>US 마감 시황 — 메가캡이 지수 나흘째 밀어올렸지만, 반도체는 메모리·장비가 홀로 약했다</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌏</text></svg>">
+<style>
+:root {
+  --page: #f9f9f7; --card: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e;
+  --muted: #898781; --grid: #e1e0d9; --axis: #c3c2b7; --accent: #2a78d6;
+  --hot: #d03b3b; --hot-bg: rgba(208,59,59,0.09);
+  --border: rgba(11,11,11,0.10); --tip-bg: rgba(252,252,251,0.97);
+  --up: #d03b3b; --down: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d0d0d; --card: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7;
+    --muted: #898781; --grid: #2c2c2a; --axis: #383835; --accent: #3987e5;
+    --hot: #e66767; --hot-bg: rgba(230,103,103,0.13);
+    --border: rgba(255,255,255,0.10); --tip-bg: rgba(26,26,25,0.97);
+    --up: #e66767; --down: #3987e5;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 40px 22px 64px; }
+.eyebrow { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+header h1 { font-size: 27px; line-height: 1.3; margin: 8px 0 10px; letter-spacing: -0.01em; }
+header .sub { color: var(--ink-2); font-size: 14.5px; margin: 0; }
+header .stamp { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums; border: 1px solid var(--border); border-radius: 99px; padding: 3px 12px; }
+section { margin-top: 52px; }
+h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center;
+  gap: 11px; margin: 0 0 4px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+h2 .idx { background: var(--accent); color: #fff; width: 28px; height: 28px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex: none; }
+h2 .h2-chip { margin-left: auto; }
+.lead { color: var(--ink-2); font-size: 13.5px; margin: 14px 0 16px; }
+.grid { display: grid; gap: 12px; }
+.tiles { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-top: 18px; }
+.tile { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px 17px 13px; }
+.tile.lead-tile { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile .lbl { font-size: 11.5px; color: var(--muted); }
+.tile .val { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .val small { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.tile .val.up { color: var(--up); } .tile .val.down { color: var(--down); }
+.tile .delta { font-size: 11.5px; color: var(--ink-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .delta.up { color: var(--up); font-weight: 600; } .tile .delta.down { color: var(--down); font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 4px; background: var(--hot-bg); color: var(--hot);
+  font-size: 11px; font-weight: 650; border-radius: 99px; padding: 2px 10px; }
+.chip.cool { background: rgba(42,120,214,0.10); color: var(--accent); }
+.chip.under { background: rgba(42,120,214,0.12); color: var(--down); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px 16px; }
+.card + .card { margin-top: 14px; }
+.card h3 { margin: 0 0 8px; font-size: 15px; }
+.prose p { margin: 0 0 12px; color: var(--ink-2); font-size: 14px; }
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { color: var(--ink); }
+.up { color: var(--up); font-weight: 600; }
+.down { color: var(--down); font-weight: 600; }
+.note { border-left: 3px solid var(--hot); background: var(--hot-bg); border-radius: 0 8px 8px 0;
+  padding: 10px 14px; font-size: 12.5px; color: var(--ink-2); margin: 0 0 16px; }
+.note strong { color: var(--hot); }
+.note.cool { border-left-color: var(--accent); background: rgba(42,120,214,0.08); }
+.note.cool strong { color: var(--accent); }
+.note.tldr .tldr-h { display:block; margin-bottom:7px; }
+.note.tldr .tldr-item { display:block; margin-top:7px; text-indent:-1.15em; padding-left:1.15em; }
+.note.tldr .tldr-item:first-of-type { margin-top:0; }
+details.en-abstract { border: 1px solid var(--border); border-radius: 12px; background: var(--card); margin-top: 16px; }
+details.en-abstract summary { cursor: pointer; padding: 12px 18px; list-style: none; display: flex; align-items: center; gap: 9px; }
+details.en-abstract summary::-webkit-details-marker { display: none; }
+details.en-abstract summary::before { content: "▸"; color: var(--muted); font-size: 13px; }
+details.en-abstract[open] summary::before { content: "▾"; }
+details.en-abstract .ena-t { font-weight: 650; font-size: 13.5px; }
+details.en-abstract .ena-s { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-left: auto; }
+details.en-abstract .inner { padding: 0 18px 14px; }
+details.en-abstract .inner p { margin: 0 0 10px; font-size: 13.5px; color: var(--ink-2); line-height: 1.7; }
+details.en-abstract .inner p:last-child { margin-bottom: 0; }
+details.en-abstract .inner strong { color: var(--ink); }
+details.en-abstract .ena-note { font-size: 11.5px; color: var(--muted); }
+.tbl-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11.5px; letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--axis); padding: 7px 10px; white-space: nowrap; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td { border-bottom: 1px solid var(--grid); padding: 8px 10px; font-variant-numeric: tabular-nums; color: var(--ink-2); vertical-align: top; }
+td strong { color: var(--ink); font-weight: 650; }
+.evd { display: inline-block; line-height: 1; vertical-align: baseline; }
+.evd > button { all: unset; cursor: pointer; font-size: 10px; font-weight: 700; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 99px; padding: 1px 6px; line-height: 1.4;
+  background: rgba(42,120,214,0.08); white-space: nowrap; }
+.evd > button:hover, .evd.on > button { background: var(--accent); color: #fff; }
+.evd-pop { display: none; position: fixed; z-index: 30; width: min(340px, calc(100vw - 24px));
+  background: var(--tip-bg); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18); padding: 12px 14px; font-size: 12.5px; line-height: 1.6;
+  text-align: left; font-weight: 400; }
+.evd.on .evd-pop { display: block; }
+.evd-pop .evd-src { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.evd-pop .evd-sum { display: block; color: var(--ink-2); margin-bottom: 8px; }
+.evd-pop .evd-sum strong { color: var(--ink); }
+.evd-pop a { color: var(--accent); font-weight: 650; font-size: 12px; text-decoration: none; }
+.evd-pop .evd-nolink { font-size: 11px; color: var(--muted); }
+footer { color: var(--muted); font-size: 12px; line-height: 1.7; border-top: 1px solid var(--grid); padding-top: 18px; margin-top: 48px; }
+footer a { color: var(--accent); text-decoration: none; }
+footer .srclist span { display: block; margin-bottom: 3px; }
+</style>
+<link rel="canonical" href="https://report.devindgkim.net/reports/2026-12-22-us-close-morning-2026-12-22.html">
+<meta property="og:title" content="US 마감 시황 — 메가캡이 지수 나흘째 밀어올렸지만, 반도체는 메모리·장비가 홀로 약했다">
+<meta property="og:description" content="간밤 뉴욕은 AI 메가캡이 지수를 나흘째 끌어올렸지만 메모리(마이크론)·장비(대중 수출통제)는 홀로 약했다 — 오늘 국내 장은 삼성전자·SK하이닉스가 어느 신호를 따르느냐가 핵심.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI AGENT RESEARCH">
+<meta property="og:url" content="https://report.devindgkim.net/reports/2026-12-22-us-close-morning-2026-12-22.html">
+<meta name="description" content="간밤 뉴욕은 AI 메가캡이 지수를 나흘째 끌어올렸지만 메모리(마이크론)·장비(대중 수출통제)는 홀로 약했다 — 오늘 국내 장은 삼성전자·SK하이닉스가 어느 신호를 따르느냐가 핵심.">
+<meta property="og:image" content="https://report.devindgkim.net/og/2026-12-22-us-close-morning-2026-12-22.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+<div class="report-home" style="margin:0 0 -8px;"><a href="/" aria-label="홈으로" title="홈으로" style="color:var(--accent);display:inline-flex;padding:2px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></a></div>
+
+<header>
+  <div class="eyebrow">개인용 투자 리서치 · US 마감 시황 심층 (US Close Wrap)</div>
+  <h1>US 마감 시황 — 메가캡이 지수 나흘째 밀어올렸지만, 반도체는 <span class="down">메모리·장비가 홀로 약했다</span></h1>
+  <p class="sub">2026년 12월 22일(화) 국내 장 시작 전 기준 · 전일 미 증시(12/21 월 마감) 반영. 간밤 뉴욕 3대 지수는 <strong>나흘 연속 상승</strong>했다 — <strong>알파벳 <span class="up">+3.2%</span>·MS <span class="up">+2.7%</span>·메타 <span class="up">+2.5%</span></strong> 등 AI 메가캡이 지수를 끌어올렸다. 그러나 지수 이면에서 <strong>반도체는 갈라졌다</strong> — 마이크론發 메모리 약세가 이어지고(<span class="down">−1.4%</span>, 금요일 <span class="down">−8%</span>에 더해), 대중 수출통제 입법에 장비주(램리서치·KLA·AMAT)가 밀렸다. 미 10년물은 <strong>≈5.0%</strong>로 고금리가 여전하다. 오늘 국내 장의 핵심은 이 <strong>'메가캡 강세 vs 메모리·장비 약세'가 삼성전자·SK하이닉스로 어떻게 전이되느냐</strong>다. <strong>정보용이며 매매 권유가 아니다.</strong></p>
+  <span class="stamp nx-pubstamp">📝 작성·발간 2026-12-22 06:00 KST · 화~토 자동 발간 슬롯</span>
+</header>
+
+<div class="note cool" style="margin-top:20px">
+  <strong>매크로 스냅샷 (2026-12-22 오전).</strong> 원/달러 <strong>1,340.90원</strong>(전일 1,349.90 → 원화 9원 강세, 외국인 수급 우호) · 미 국채 10년물 <strong>≈5.0%</strong>(12/21 마감 보도, FRED 확정 4.99%) · 한국 기준금리 3.25% · 달러지수 125.16 · KOSPI 5,150.48(12/18 확정). 간밤 미 위험선호는 나흘째 이어졌지만 금리는 5% 선에 머물고 반도체 내부는 방향이 엇갈렸다.</div>
+
+<section>
+  <h2><span class="idx">1</span>간밤 뉴욕 한눈에 <span class="chip cool h2-chip">리스크 온 · 반도체는 갈림</span></h2>
+  <p class="lead">미 지수는 공개 마감 보도 및 토스증권 Open API, 금리·환율은 미 FRED·한국은행 ECOS 기준. 등락 색은 국내 관례(상승 <span class="up">빨강</span>·하락 <span class="down">파랑</span>)를 따른다.</p>
+  <div class="grid tiles">
+    <div class="tile lead-tile"><div class="lbl">간밤 뉴욕 (12/21 마감)</div><div class="val up">리스크 온</div><div class="delta">3대 지수 나흘째 상승 · AI 메가캡 주도</div></div>
+    <div class="tile"><div class="lbl">S&amp;P 500</div><div class="val up">7,349.16</div><div class="delta up">▲ +0.66% (+47.83)</div></div>
+    <div class="tile"><div class="lbl">나스닥 종합</div><div class="val up">25,017.28</div><div class="delta up">▲ +0.52% · 메가캡 견인</div></div>
+    <div class="tile"><div class="lbl">오늘 국내 장 관전</div><div class="val down">메모리·장비 약세</div><div class="delta">마이크론·대중 수출통제 → 삼성·하이닉스</div></div>
+  </div>
+  <div class="note cool tldr" style="margin-top:16px">
+    <strong class="tldr-h">세 줄 요약</strong>
+    <div class="tldr-item">① 간밤 뉴욕은 <strong>3대 지수 나흘 연속 상승</strong> — <strong>알파벳 <span class="up">+3.2%</span>·MS <span class="up">+2.7%</span>·메타 <span class="up">+2.5%</span></strong> 등 AI 메가캡(커뮤니케이션서비스 <span class="up">+2.6%</span>)이 지수를 밀어올렸고, 성탄 단축 주간의 연말 랠리 기대가 심리를 지지했다.</div>
+    <div class="tldr-item">② 그러나 반도체는 <strong>세 갈래로 쪼개졌다</strong> — ⓐ 메모리(마이크론)는 '맥빠지는 가이던스' 여진으로 약세, ⓑ 장비(램리서치·KLA·AMAT)는 <strong>대중 AI칩 수출통제 입법</strong>에 하락, ⓒ 엔비디아는 수출규제 조사로 보합권, 반면 브로드컴·하이퍼스케일러는 버텼다.</div>
+    <div class="tldr-item">③ 오늘 국내 장은 <strong>메가캡發 위험선호와 메모리·장비發 압력이 맞붙는 구간</strong>이다. 미 10년물 <span class="down">≈5.0%</span> 고금리와 원화 강세(외국인 우호)가 서로 당기는 가운데, 삼성전자·SK하이닉스가 어느 신호를 따르느냐가 방향을 가른다.</div>
+  </div>
+  <details class="en-abstract">
+    <summary><span class="ena-t">English summary</span><span class="ena-s">3-min read</span></summary>
+    <div class="inner">
+      <p>US stocks closed higher for a fourth straight session on Monday, Dec 21, 2026, with the <strong>S&amp;P 500 +0.66% (7,349.16)</strong>, <strong>Nasdaq +0.52% (25,017.28)</strong> and <strong>Dow +0.45% (49,799.83)</strong>. AI megacaps led — Alphabet +3.2%, Microsoft +2.7%, Meta +2.5% — lifting communication services (+2.6%) during the holiday-shortened week.</p>
+      <p>Beneath the index, semiconductors split three ways: <strong>memory</strong> stayed soft as Micron fell another 1.4% after its post-earnings 8% Friday drop on "underwhelming" margin guidance; <strong>equipment</strong> names (Lam Research, KLA, Applied Materials) retreated as Congress advanced stricter China AI-chip export controls; <strong>Nvidia</strong> was muted amid export scrutiny while Broadcom held up.</p>
+      <p>The 10-year Treasury yield sat near <strong>5.0%</strong>, a persistent headwind, and the next major data (PCE, Q3 GDP) lands midweek. For Korea, the read-through is mixed: megacap AI capex strength supports the logic/HBM chain, but Micron's cautious guidance and the China export-control overhang pressure Samsung Electronics and SK Hynix. A firmer won is supportive for foreign flows.</p>
+      <p class="ena-note">Figures follow the Korean original.</p>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2><span class="idx">2</span>간밤 뉴욕 마감 — 메가캡이 끌고, 지수는 나흘째</h2>
+  <p class="lead">AI 메가캡(알파벳·MS·메타)이 커뮤니케이션서비스·기술 섹터를 밀어올리며 3대 지수가 나흘 연속 올랐다. 다만 그날 미국에서 발표된 주요 지표는 없었고(시카고 연은 활동지수 정도), 핵심 매크로(PCE·3분기 GDP)는 주 중반으로 예정돼 '지표 공백 속 심리장'이었다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>지수 / 지표</th><th class="num">12/21 종가</th><th class="num">전일 대비</th><th>메모</th></tr></thead>
+    <tbody>
+      <tr><td><strong>S&amp;P 500</strong></td><td class="num">7,349.16</td><td class="num"><span class="up">+0.66%</span></td><td>나흘째 상승, 메가캡 주도<span class="evd"><button type="button" aria-expanded="false">근거1</button><span class="evd-pop"><span class="evd-src">미 증시 마감 · Yahoo Finance (2026-12-21)</span><span class="evd-sum">12/21 마감 S&amp;P 500 <strong>7,349.16 (+0.66%, +47.83)</strong>, 나스닥 <strong>25,017.28 (+0.52%)</strong>, 다우 <strong>49,799.83 (+0.45%)</strong>. 10년물 ≈5.01%. 성탄 단축 주간 나흘째 상승. (일부 마감 피드는 S&amp;P 7,344.23/다우 49,830.80로 소폭 다르게 집계.)</span><a href="https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-monday-december-21-130322343.html" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>나스닥 종합</strong></td><td class="num">25,017.28</td><td class="num"><span class="up">+0.52%</span></td><td>+129.10p · 메가캡·커뮤니케이션</td></tr>
+      <tr><td><strong>다우 산업</strong></td><td class="num">49,799.83</td><td class="num"><span class="up">+0.45%</span></td><td>+225.20p</td></tr>
+      <tr><td>미 국채 10년물</td><td class="num">≈5.01%</td><td class="num"><span class="up">소폭 상승</span></td><td>5% 선 고착, 성장주엔 부담</td></tr>
+      <tr><td>그날 매크로</td><td class="num">—</td><td class="num">—</td><td>주요 지표 공백(PCE·3Q GDP는 주 중반)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>해석.</strong> 상승의 엔진은 <strong>AI 메가캡</strong>이었다. <strong>알파벳 <span class="up">+3.2%</span>·마이크로소프트 <span class="up">+2.7%</span>·메타 <span class="up">+2.5%</span></strong>가 커뮤니케이션서비스 섹터(<span class="up">+2.6%</span>)를 끌어올리며, 최근 AI 관련주 조정에서의 회복을 이어갔다. 단축 주간 특유의 얇은 거래 속에서 연말 랠리 기대가 심리를 받쳤다.<span class="evd"><button type="button" aria-expanded="false">근거2</button><span class="evd-pop"><span class="evd-src">메가캡 랠리가 반도체 약세 상쇄 · GV Wire (2026-12-21)</span><span class="evd-sum">알파벳 <strong>+3.2%</strong>·MS <strong>+2.7%</strong>·메타 <strong>+2.5%</strong>, 커뮤니케이션서비스 지수 <strong>+2.6%</strong>로 지수를 견인. 반면 필라델피아 반도체지수는 장중 하락, 마이크론 −1.4%(아거스 목표가 $1,500→$1,200 하향). 엔비디아는 수출규제 조사로 거래 '무덤덤'.</span><a href="https://gvwire.com/2026/12/21/wall-street-eyes-fourth-day-of-gains-as-megacaps-rally-offset-chip-weakness/" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></p>
+      <p><strong>그러나 금리가 발목.</strong> 미 10년물은 <strong>≈5.0%</strong>에서 소폭 더 올랐다. 밸류에이션이 높은 성장주엔 구조적 부담이지만, 이날은 메가캡 이익 모멘텀이 그 부담을 눌렀다. 나스닥에는 '데드크로스'(단기 이평선이 장기선을 하향 돌파)가 나왔는데도 오히려 반등이 나와, 기술적 신호와 실제 흐름이 엇갈린 하루였다.<span class="evd"><button type="button" aria-expanded="false">근거3</button><span class="evd-pop"><span class="evd-src">나스닥 데드크로스·연말 랠리 · 24/7 Wall St / XTB (2026-12-21)</span><span class="evd-sum">나스닥에 데드크로스가 나왔음에도 주가는 상승. 월가는 "2025년 4월 이후 최고의 상승 흐름"으로 평가. 단축 주간·지표 공백 속 심리장. 핵심 매크로(PCE·3분기 GDP)는 주 중반 예정.</span><a href="https://247wallst.com/investing/2026/12/21/the-nasdaq-got-a-death-cross-and-stocks-took-off-is-the-sp-500-next/" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">3</span>지수 이면의 균열 — 반도체 '메모리 · 로직 · 장비' 세 갈래</h2>
+  <p class="lead">이날의 진짜 이야기는 반도체 <strong>내부</strong>에 있었다. 하나의 '반도체 랠리'가 아니라 <strong>메모리·로직(AI컴퓨트)·장비</strong>가 서로 다른 방향으로 움직였다. 국내와 직결되는 영역이라 하위까지 갈라서 본다. 반도체지수(SOX/PHLX)의 종가 등락은 매체별로 <strong>−2.4% ~ +0.1%</strong>로 엇갈려(장중 2%+ 하락 후 낙폭 축소) <strong>확정치는 확인불가</strong>로 둔다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>하위 섹터</th><th>간밤 미국 (12/21)</th><th class="num">방향</th><th>국내 직결 read-through</th></tr></thead>
+    <tbody>
+      <tr><td><strong>메모리 (DRAM/HBM)</strong></td><td>마이크론(MU) — 실적 후 '맥빠지는 가이던스' 여진 지속</td><td class="num"><span class="down">−1.4%</span></td><td>삼성전자·SK하이닉스 심리 직결 — 혼재(HBM 긍정 vs 마진 경계)<span class="evd"><button type="button" aria-expanded="false">근거4</button><span class="evd-pop"><span class="evd-src">마이크론 가이던스 평가 · Yahoo Finance / CNBC (2026-12)</span><span class="evd-sum">마이크론 FY1Q 매출 <strong>$63.61B</strong>(+17.3% QoQ, 가이던스 상단 상회)·<strong>HBM 2027년 물량 완판</strong>·DRAM 가격 <strong>+10% QoQ</strong>로 강했으나, <strong>신규 팹 초기비용·횡보 총마진 가이던스·중국 소비 둔화</strong>를 들어 "일부 가이던스가 맥빠진다"는 평가에 금요일 <strong>약 −8%</strong>($793 부근) 급락, 12/21 추가 <strong>−1.4%</strong>. 2Q 가이던스 매출 $68B±1.5.</span><a href="https://finance.yahoo.com/markets/stocks/article/micron-stock-slumps-as-wall-street-says-some-guidance-was-underwhelming-171536827.html" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>로직 / AI 컴퓨트</strong></td><td>엔비디아(NVDA) 수출규제 조사로 보합권 · 브로드컴(AVGO) 소폭 강세 · 하이퍼스케일러(알파벳·MS·메타) 강세</td><td class="num"><span class="up">혼조~강</span></td><td>AI 투자(capex) 지속 신호 — 국내 AI 밸류체인(HBM·기판·냉각)에 우호</td></tr>
+      <tr><td><strong>장비</strong></td><td>램리서치(LRCX)·KLA·어플라이드머티리얼즈(AMAT) — 대중 AI칩 수출통제 입법에 하락</td><td class="num"><span class="down">−1.4~−1.8%</span></td><td>국내 소부장·장비주 투자심리 하방 변수 (대중 규제 확산 경로)<span class="evd"><button type="button" aria-expanded="false">근거5</button><span class="evd-pop"><span class="evd-src">대중 AI칩 수출통제 입법 · aktiencheck / U.S. News (2026-12-21)</span><span class="evd-sum">미 상원이 일요일(12/20) 대중 AI칩 <strong>수출통제 강화 패키지</strong>를 통과, 하원이 뒤이을 전망. 이에 장비주 <strong>램리서치 −1.8%·KLA −1.6%·AMAT −1.4%</strong>(프리마켓~장중) 하락. 엔비디아는 수출규제·CEO 청문 이슈로 거래 무덤덤.</span><a href="https://aktiencheck.de/en/artikel/wall-street-heute-21-12-2026" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note" style="margin-top:14px">
+    <strong>데이터 정직성.</strong> 간밤 개별 반도체주 등락은 <strong>공개 마감·장중 보도 기준</strong>이며(장비주 일부는 프리마켓~장중 수치), 토스 실시간 시세로 교차확인을 권한다. 반도체지수(SOX/PHLX) 종가 등락은 매체별로 방향이 엇갈려 <strong>확인불가</strong>로 남겼다 — 방향이 명확하지 않은 수치는 지어내지 않는다.
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>왜 중요한가.</strong> 국내 증시의 핵심 변수가 바로 이 <strong>메모리·AI 밸류에이션 논쟁</strong>이다. 마이크론은 <strong>매출·HBM 완판(2027년)·DRAM 가격 +10%</strong>처럼 수요는 강했지만, 시장은 <strong>총마진 횡보 가이던스와 신규 팹 비용·중국 소비 둔화</strong>에 더 무게를 뒀다 — "수요는 좋은데 수익성 레버리지가 기대만큼이냐"는 질문이다. 이는 오늘 <strong>삼성전자·SK하이닉스</strong>에 양방향 read-through를 준다: HBM·DRAM 가격 신호는 긍정, 마진·중국 수요 경계는 부담.</p>
+      <p><strong>장비는 정책 리스크.</strong> 상원이 통과시킨 <strong>대중 AI칩 수출통제 강화</strong>는 램리서치·KLA·AMAT 같은 장비주를 눌렀다. 국내 소부장·장비 밸류체인에도 '대중 규제 확산' 경로로 심리적 하방 변수가 된다 — 다만 이는 정책 헤드라인 단계라 실제 영향 범위는 하원 통과·시행 세칙을 더 봐야 한다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">4</span>매크로 스냅샷 — 금리·환율·지수</h2>
+  <p class="lead">한국은행 ECOS(기준금리·원/달러)·미 FRED(미 금리·달러지수)·토스 Open API(미 ETF) 실측 기준. <strong>데이터 기준일을 함께 표기</strong>한다 — 소스별 확정 시점이 달라 스테일 여부가 보이도록 하는 것이 원칙이다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>지표</th><th class="num">값</th><th class="num">직전</th><th>기준일 · 출처</th></tr></thead>
+    <tbody>
+      <tr><td><strong>원/달러</strong></td><td class="num">1,340.90원</td><td class="num">1,349.90원</td><td>12/22 · ECOS <span class="down">(원화 강세 9.0원)</span></td></tr>
+      <tr><td><strong>한국 기준금리</strong></td><td class="num">3.25%</td><td class="num">동결</td><td>ECOS</td></tr>
+      <tr><td><strong>미 10년물 (마감 보도)</strong></td><td class="num">≈5.01%</td><td class="num">소폭 상승</td><td>12/21 · 마감 보도</td></tr>
+      <tr><td>미 10년물 (FRED 확정)</td><td class="num">4.99%</td><td class="num">—</td><td>FRED DGS10(확정은 T+1)</td></tr>
+      <tr><td><strong>달러지수</strong></td><td class="num">125.16</td><td class="num">—</td><td>FRED DTWEXBGS</td></tr>
+      <tr><td>SPY (미 ETF 프록시)</td><td class="num">731.48$</td><td class="num"><span class="up">+0.56%</span></td><td>토스 Open API</td></tr>
+      <tr><td>KOSPI / KOSDAQ</td><td class="num">5,150.48 / 746.92</td><td class="num">—</td><td>12/18 확정치</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note cool" style="margin-top:14px">
+    <strong>읽는 법.</strong> FRED 일일 시계열은 확정에 하루 정도 시차가 있어 <strong>10년물이 표에 두 값</strong>으로 보인다 — FRED 확정치(4.99%)와 12/21 마감 보도치(≈5.01%). 시황 해석엔 간밤 보도치를, 매크로 추세엔 FRED 확정치를 쓴다. <strong>10년물이 5% 선에 고착</strong>된 점이 핵심 — 메가캡 랠리에도 금리 부담은 사라지지 않았다. 환율은 원화가 9원 강세로 돌아 외국인 수급에 우호적이다. KR CPI 는 이날 수집에 실패해 생략한다(정직 표기).
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">5</span>오늘(12/22) 국내 장 시사점 <span class="chip h2-chip">엇갈린 신호</span></h2>
+  <div class="card">
+    <div class="prose">
+      <p><strong>한 문장.</strong> 간밤 뉴욕은 AI 메가캡이 지수를 나흘째 밀어올렸지만 <strong>메모리(마이크론 <span class="down">−1.4%</span>)·장비(수출통제)는 홀로 약했다</strong> — 오늘 국내 장은 이 '위험선호 vs 반도체 하위 약세'의 줄다리기에서 <strong>삼성전자·SK하이닉스가 어느 쪽을 따르느냐</strong>가 핵심이다.</p>
+      <p><strong>맥락.</strong> 마이크론은 실적 자체(매출·HBM 2027년 완판·DRAM +10%)는 강했으나 <strong>마진 가이던스·신규 팹 비용·중국 소비 둔화</strong> 우려로 금요일 <span class="down">−8%</span>에 이어 간밤 <span class="down">−1.4%</span> 추가 하락했다. 이는 국내 메모리 투톱에 <strong>'수요는 좋되 수익성 레버리지 의심'</strong>이라는 양면 신호를 준다. 동시에 알파벳·MS·메타의 강세는 <strong>AI capex 지속</strong>을 시사해 HBM·기판·냉각 등 국내 AI 밸류체인엔 우호적이다.</p>
+      <p><strong>체크포인트.</strong> ① 삼성전자·SK하이닉스가 간밤 마이크론 약세를 얼마나 반영하는지(개장 갭·초반 거래대금), ② 메가캡發 <strong>AI 로직/컴퓨트 강세</strong>가 국내 HBM·소부장으로 선별 확산되는지, ③ <strong>대중 AI칩 수출통제</strong> 입법(하원 통과 여부)이 국내 장비·소부장 심리에 주는 하방 압력, ④ 원/달러 원화 강세에 <strong>외국인 순매수</strong>가 실제로 붙는지, ⑤ 미 10년물 <span class="down">≈5.0%</span> 고금리와 주 중반 <strong>미 PCE·3분기 GDP</strong> 앞에서 위험선호가 유지되는지.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:16px">
+    <strong>주의.</strong> 본 브리핑은 국내 장 시작 전(오전 6시대) 조회 기준으로, 간밤 미 증시 마감·매크로 스냅샷을 정리한 것이다. 개별 반도체주 등락은 공개 마감·장중 보도에 기반하며 개장 후 실제 흐름은 다를 수 있다. 특정 종목의 매수·매도를 권유하지 않는다.
+  </div>
+</section>
+
+<footer>
+  <strong>출처 — 본문의 근거N 팝업과 번호가 같다.</strong>
+  <div class="srclist">
+  <span>근거1 12/21 마감 S&amp;P 7,349.16(+0.66%)·나스닥 25,017.28(+0.52%)·다우 49,799.83(+0.45%)·10년물 ≈5.01% — <a href="https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-monday-december-21-130322343.html">Yahoo Finance</a></span>
+  <span>근거2 메가캡 랠리(알파벳 +3.2%·MS +2.7%·메타 +2.5%)가 반도체 약세 상쇄 — <a href="https://gvwire.com/2026/12/21/wall-street-eyes-fourth-day-of-gains-as-megacaps-rally-offset-chip-weakness/">GV Wire</a></span>
+  <span>근거3 나스닥 데드크로스에도 반등·"2025년 4월 이후 최고 상승 흐름" — <a href="https://247wallst.com/investing/2026/12/21/the-nasdaq-got-a-death-cross-and-stocks-took-off-is-the-sp-500-next/">24/7 Wall St</a>, <a href="https://www.xtb.com/en/market-analysis/morning-wrap-the-best-run-on-wall-street-since-april-2025-21-12-2026">XTB</a></span>
+  <span>근거4 마이크론 FY1Q 매출 $63.61B·HBM 2027 완판·DRAM +10%이나 마진 가이던스 '맥빠짐'에 −8%(금)+−1.4%(월) — <a href="https://finance.yahoo.com/markets/stocks/article/micron-stock-slumps-as-wall-street-says-some-guidance-was-underwhelming-171536827.html">Yahoo Finance</a>, <a href="https://www.cnbc.com/2026/12/18/micron-closes-2026-on-reassuring-note-for-ai-buildout-skeptics-remain.html">CNBC</a></span>
+  <span>근거5 대중 AI칩 수출통제 입법에 장비주(램리서치·KLA·AMAT) 하락 — <a href="https://aktiencheck.de/en/artikel/wall-street-heute-21-12-2026">aktiencheck</a>, <a href="https://money.usnews.com/investing/news/articles/2026-12-21/wall-st-futures-edge-up-as-chips-megacaps-fuel-year-end-rally-hopes">U.S. News</a></span>
+  </div>
+  데이터 출처: 토스증권 Open API(미 ETF·시세), 미 마감 공개 보도, 한국은행 ECOS(기준금리·원/달러), 미 FRED(미 10년물·달러지수). 2026-12-22 오전 조회 기준(전일 12/21 미 증시 마감 반영). 각 지표는 소스별 확정 시점(기준일)을 표기했다. <strong>작성·발간: 2026-12-22 06:00 KST</strong>.<br>
+  본 자료는 개인 학습·정보 제공용이며 특정 종목의 매수·매도를 권유하지 않는다. 투자 판단과 그 결과의 책임은 투자자 본인에게 있다.
+</footer>
+
+</div>
+<script>
+(function () {
+  let open = null;
+  function close() { if (!open) return; open.classList.remove("on"); open.querySelector("button").setAttribute("aria-expanded", "false"); open = null; }
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest(".evd > button");
+    if (btn) { const host = btn.parentElement; if (open === host) { close(); return; } close(); open = host; host.classList.add("on"); btn.setAttribute("aria-expanded", "true");
+      const pop = host.querySelector(".evd-pop"), r = btn.getBoundingClientRect(); pop.style.left = "0px"; pop.style.top = "0px";
+      const pw = pop.offsetWidth, ph = pop.offsetHeight; const x = Math.min(Math.max(8, r.left), window.innerWidth - pw - 8); let y = r.bottom + 8; if (y + ph > window.innerHeight - 8) y = r.top - ph - 8;
+      pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+    } else if (!e.target.closest(".evd-pop")) close();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  window.addEventListener("scroll", close, true);
+})();
+</script>
+<script data-goatcounter="https://nextiar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
