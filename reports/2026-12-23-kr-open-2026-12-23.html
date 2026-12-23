@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-symbols" content="">
+<title>코스피 개장 점검 — 간밤 美 반도체 급락에도 '선반영+저가매수'로 대형 반도체 주도 갭업, 코스닥은 홀로 소외</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌅</text></svg>">
+<style>
+:root {
+  --page: #f9f9f7; --card: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e;
+  --muted: #898781; --grid: #e1e0d9; --axis: #c3c2b7; --accent: #2a78d6;
+  --hot: #d03b3b; --hot-bg: rgba(208,59,59,0.09);
+  --border: rgba(11,11,11,0.10); --tip-bg: rgba(252,252,251,0.97);
+  --up: #d03b3b; --down: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d0d0d; --card: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7;
+    --muted: #898781; --grid: #2c2c2a; --axis: #383835; --accent: #3987e5;
+    --hot: #e66767; --hot-bg: rgba(230,103,103,0.13);
+    --border: rgba(255,255,255,0.10); --tip-bg: rgba(26,26,25,0.97);
+    --up: #e66767; --down: #3987e5;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 40px 22px 64px; }
+.eyebrow { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+header h1 { font-size: 27px; line-height: 1.3; margin: 8px 0 10px; letter-spacing: -0.01em; }
+header .sub { color: var(--ink-2); font-size: 14.5px; margin: 0; }
+header .stamp { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums; border: 1px solid var(--border); border-radius: 99px; padding: 3px 12px; }
+section { margin-top: 52px; }
+h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center;
+  gap: 11px; margin: 0 0 4px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+h2 .idx { background: var(--accent); color: #fff; width: 28px; height: 28px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex: none; }
+h2 .h2-chip { margin-left: auto; }
+.lead { color: var(--ink-2); font-size: 13.5px; margin: 14px 0 16px; }
+.grid { display: grid; gap: 12px; }
+.tiles { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-top: 18px; }
+.tile { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px 17px 13px; }
+.tile.lead-tile { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile .lbl { font-size: 11.5px; color: var(--muted); }
+.tile .val { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .val small { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.tile .val.up { color: var(--up); } .tile .val.down { color: var(--down); }
+.tile .delta { font-size: 11.5px; color: var(--ink-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .delta.up { color: var(--up); font-weight: 600; } .tile .delta.down { color: var(--down); font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 4px; background: var(--hot-bg); color: var(--hot);
+  font-size: 11px; font-weight: 650; border-radius: 99px; padding: 2px 10px; }
+.chip.cool { background: rgba(42,120,214,0.10); color: var(--accent); }
+.chip.under { background: rgba(42,120,214,0.12); color: var(--down); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px 16px; }
+.card + .card { margin-top: 14px; }
+.card h3 { margin: 0 0 8px; font-size: 15px; }
+.prose p { margin: 0 0 12px; color: var(--ink-2); font-size: 14px; }
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { color: var(--ink); }
+.up { color: var(--up); font-weight: 600; }
+.down { color: var(--down); font-weight: 600; }
+.note { border-left: 3px solid var(--hot); background: var(--hot-bg); border-radius: 0 8px 8px 0;
+  padding: 10px 14px; font-size: 12.5px; color: var(--ink-2); margin: 0 0 16px; }
+.note strong { color: var(--hot); }
+.note.cool { border-left-color: var(--accent); background: rgba(42,120,214,0.08); }
+.note.cool strong { color: var(--accent); }
+.note.tldr .tldr-h { display:block; margin-bottom:7px; }
+.note.tldr .tldr-item { display:block; margin-top:7px; text-indent:-1.15em; padding-left:1.15em; }
+.note.tldr .tldr-item:first-of-type { margin-top:0; }
+.en-abstract { margin: 14px 0 0; border: 1px solid var(--border); border-radius: 10px; background: var(--card); padding: 0 16px; }
+.en-abstract > summary { cursor: pointer; font-size: 12.5px; font-weight: 650; color: var(--accent); padding: 11px 0; list-style: none; }
+.en-abstract > summary::-webkit-details-marker { display: none; }
+.en-abstract > summary::before { content: "▸ "; }
+.en-abstract[open] > summary::before { content: "▾ "; }
+.en-abstract .en-body { font-size: 13px; color: var(--ink-2); line-height: 1.7; padding: 0 0 14px; }
+.tbl-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11.5px; letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--axis); padding: 7px 10px; white-space: nowrap; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td { border-bottom: 1px solid var(--grid); padding: 8px 10px; font-variant-numeric: tabular-nums; color: var(--ink-2); vertical-align: top; }
+td strong { color: var(--ink); font-weight: 650; }
+.evd { display: inline-block; line-height: 1; vertical-align: baseline; }
+.evd > button { all: unset; cursor: pointer; font-size: 10px; font-weight: 700; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 99px; padding: 1px 6px; line-height: 1.4;
+  background: rgba(42,120,214,0.08); white-space: nowrap; }
+.evd > button:hover, .evd.on > button { background: var(--accent); color: #fff; }
+.evd-pop { display: none; position: fixed; z-index: 30; width: min(340px, calc(100vw - 24px));
+  background: var(--tip-bg); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18); padding: 12px 14px; font-size: 12.5px; line-height: 1.6;
+  text-align: left; font-weight: 400; }
+.evd.on .evd-pop { display: block; }
+.evd-pop .evd-src { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.evd-pop .evd-sum { display: block; color: var(--ink-2); margin-bottom: 8px; }
+.evd-pop .evd-sum strong { color: var(--ink); }
+.evd-pop a { color: var(--accent); font-weight: 650; font-size: 12px; text-decoration: none; }
+.evd-pop .evd-nolink { font-size: 11px; color: var(--muted); }
+footer { color: var(--muted); font-size: 12px; line-height: 1.7; border-top: 1px solid var(--grid); padding-top: 18px; margin-top: 48px; }
+footer a { color: var(--accent); text-decoration: none; }
+footer .srclist span { display: block; margin-bottom: 3px; }
+</style>
+<link rel="canonical" href="https://report.devindgkim.net/reports/2026-12-23-kr-open-2026-12-23.html">
+<meta property="og:title" content="코스피 개장 점검 — 간밤 美 반도체 급락에도 &#x27;선반영+저가매수&#x27;로 대형 반도체 주도 갭업, 코스닥은 홀로 소외">
+<meta property="og:description" content="간밤 미·중 반도체 규제 재점화로 나스닥 -1.08%였지만, 악재 선반영+저가매수로 코스피는 삼성전자·SK하이닉스 주도 갭업 반등(프록시 +2.82%@09:31)·코스닥은 약보합 소외.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI AGENT RESEARCH">
+<meta property="og:url" content="https://report.devindgkim.net/reports/2026-12-23-kr-open-2026-12-23.html">
+<meta name="description" content="간밤 미·중 반도체 규제 재점화로 나스닥 -1.08%였지만, 악재 선반영+저가매수로 코스피는 삼성전자·SK하이닉스 주도 갭업 반등(프록시 +2.82%@09:31)·코스닥은 약보합 소외.">
+<meta property="og:image" content="https://report.devindgkim.net/og/2026-12-23-kr-open-2026-12-23.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+<div class="report-home" style="margin:0 0 -8px;"><a href="/" aria-label="홈으로" title="홈으로" style="color:var(--accent);display:inline-flex;padding:2px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></a></div>
+
+<header>
+  <div class="eyebrow">개인용 투자 리서치 · 국내 개장 점검 심층 (KR Open Check)</div>
+  <h1>코스피 개장 점검 — 간밤 美 반도체 급락에도 '선반영+저가매수'로 <span class="up">대형 반도체 주도 갭업</span>, 코스닥은 홀로 소외</h1>
+  <p class="sub">2026년 12월 23일(수) 09:30 기준 · 전일 미 증시(12/22 화 마감) 반영. 간밤 뉴욕은 <strong>미·중 반도체 수출통제 재점화</strong>로 나스닥이 <span class="down">약 −1.08%</span> 밀리며 나흘 랠리를 마쳤지만, 국내 증시는 <strong>"악재 전날 선반영 + 낙폭 컸던 반도체 대형주 저가매수"</strong> 논리로 <strong>삼성전자·SK하이닉스가 앞장서 갭업 반등</strong>했다. 반면 <strong>코스닥은 약보합</strong>으로 홀로 뒤처져, 오늘의 성격은 '지수 반등'이라기보다 <strong>대형 반도체 쏠림</strong>이다. <strong>정보용이며 매매 권유가 아니다.</strong></p>
+  <span class="stamp nx-pubstamp">📝 작성·발간 2026-12-23 09:30 KST · 평일 개장 점검 슬롯(kr-open)</span>
+</header>
+
+<div class="note" style="margin-top:20px">
+  <strong>⏱ 09:30 기준 장중 수치입니다.</strong> 본 리포트의 지수·종목 등락은 개장 후 30분 시점의 <strong>장중 값</strong>으로, 확정치가 아니다. 국내 지수 절대 레벨은 KRX 확정치가 <strong>익일 반영</strong>되므로 당일은 토스 ETF <strong>프록시(KODEX 200·코스닥150)</strong>를 쓰고, 개별 등락은 토스 실시간 시세(<strong>09:31 조회</strong>)·개장 직후 공개 보도(09:00~09:26) 기준이다. <strong>오늘 16:00 마감 시황에서 확정치로 갱신</strong>한다.
+</div>
+
+<section>
+  <h2><span class="idx">1</span>개장 30분 한눈에 <span class="chip h2-chip">대형 반도체 주도 · 코스닥 소외</span></h2>
+  <p class="lead">국내 지수는 토스 ETF 프록시(<strong>KODEX 200</strong>=코스피·<strong>KODEX 코스닥150</strong>=코스닥, 09:31 조회)와 개장 직후 공개 지수 보도를, 간밤 미 증시는 토스 Open API·공개 마감 보도를 따른다. 등락 색은 국내 관례(상승 <span class="up">빨강</span>·하락 <span class="down">파랑</span>). 프록시는 <strong>KOSPI200(대형·반도체 집중)</strong>을 추종해 지수보다 탄력적이다.</p>
+  <div class="grid tiles">
+    <div class="tile lead-tile"><div class="lbl">개장 30분 분위기</div><div class="val up">갭업 · 반도체 주도</div><div class="delta">코스피 저가매수 유입 · 코스닥은 제자리</div></div>
+    <div class="tile"><div class="lbl">코스피 (개장 보도)</div><div class="val up">5,200.64</div><div class="delta up">▲ 개장 +0.53% → 장초반 +1%대<span class="evd"><button type="button" aria-expanded="false">근거1</button><span class="evd-pop"><span class="evd-src">코스피 개장 · 연합뉴스/매경 (2026-12-23 09:01~09:18)</span><span class="evd-sum">코스피는 전 거래일 대비 27.23p(<strong>+0.53%</strong>) 오른 <strong>5,200.64</strong>에 출발, 09:18 무렵 <strong>장 초반 1%대 반등</strong>으로 상승폭을 넓혔다. 시총 상위 삼성전자·SK하이닉스 강세가 견인.</span><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBfSTkzbGJ3LXdfNUFxZmlwalpob3R1eHc1NV9xbzNVUlF4Z3hTRVBWdEp5d2hBdzRQNlJPZl8wLV93amw2SG1RSHptRHdNUWhxcHZYM2JEZVRVdlk?oc=5" target="_blank" rel="noopener">연합뉴스 ↗</a></span></span></div></div>
+    <div class="tile"><div class="lbl">코스피 프록시 · KODEX 200</div><div class="val up">82,420원</div><div class="delta up">▲ +2.82% (09:31 조회)<span class="evd"><button type="button" aria-expanded="false">근거2</button><span class="evd-pop"><span class="evd-src">KODEX 200(069500) · 토스 실시간 (09:31 조회)</span><span class="evd-sum">전일(12-22) 종가 80,160원 → 현재 <strong>82,420원(+2.82%)</strong>. 개장가 80,720원(+0.70% 갭업) → 고가 82,490원. KODEX 레버리지(2x) <span class="up">+5.61%</span>. 프록시는 반도체 비중 큰 <strong>KOSPI200</strong>을 추종해 코스피 지수(+1%대)보다 상승폭이 크다.</span><span class="evd-nolink">토스 실시간 시세 — 캐시 미사용</span></span></span></div></div>
+    <div class="tile"><div class="lbl">코스닥 (개장 보도)</div><div class="val up">745.65</div><div class="delta">△ 개장 +0.19% → 742선 약보합<span class="evd"><button type="button" aria-expanded="false">근거3</button><span class="evd-pop"><span class="evd-src">코스닥 개장 · 연합뉴스/전남일보 (2026-12-23 09:01~09:18)</span><span class="evd-sum">코스닥은 1.38p(<strong>+0.19%</strong>) 오른 <strong>745.65</strong>에 출발했으나 이후 <strong>742선 약보합</strong>으로 밀렸다. 프록시 KODEX 코스닥150(229200)은 09:31 조회 <strong>+0.76%</strong>로 코스피 대비 뚜렷이 부진.</span><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBNVjdfbzhRLWxqc0RpcF9GelI0amlVYlBJdUNiaUxybVBNQTROSmtqUGxaY0xpbkxPQU1wOWlFUVFiLUxDM3RiNmFfTHNEVGpaVWFxZTM4MF95MkE?oc=5" target="_blank" rel="noopener">연합뉴스 ↗</a></span></span></div></div>
+    <div class="tile"><div class="lbl">원/달러 (전일 ECOS)</div><div class="val">1,337.2원</div><div class="delta up">전일 1,340.9 → 원화 강세 · 금일 보합권<span class="evd"><button type="button" aria-expanded="false">근거7</button><span class="evd-pop"><span class="evd-src">원/달러 · ECOS(12-22 확정)·KB Think(12-23 개장)</span><span class="evd-sum">전일(12-22) 종가 <strong>1,337.2원</strong>(그 전일 1,340.9 → 원화 강세). 23일 개장 보도는 "1,330원 후반대 보합권 유지". 원화 강세 방향은 외국인 수급에 우호적이다.</span><a href="https://news.google.com/rss/articles/CBMickFVX3lxTFBkdkRXYXI3eDFDTjRVUU5ubVNQM2JVdldDdTNrcWstbHJiZkdJZTZSc3ZxQmpLU2lQX2pZcXlIMHI0SnlxdVpOeU9qNU5JMEQ2QWw5cF9FVmZaTHRLWVVmakFnb3hicVU2S1pBOVF6ZlNiZw?oc=5" target="_blank" rel="noopener">KB Think ↗</a></span></span></div></div>
+    <div class="tile"><div class="lbl">간밤 나스닥 (12/22 마감)</div><div class="val down">약 −1.08%</div><div class="delta down">반도체 급락 · 나흘 랠리 마감</div></div>
+  </div>
+
+  <div class="note cool tldr" style="margin-top:16px">
+    <strong class="tldr-h">세 줄 요약</strong>
+    <div class="tldr-item">① 간밤 뉴욕은 <strong>미·중 반도체 수출통제 재점화</strong>로 나스닥 <span class="down">약 −1.08%</span>·반도체주 급락하며 나흘 랠리를 멈췄다 — <strong>마이크론은 호실적에도 하락</strong>해 메모리 심리를 눌렀다.</div>
+    <div class="tldr-item">② 그럼에도 코스피는 <strong>개장 +0.53%(5,200.64) → 장초반 +1%대</strong>로 갭업, 프록시 KODEX 200은 09:31 <span class="up">+2.82%</span>. "악재 전날 선반영 + 낙폭 컸던 반도체 대형주 저가매수"가 배경이고 <strong>삼성전자·SK하이닉스가 주도</strong>했다.</div>
+    <div class="tldr-item">③ 반면 <strong>코스닥은 약보합(742선)</strong>으로 홀로 소외 — 오늘 30분은 '지수 반등'보다 <strong>대형 반도체 쏠림</strong>이며, 외국인 '14거래일 만 매수' 보도의 진위와 반등 지속성이 관건이다.</div>
+  </div>
+
+  <details class="en-abstract">
+    <summary>English summary</summary>
+    <div class="en-body">
+      At the Dec 23 open, the KOSPI gapped up — +0.53% to 5,200.64 at the bell, stretching to a ~1% gain in the first minutes — even though Wall Street fell overnight (Dec 22), with the Nasdaq down about 1.08% and chip names sliding as US–China export-control fears flared and Micron dropped despite a beat. The KODEX 200 proxy (KOSPI200-tracking, semiconductor-heavy) was +2.82% as of 09:31, led by Samsung Electronics (+3.52%) and SK hynix (+2.62%); the rebound is read as "yesterday's bad news already priced in" plus bargain-hunting in beaten-down large-cap chips. The KOSDAQ lagged badly, roughly flat around 745 at the open and slipping toward 742, so the session's real signal is large-cap chip concentration rather than a broad recovery. Media reports flagged foreign buying for the first time in 14 sessions, but intraday KRX investor flows are not disclosed same-day, so the figure is unconfirmed. These are intraday values as of 09:30 and will be reconciled in the 16:00 close wrap. Figures follow the Korean original.
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2><span class="idx">2</span>간밤 → 개장 연결 — 美 반도체 급락의 '번역' <span class="chip cool h2-chip">선반영 · 역방향 반등</span></h2>
+  <p class="lead">간밤 미 증시 자체의 상세는 오늘 06:00 발간한 <a href="/reports/2026-12-23-us-close-morning-2026-12-23.html"><strong>US 마감 시황 리포트 ↗</strong></a>에서 다룬다. 여기서는 <strong>그 간밤 흐름이 오늘 국내 개장에 어떻게 번역됐는지</strong>에 집중한다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>간밤 미국 (12/22 마감)</th><th class="num">방향</th><th>오늘 국내 개장에의 번역</th></tr></thead>
+    <tbody>
+      <tr><td><strong>나스닥 종합</strong></td><td class="num"><span class="down">약 −1.08%</span></td><td>나흘(4일) 랠리 마감. 통상 국내 반도체 동반 약세 압력이나 <strong>선반영 논리로 상쇄</strong><span class="evd"><button type="button" aria-expanded="false">근거4</button><span class="evd-pop"><span class="evd-src">뉴욕증시 마감 · MBC/매일일보 (2026-12-23 07:42~08:26)</span><span class="evd-sum">뉴욕증시는 <strong>미·중 반도체 수출규제 재점화</strong>로 일제히 하락, <strong>나스닥 약 −1.08%(≈1.1%)</strong>로 나흘 랠리를 마감. 필라델피아 반도체지수가 특히 급락. S&amp;P500·다우도 약세. (매체별 소수점 수치 상이 — 방향·대략치만 표기)</span><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE9yMWZ6Y2hwR3hNNWw3ZnVCUGYxVkFSNnNXbHJwdFBrcVM4dE9laEoyM1dSR0FkT0hDSl9qOFVlRmhJd3UtTnZZSkVHOGNpWTRuTEQwcDllSE5oSWxFMlRXVk9WZHRHNVhaeTNqV1podmRSY2ZIZnRQbFkzOA?oc=5" target="_blank" rel="noopener">MBC ↗</a></span></span></td></tr>
+      <tr><td>S&amp;P 500 (SPY 프록시)</td><td class="num"><span class="down">−0.38%</span></td><td>대형주 전반은 소폭 조정 — 지수보다 <strong>반도체 섹터 집중 매도</strong>가 핵심</td></tr>
+      <tr><td><strong>마이크론</strong> (MU)</td><td class="num"><span class="down">호실적에도 급락</span></td><td>실적(매출·이익)은 예상 상회했으나 <strong>수출규제·피크 우려</strong>로 하락 — 삼성·하이닉스엔 <strong>'펀더멘털은 양호, 센티먼트가 악재'</strong>라는 양면 read-through<span class="evd"><button type="button" aria-expanded="false">근거5</button><span class="evd-pop"><span class="evd-src">마이크론 · Investing.com (2026-12-22)</span><span class="evd-sum">마이크론은 매출·이익 모두 시장 예상을 웃도는 <strong>호실적·양호한 가이던스</strong>에도 주가가 급락. 미 대중국 반도체 수출규제 강화 움직임이 센티먼트를 압박. (매체별 하락률 상이 — 수치는 본문 제외)</span><a href="https://kr.investing.com/news/stock-market-news/article-2213923" target="_blank" rel="noopener">Investing.com ↗</a></span></span></td></tr>
+      <tr><td>미·중 반도체 수출통제</td><td class="num"><span class="down">재점화</span></td><td>하락의 방아쇠. 국내선 "<strong>어제(12-22, 코스피 −2.21%) 이미 선반영</strong>"으로 해석돼 저가매수 유입</td></tr>
+      <tr><td>WTI 유가</td><td class="num"><span class="up">급등</span></td><td>에너지·정유엔 우호, 물가 재점화 경계 — 원/달러·금리에 간접 영향</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>핵심 번역.</strong> 보통 간밤 미 반도체 급락은 다음 날 국내 삼성전자·SK하이닉스에 하방 압력으로 이어진다. 그런데 오늘은 <strong>정반대</strong>였다. 열쇠는 <strong>타이밍</strong>이다 — 국내 증시는 <strong>어제(12-22) 이미 코스피 −2.21%·코스닥 −1.97%로 급락</strong>하며 미·중 칩 규제 우려를 <strong>하루 먼저 반영</strong>했다.<span class="evd"><button type="button" aria-expanded="false">근거6</button><span class="evd-pop"><span class="evd-src">전일 지수 확정치 · KRX Open API (12-22)</span><span class="evd-sum">12-22(화) <strong>KOSPI 5,173.41(−2.21%)·KOSDAQ 744.27(−1.97%)</strong> 확정 마감. 간밤 미 반도체 급락분이 국내엔 하루 선반영된 셈이어서, 23일 개장에선 "악재 소진 + 저가매수" 논리가 작동.</span><span class="evd-nolink">KRX Open API 확정치 — 지수 당일분은 익일 반영</span></span></span> 그래서 오늘 아침 뉴스 헤드라인은 하나같이 <strong>"美 반도체주 급락에도 코스피 상승 출발 — 악재 전날 선반영"</strong>이었다.<span class="evd"><button type="button" aria-expanded="false">근거8</button><span class="evd-pop"><span class="evd-src">개장시황 · 한국경제 (2026-12-23 09:20)</span><span class="evd-sum">"미 반도체주 급락에도 코스피 상승 출발 — <strong>악재 전날 선반영</strong>". 낙폭이 컸던 반도체 대형주를 중심으로 <strong>저가 매수세</strong>가 유입된 것으로 풀이. 삼성전자·SK하이닉스 동반 강세.</span><a href="https://www.hankyung.com/article/2026122369476" target="_blank" rel="noopener">한국경제 ↗</a></span></span> 더해 <strong>마이크론이 호실적을 냈다는 사실</strong>은 메모리 업황 자체가 나쁘지 않다는 신호로, 낙폭과대 대형주의 저가매수 명분을 뒷받침했다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">3</span>개장 30분 흐름 심층 — 거래대금 상위·주도/부진 <span class="chip h2-chip">대형주 vs 중소형</span></h2>
+  <p class="lead">아래 거래대금·등락은 <strong>토스 실시간(09:31 조회, 캐시 미사용)</strong> 기준이다. 개별 종목은 <strong>시황 맥락</strong>으로 언급하며 투자의견(콜)이 아니다(트랙레코드 미기록).</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>거래대금 상위 (09:31)</th><th class="num">현재가</th><th class="num">등락</th><th>성격 / 읽기</th></tr></thead>
+    <tbody>
+      <tr><td><strong>삼성전자</strong> (005930)</td><td class="num">185,200</td><td class="num"><span class="up">+3.52%</span></td><td>거래대금 1위(약 1.03조원) — <strong>반등 주도</strong></td></tr>
+      <tr><td><strong>SK하이닉스</strong> (000660)</td><td class="num">1,213,000</td><td class="num"><span class="up">+2.62%</span></td><td>거래대금 2위(약 5,513억) — 메모리 저가매수</td></tr>
+      <tr><td>KODEX 레버리지 (122630)</td><td class="num">56,610</td><td class="num"><span class="up">+5.61%</span></td><td>코스피 2x — <strong>위험선호 베팅</strong></td></tr>
+      <tr><td>KODEX 인버스 (114800)</td><td class="num">1,243</td><td class="num"><span class="down">−2.81%</span></td><td>하락 베팅/헤지 — 가격 급락(=시장 상승)</td></tr>
+      <tr><td>KODEX 200 (069500)</td><td class="num">82,420</td><td class="num"><span class="up">+2.81%</span></td><td>코스피 프록시</td></tr>
+      <tr><td>삼성전기 (009150)</td><td class="num">955,000</td><td class="num"><span class="up">+1.27%</span></td><td>부품 — 반도체 밸류체인 동반</td></tr>
+      <tr><td>두산에너빌리티 (034020)</td><td class="num">56,500</td><td class="num"><span class="up">+8.86%</span></td><td>원전·전력 — <strong>반도체 밖 최대 상승</strong> 대형주</td></tr>
+      <tr><td>현대차 (005380)</td><td class="num">323,500</td><td class="num"><span class="up">+2.37%</span></td><td>자동차 — 대형주 전반 강세 동참</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note" style="margin-top:14px">
+    <strong>데이터 정직성.</strong> 거래대금 상위에는 변동률이 비정상적으로 큰 신규/특수 상품(코드 0159M0 등)이 섞여 있어 <strong>수치가 불확실한 종목은 표에서 제외</strong>했다. 급등락 상위의 중소형 테마주는 명칭·등락을 교차확인하기 어려워, <strong>보도로 확인된 종목만</strong> 본문에 싣는다 — 불명확한 수치는 지어내지 않는다.
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>주도.</strong> 거래대금·상승을 <strong>대형 반도체(삼성전자 <span class="up">+3.52%</span>·SK하이닉스 <span class="up">+2.62%</span>·삼성전기 <span class="up">+1.27%</span>)</strong>가 독식했다. 여기에 <strong>두산에너빌리티 <span class="up">+8.86%</span></strong>(원전·전력)와 <strong>현대차 <span class="up">+2.37%</span></strong>가 가세해, 상승은 <strong>대형주 전반</strong>으로 번졌다. 코스피 2x 레버리지(+5.61%) 거래대금 상위·인버스(−2.81%) 급락은 전형적 <strong>위험선호 복귀</strong> 구도다.</p>
+      <p><strong>부진.</strong> 반대로 <strong>코스닥은 개장 +0.19% 반짝 후 742선 약보합</strong>으로 밀렸다(프록시 +0.76%). 자금이 <strong>대형 반도체로만</strong> 쏠리며 중소형·성장주는 소외됐다. 유일한 중소형 특징주는 <strong>신규상장</strong> — 식품 제조사 <strong>엠디에스코리아</strong>가 코스닥 입성 첫날 공모가의 두 배를 웃도는 <span class="up">+115%대</span> '따블'을 기록했다.<span class="evd"><button type="button" aria-expanded="false">근거9</button><span class="evd-pop"><span class="evd-src">신규상장 특징주 · 머니투데이/조선비즈 (2026-12-23 09:08)</span><span class="evd-sum">식품 제조사 <strong>엠디에스코리아</strong>가 코스닥 상장 첫날 공모가 두 배를 웃도는 <strong>115%대 상승('따블')</strong>. 지수 영향은 제한적인 신규상장 이벤트.</span><a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE1Fd2g5Zk5JYjBFQUlZaHpBeTNrVXNVdUZpS2tMRUZmV0x0aVpZN2NOUHIzR2hpRlUweWJQNWg2aTR6UUMyemRKN2dqQ20yT3ppaFRGbXJtUk80NlJNakp6QjhWbHh5U3BD?oc=5" target="_blank" rel="noopener">머니투데이 ↗</a></span></span></p>
+      <p><strong>장중 이벤트.</strong> 코스피 상승폭이 +1~2%대에 그쳐 <strong>사이드카·서킷브레이커 발동 보도는 없다</strong>(해당 없음). 변동성 지표상 특이 이벤트는 개장 30분 내 확인되지 않았다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">4</span>수급 초기 신호 — '14거래일 만 매수' 보도의 무게 <span class="chip h2-chip">확정은 마감 후</span></h2>
+  <p class="lead">국내 투자자별 수급(외국인/기관/개인 순매수)은 <strong>KRX Open API가 당일 제공하지 않아</strong>, 개장 직후의 수급은 <strong>언론 보도·대체 신호</strong>로만 가늠한다. 확정 총액은 <strong>마감 후</strong>에야 나온다 — 여기서는 방향만 정직하게 인용한다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>신호</th><th>내용</th><th>해석 · 신뢰도</th></tr></thead>
+    <tbody>
+      <tr><td><strong>외국인</strong></td><td>"코스피 1%대 상승 속 <strong>외국인 14거래일 만에 매수세</strong>" 보도<span class="evd"><button type="button" aria-expanded="false">근거10</button><span class="evd-pop"><span class="evd-src">외국인 매수 전환 · 블루밍빗 (2026-12-23 오전)</span><span class="evd-sum">"코스피, 美 반도체주 급락에도 1%대 상승…<strong>외국인 14거래일 만에 매수세</strong>" — 장중 초기 보도. 당일 KRX 투자자별 순매수 확정치는 미공개로, <strong>방향 참고용</strong>이며 마감 후 확정 필요.</span><a href="https://bloomingbit.io/feed/news/127165" target="_blank" rel="noopener">블루밍빗 ↗</a></span></span></td><td>초기 보도 — <strong>장중 추정</strong>. 매수 전환 '시도'로 보되 확정은 마감 후(? 확정불가)</td></tr>
+      <tr><td>인버스/레버리지</td><td>KODEX 레버리지 <span class="up">+5.61%</span>(거래대금 상위) vs 인버스 <span class="down">−2.81%</span>·곱버스(252670) <span class="down">−5.5%</span></td><td><strong>위험선호 복귀</strong> 쏠림. 단 인버스도 거래대금 상위권 — 차익·헤지 수요 공존</td></tr>
+      <tr><td>전일 연속성</td><td>12-22 코스피 <span class="down">−2.21%</span>(외국인 매도 지속 흐름) → 23일 매수 전환 시도</td><td>원화 강세(1,340.9→1,337.2)는 외국인 수급에 <strong>우호</strong></td></tr>
+      <tr><td>DART 대량보유</td><td>삼성전자 5%룰: 삼성물산 19.69% <strong>증감 0%p</strong>(단순 계약변경)</td><td>스마트머니 지분 증감 <strong>신호 없음</strong> — 중립</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note cool" style="margin-top:14px">
+    <strong>읽는 법.</strong> 오늘 수급의 핵심 쟁점은 <strong>외국인의 '14거래일 만 매수'가 진짜 추세 전환인지</strong>다. 레버리지·인버스 가격만 보면 <strong>위험선호가 분명히 돌아왔지만</strong>, 당일 투자자별 순매수 확정치는 KRX가 당일 제공하지 않아 지금은 <strong>'? 확인불가'</strong>로 둔다. 전일까지의 외국인 매도 공백이 길었던 만큼, 오늘 매수가 <strong>마감까지 유지되는지</strong>가 반등의 진위를 가른다.
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">5</span>오늘의 대응 포인트 3개 <span class="chip h2-chip">관찰 레벨 · 전환 신호</span></h2>
+  <div class="card">
+    <div class="prose">
+      <p><strong>① 반도체 반등 — '저가매수 리바운드'냐 '추세 전환'이냐.</strong> 오늘 상승의 90%는 대형 반도체다. 관찰 레벨은 <strong>삼성전자 185,000원대·SK하이닉스 120만원선</strong> 유지 여부 — 이 레벨이 장중 깨지면 '하루짜리 저가매수'일 가능성이 커진다. <strong>전환 신호</strong>: 간밤에 이어 <strong>미·중 반도체 수출규제 추가 헤드라인</strong>이 나오면 되돌림 위험. 확정 등락은 오늘 <strong>16:00 마감 시황</strong>에서 갱신한다.</p>
+      <p><strong>② 외국인 매수의 진위 & 코스피–코스닥 격차.</strong> '14거래일 만 매수' 보도가 <strong>마감 순매수로 확정</strong>되는지가 1번 포인트다. 동시에 <strong>대형(코스피) vs 중소형(코스닥)</strong> 격차가 좁혀지는지 — 코스닥이 낮에 반등에 합류하면 '시장 전반 회복', 계속 소외되면 '반도체 단독 장세'로 성격이 굳는다. 원/달러 <strong>1,330원 후반</strong> 흐름이 외국인 수급의 보조 지표다.</p>
+      <p><strong>③ 예정 이벤트 — 물가지표·연말 비수기·유가.</strong> 간밤 미 증시는 <strong>물가지표 발표를 앞두고 숨 고르기</strong> 국면이었다(한경: 1월 통화정책 관련 경계). 연말 거래량 비수기 속 <strong>간밤 유가 급등</strong>은 물가 재점화 경계를 자극한다. 예정된 지표·실적 일정은 <a href="/calendar.html"><strong>이벤트 캘린더(/calendar.html) ↗</strong></a>에서 확인한다. <strong>전환 신호</strong>: 미 반도체지수 추가 급락 시 국내 반도체 되돌림, 유가발 금리 반등 시 성장주 압박.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:16px">
+    <strong>주의.</strong> 본 리포트는 <strong>09:30(개장 30분) 기준 장중 수치</strong>로 작성됐다. 지수 절대 레벨은 토스 ETF 프록시이며, 개별 등락은 09:31 조회·개장 직후 공개 보도 기준이다. <strong>모든 수치는 오늘 16:00 마감 시황에서 확정치로 갱신</strong>된다. 개별 종목은 시황 맥락 언급이며 매수·매도를 권유하지 않는다.
+  </div>
+</section>
+
+<footer>
+  <strong>출처 — 본문의 근거N 팝업과 번호가 같다.</strong>
+  <div class="srclist">
+  <span>근거1 코스피 개장 +0.53%(5,200.64)→1%대 반등 — <a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBfSTkzbGJ3LXdfNUFxZmlwalpob3R1eHc1NV9xbzNVUlF4Z3hTRVBWdEp5d2hBdzRQNlJPZl8wLV93amw2SG1RSHptRHdNUWhxcHZYM2JEZVRVdlk?oc=5">연합뉴스</a></span>
+  <span>근거2 KODEX 200 프록시 +2.82%(09:31) — 토스 실시간 시세(캐시 미사용)</span>
+  <span>근거3 코스닥 개장 +0.19%(745.65)→742선 약보합 — <a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBNVjdfbzhRLWxqc0RpcF9GelI0amlVYlBJdUNiaUxybVBNQTROSmtqUGxaY0xpbkxPQU1wOWlFUVFiLUxDM3RiNmFfTHNEVGpaVWFxZTM4MF95MkE?oc=5">연합뉴스</a></span>
+  <span>근거4 뉴욕증시 나흘 랠리 마감·나스닥 약 −1.08%·미·중 반도체 규제 — <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE9yMWZ6Y2hwR3hNNWw3ZnVCUGYxVkFSNnNXbHJwdFBrcVM4dE9laEoyM1dSR0FkT0hDSl9qOFVlRmhJd3UtTnZZSkVHOGNpWTRuTEQwcDllSE5oSWxFMlRXVk9WZHRHNVhaeTNqV1podmRSY2ZIZnRQbFkzOA?oc=5">MBC</a></span>
+  <span>근거5 마이크론 호실적에도 급락 — <a href="https://kr.investing.com/news/stock-market-news/article-2213923">Investing.com</a></span>
+  <span>근거6 전일(12-22) KOSPI 5,173.41(−2.21%)·KOSDAQ 744.27(−1.97%) 확정 — KRX Open API</span>
+  <span>근거7 원/달러 1,337.2원(12-22 ECOS)·개장 1,330원 후반 보합 — <a href="https://news.google.com/rss/articles/CBMickFVX3lxTFBkdkRXYXI3eDFDTjRVUU5ubVNQM2JVdldDdTNrcWstbHJiZkdJZTZSc3ZxQmpLU2lQX2pZcXlIMHI0SnlxdVpOeU9qNU5JMEQ2QWw5cF9FVmZaTHRLWVVmakFnb3hicVU2S1pBOVF6ZlNiZw?oc=5">KB Think</a></span>
+  <span>근거8 "美 반도체 급락에도 코스피 상승 출발 — 악재 전날 선반영" — <a href="https://www.hankyung.com/article/2026122369476">한국경제</a></span>
+  <span>근거9 엠디에스코리아 코스닥 상장 첫날 +115%대 '따블' — <a href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE1Fd2g5Zk5JYjBFQUlZaHpBeTNrVXNVdUZpS2tMRUZmV0x0aVpZN2NOUHIzR2hpRlUweWJQNWg2aTR6UUMyemRKN2dqQ20yT3ppaFRGbXJtUk80NlJNakp6QjhWbHh5U3BD?oc=5">머니투데이</a></span>
+  <span>근거10 외국인 14거래일 만 매수세 보도(장중 초기) — <a href="https://bloomingbit.io/feed/news/127165">블루밍빗</a></span>
+  </div>
+  데이터 출처: 토스증권 Open API(ETF 프록시·실시간 시세·시장 랭킹), 한국은행 ECOS(기준금리·원/달러), 미 FRED(미 10년물·달러지수), KRX Open API(전일 지수 확정치), DART 5%룰(대량보유), 국내 공개 개장·마감 보도. <strong>작성·발간: 2026-12-23 09:30 KST(개장 30분 점검)</strong> — 지수 절대 레벨은 당일 ETF 프록시, 개별 등락은 09:31 조회·개장 직후 보도 기준이며 <strong>16:00 마감 시황에서 확정치로 갱신</strong>한다. 각 지표의 기준일을 함께 표기했다.<br>
+  본 자료는 개인 학습·정보 제공용이며 특정 종목의 매수·매도를 권유하지 않는다. 투자 판단과 그 결과의 책임은 투자자 본인에게 있다.
+</footer>
+
+</div>
+<script>
+(function () {
+  let open = null;
+  function close() { if (!open) return; open.classList.remove("on"); open.querySelector("button").setAttribute("aria-expanded", "false"); open = null; }
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest(".evd > button");
+    if (btn) { const host = btn.parentElement; if (open === host) { close(); return; } close(); open = host; host.classList.add("on"); btn.setAttribute("aria-expanded", "true");
+      const pop = host.querySelector(".evd-pop"), r = btn.getBoundingClientRect(); pop.style.left = "0px"; pop.style.top = "0px";
+      const pw = pop.offsetWidth, ph = pop.offsetHeight; const x = Math.min(Math.max(8, r.left), window.innerWidth - pw - 8); let y = r.bottom + 8; if (y + ph > window.innerHeight - 8) y = r.top - ph - 8;
+      pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+    } else if (!e.target.closest(".evd-pop")) close();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  window.addEventListener("scroll", close, true);
+})();
+</script>
+<script data-goatcounter="https://nextiar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
