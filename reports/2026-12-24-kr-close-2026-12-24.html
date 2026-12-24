@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-symbols" content="">
+<title>코스피 마감 시황 — 기관이 떠받친 이틀 연속 반등, 외국인은 끝내 '팔자'</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌏</text></svg>">
+<style>
+:root {
+  --page: #f9f9f7; --card: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e;
+  --muted: #898781; --grid: #e1e0d9; --axis: #c3c2b7; --accent: #2a78d6;
+  --hot: #d03b3b; --hot-bg: rgba(208,59,59,0.09);
+  --border: rgba(11,11,11,0.10); --tip-bg: rgba(252,252,251,0.97);
+  --up: #d03b3b; --down: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d0d0d; --card: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7;
+    --muted: #898781; --grid: #2c2c2a; --axis: #383835; --accent: #3987e5;
+    --hot: #e66767; --hot-bg: rgba(230,103,103,0.13);
+    --border: rgba(255,255,255,0.10); --tip-bg: rgba(26,26,25,0.97);
+    --up: #e66767; --down: #3987e5;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 40px 22px 64px; }
+.eyebrow { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+header h1 { font-size: 27px; line-height: 1.3; margin: 8px 0 10px; letter-spacing: -0.01em; }
+header .sub { color: var(--ink-2); font-size: 14.5px; margin: 0; }
+header .stamp { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums; border: 1px solid var(--border); border-radius: 99px; padding: 3px 12px; }
+section { margin-top: 52px; }
+h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center;
+  gap: 11px; margin: 0 0 4px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+h2 .idx { background: var(--accent); color: #fff; width: 28px; height: 28px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex: none; }
+h2 .h2-chip { margin-left: auto; }
+.lead { color: var(--ink-2); font-size: 13.5px; margin: 14px 0 16px; }
+.grid { display: grid; gap: 12px; }
+.tiles { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-top: 18px; }
+.tile { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px 17px 13px; }
+.tile.lead-tile { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile .lbl { font-size: 11.5px; color: var(--muted); }
+.tile .val { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .val small { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.tile .val.up { color: var(--up); } .tile .val.down { color: var(--down); }
+.tile .delta { font-size: 11.5px; color: var(--ink-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .delta.up { color: var(--up); font-weight: 600; } .tile .delta.down { color: var(--down); font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 4px; background: var(--hot-bg); color: var(--hot);
+  font-size: 11px; font-weight: 650; border-radius: 99px; padding: 2px 10px; }
+.chip.cool { background: rgba(42,120,214,0.10); color: var(--accent); }
+.chip.under { background: rgba(42,120,214,0.12); color: var(--down); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px 16px; }
+.card + .card { margin-top: 14px; }
+.card h3 { margin: 0 0 8px; font-size: 15px; }
+.prose p { margin: 0 0 12px; color: var(--ink-2); font-size: 14px; }
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { color: var(--ink); }
+.up { color: var(--up); font-weight: 600; }
+.down { color: var(--down); font-weight: 600; }
+.note { border-left: 3px solid var(--hot); background: var(--hot-bg); border-radius: 0 8px 8px 0;
+  padding: 10px 14px; font-size: 12.5px; color: var(--ink-2); margin: 0 0 16px; }
+.note strong { color: var(--hot); }
+.note.cool { border-left-color: var(--accent); background: rgba(42,120,214,0.08); }
+.note.cool strong { color: var(--accent); }
+.note.tldr .tldr-h { display:block; margin-bottom:7px; }
+.note.tldr .tldr-item { display:block; margin-top:7px; text-indent:-1.15em; padding-left:1.15em; }
+.note.tldr .tldr-item:first-of-type { margin-top:0; }
+.en-abstract { margin: 14px 0 0; border: 1px solid var(--border); border-radius: 10px; background: var(--card); padding: 0 16px; }
+.en-abstract summary { cursor: pointer; font-size: 12.5px; font-weight: 650; color: var(--accent); padding: 11px 0; list-style: none; }
+.en-abstract summary::-webkit-details-marker { display: none; }
+.en-abstract summary::before { content: "▸ "; }
+.en-abstract[open] summary::before { content: "▾ "; }
+.en-abstract .en-body { font-size: 13px; color: var(--ink-2); line-height: 1.7; padding: 0 0 14px; }
+.tbl-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11.5px; letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--axis); padding: 7px 10px; white-space: nowrap; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td { border-bottom: 1px solid var(--grid); padding: 8px 10px; font-variant-numeric: tabular-nums; color: var(--ink-2); vertical-align: top; }
+td strong { color: var(--ink); font-weight: 650; }
+.evd { display: inline-block; line-height: 1; vertical-align: baseline; }
+.evd > button { all: unset; cursor: pointer; font-size: 10px; font-weight: 700; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 99px; padding: 1px 6px; line-height: 1.4;
+  background: rgba(42,120,214,0.08); white-space: nowrap; }
+.evd > button:hover, .evd.on > button { background: var(--accent); color: #fff; }
+.evd-pop { display: none; position: fixed; z-index: 30; width: min(340px, calc(100vw - 24px));
+  background: var(--tip-bg); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18); padding: 12px 14px; font-size: 12.5px; line-height: 1.6;
+  text-align: left; font-weight: 400; }
+.evd.on .evd-pop { display: block; }
+.evd-pop .evd-src { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.evd-pop .evd-sum { display: block; color: var(--ink-2); margin-bottom: 8px; }
+.evd-pop .evd-sum strong { color: var(--ink); }
+.evd-pop a { color: var(--accent); font-weight: 650; font-size: 12px; text-decoration: none; }
+.evd-pop .evd-nolink { font-size: 11px; color: var(--muted); }
+footer { color: var(--muted); font-size: 12px; line-height: 1.7; border-top: 1px solid var(--grid); padding-top: 18px; margin-top: 48px; }
+footer a { color: var(--accent); text-decoration: none; }
+footer .srclist span { display: block; margin-bottom: 3px; }
+</style>
+<link rel="canonical" href="https://report.devindgkim.net/reports/2026-12-24-kr-close-2026-12-24.html">
+<meta property="og:title" content="코스피 마감 시황 — 기관이 떠받친 이틀 연속 반등, 외국인은 끝내 &#x27;팔자&#x27;">
+<meta property="og:description" content="미 반도체 반등·미중 휴전 연장에 코스피 +0.44% 이틀째 반등했으나 외국인 매도 지속·기관 1.5조 순매수가 지수를 떠받친 강보합, 코스닥은 반락.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI AGENT RESEARCH">
+<meta property="og:url" content="https://report.devindgkim.net/reports/2026-12-24-kr-close-2026-12-24.html">
+<meta name="description" content="미 반도체 반등·미중 휴전 연장에 코스피 +0.44% 이틀째 반등했으나 외국인 매도 지속·기관 1.5조 순매수가 지수를 떠받친 강보합, 코스닥은 반락.">
+<meta property="og:image" content="https://report.devindgkim.net/og/2026-12-24-kr-close-2026-12-24.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+<div class="report-home" style="margin:0 0 -8px;"><a href="/" aria-label="홈으로" title="홈으로" style="color:var(--accent);display:inline-flex;padding:2px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></a></div>
+
+<header>
+  <div class="eyebrow">개인용 투자 리서치 · 한국 증시 마감 시황 심층 (KR Market Close)</div>
+  <h1>코스피 마감 시황 — 기관이 떠받친 <span class="up">이틀 연속 반등</span>, 외국인은 끝내 <span class="down">'팔자'</span></h1>
+  <p class="sub">2026년 12월 24일(목) 국내 증시 마감 기준. 코스피는 간밤 미 반도체주 반등과 미·중 무역휴전 연장 소식에 1% 가까이 상승 출발했으나, <strong>외국인이 크리스마스 이브에도 매도</strong>를 이어가며 <strong>기관 대규모 순매수</strong>로 끌어올린 <strong class="up">+0.44%</strong> 강보합 마감에 그쳤다. <strong>코스닥은 <span class="down">반락</span></strong>해 지수 간 온도차가 벌어졌다. <strong>정보용이며 매매 권유가 아니다.</strong></p>
+  <span class="stamp nx-pubstamp">📝 작성·발간 2026-12-24 16:00 KST · 평일 마감 자동 발간 슬롯</span>
+</header>
+
+<div class="note cool" style="margin-top:20px">
+  <strong>매크로 스냅샷 (2026-12-24).</strong> 원/달러 <strong>1,337.6원</strong>(전일 1,337.2 → 0.4원 소폭 약세, ECOS 12-23) · 한국 기준금리 <strong>3.25%</strong>(ECOS 12-21) · 미 국채 10년물 <strong>5.02%</strong>(FRED 12-21 확정, 고금리 지속) · 달러지수 125.88(FRED 12-18). 간밤 미 위험선호가 국내 개장을 밀어올렸지만, 5%대 미 장기금리와 외국인 이탈이 상단을 눌렀다.</div>
+
+<section>
+  <h2><span class="idx">1</span>오늘 마감 한눈에 <span class="chip cool h2-chip">코스피 반등 · 코스닥 반락</span></h2>
+  <p class="lead">당일 지수·수급·환율은 장 마감 공개 보도 및 토스증권 Open API 기준. KRX 확정치는 익일 반영되므로 <strong>당일 종가는 보도·프록시 기준</strong>(전일 12-23 확정치는 macro_snapshot/KRX). 등락 색은 국내 관례(상승 <span class="up">빨강</span>·하락 <span class="down">파랑</span>).</p>
+  <div class="grid tiles">
+    <div class="tile lead-tile"><div class="lbl">KOSPI (12/24 종가)</div><div class="val up">5,246.43</div><div class="delta up">▲ +22.99p (+0.44%) · 이틀 연속 반등</div></div>
+    <div class="tile"><div class="lbl">KOSDAQ (12/24 종가)</div><div class="val down">737.23</div><div class="delta down">▼ −3.30p (−0.45%) · 반락</div></div>
+    <div class="tile"><div class="lbl">수급 (코스피)</div><div class="val down">외국인 매도</div><div class="delta">기관 1.5조+ 순매수가 지수 방어</div></div>
+    <div class="tile"><div class="lbl">원/달러</div><div class="val">1,337.6원</div><div class="delta down">전일 1,337.2 · 0.4원 약세</div></div>
+  </div>
+  <div class="note cool tldr" style="margin-top:16px">
+    <strong class="tldr-h">세 줄 요약</strong>
+    <div class="tldr-item">① <strong>코스피 <span class="up">+0.44%</span>(5,246.43)</strong>로 이틀 연속 반등했다 — 간밤 미 반도체주 강세(나스닥 <span class="up">+1.14%</span>)와 <strong>미·중 무역휴전 연장</strong> 소식에 1% 가까이 상승 출발했으나, 외국인 매도에 상승폭 대부분을 반납한 강보합 마감이었다.</div>
+    <div class="tldr-item">② <strong>수급은 기관 독주</strong>였다 — 기관이 코스피에서 <strong>1.5조원 이상 순매수</strong>로 지수를 떠받친 반면 <strong>외국인은 크리스마스 이브에도 '팔자'</strong>를 지속했고, 코스닥은 기관 매도로 <span class="down">−0.45%</span> 반락했다.</div>
+    <div class="tldr-item">③ <strong>대형주·반도체가 주도</strong>했다 — 삼성전자 <span class="up">+1.6%</span>·현대차 <span class="up">+3.2%</span> 등 시총 상위가 올랐고, LG에너지솔루션 <span class="down">−3.2%</span> 등 2차전지는 부진했다. 미 10년물 5%대 고금리와 외국인 복귀 여부가 연말 랠리의 관건이다.</div>
+  </div>
+  <details class="en-abstract">
+    <summary>English summary</summary>
+    <div class="en-body">
+      The KOSPI closed up <strong>+0.44% at 5,246.43</strong> on Dec 24, 2026, its second straight gain, while the KOSDAQ slipped <strong>−0.45% to 737.23</strong>. A strong overnight bounce in US semiconductors (Nasdaq +1.14%) and news of a six-month extension to the US–China trade truce lifted the index nearly 1% at the open, but foreign investors kept selling through Christmas Eve, leaving institutions (net buyers of over KRW 1.5tn) to hold the index up. Large caps led — Samsung Electronics +1.6%, Hyundai Motor +3.2% — while battery names such as LG Energy Solution (−3.2%) lagged. With the US 10-year yield near 5.02% and foreigners still absent, their return is the key to any year-end rally. Figures follow the Korean original.
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2><span class="idx">2</span>지수·업종 마감 요약 — 대형주가 끌고, 코스닥은 뒤처지고</h2>
+  <p class="lead">코스피는 미 반도체 반등을 업고 강하게 출발했지만 외국인 매도에 상승분을 토해내며 강보합으로 마쳤다. 지수를 끌어올린 건 <strong>반도체·자동차 등 대형 수출주</strong>였고, <strong>2차전지·바이오 일부는 하락</strong>했다. 코스피 시총 상위 5개 중 4개가 상승(빨간불)했다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>지수 / 지표</th><th class="num">12/24 종가</th><th class="num">전일 대비</th><th>메모</th></tr></thead>
+    <tbody>
+      <tr><td><strong>KOSPI</strong></td><td class="num">5,246.43</td><td class="num"><span class="up">+0.44%</span></td><td>+22.99p · 이틀 연속 반등, 장중 5,300선 근접<span class="evd"><button type="button" aria-expanded="false">근거1</button><span class="evd-pop"><span class="evd-src">코스피 12/24 마감 · 한국경제·이투데이 (2026-12-24)</span><span class="evd-sum">코스피 <strong>5,246.43(+0.44%, +22.99p)</strong>로 이틀 연속 반등. 장중 한때 5,300선에 근접했으나 외국인 매도로 상승폭을 반납, 기관 대규모 순매수가 지수를 방어했다.</span><a href="https://www.hankyung.com/article/202612240390i" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>KOSDAQ</strong></td><td class="num">737.23</td><td class="num"><span class="down">−0.45%</span></td><td>−3.30p · 기관 매도에 반락</td></tr>
+      <tr><td>KOSPI (전일 12/23 확정)</td><td class="num">5,223.44</td><td class="num"><span class="up">+0.97%</span></td><td>KRX 확정치(macro_snapshot)</td></tr>
+      <tr><td>KODEX 200 (프록시)</td><td class="num">81,495</td><td class="num"><span class="up">≈+0.88%</span></td><td>전일 80,785 · 토스 ETF 프록시(장중·당일)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>해석.</strong> 오늘 코스피는 <strong>간밤 미국發 반도체 훈풍</strong>으로 1% 가까이 상승 출발해 장중 5,300선을 넘보기도 했다.<span class="evd"><button type="button" aria-expanded="false">근거2</button><span class="evd-pop"><span class="evd-src">코스피 1% 상승 출발 · 전자신문·아시아경제 (2026-12-24)</span><span class="evd-sum">코스피는 미 반도체주 반등에 힘입어 <strong>1% 가까이 상승 출발</strong>, 장중 한때 5,300선에 근접했다. 이후 외국인 매도로 상승폭을 좁히며 강보합으로 마감.</span><a href="https://www.etnews.com/20261224000023" target="_blank" rel="noopener">원문 보기 ↗</a></span></span> 하지만 외국인이 매도로 일관하며 오후로 갈수록 상승폭이 줄어 <span class="up">+0.44%</span> 강보합에 그쳤다. "상승 출발 → 외국인 매도에 상단 눌림"이 오늘 하루를 요약한다.</p>
+      <p><strong>업종·대형주.</strong> 지수 방어의 주역은 대형 수출주였다. <strong>삼성전자 <span class="up">+1.60%</span>(18만3,700원)</strong>가 반도체 반등을 대표했고, <strong>현대차 <span class="up">+3.16%</span></strong>·SK스퀘어 <span class="up">+2.88%</span>·삼성전기 <span class="up">+1.18%</span>가 상승에 기여했다. 반면 <strong>LG에너지솔루션 <span class="down">−3.15%</span></strong>·삼성바이오로직스 <span class="down">−0.97%</span>·삼성생명 <span class="down">−0.89%</span> 등 2차전지·바이오·금융 일부는 하락했다.<span class="evd"><button type="button" aria-expanded="false">근거3</button><span class="evd-pop"><span class="evd-src">시총 상위 종목별 마감 · 위키트리·서울데이터랩 (2026-12-24)</span><span class="evd-sum">삼성전자 <strong>+1.60%</strong>(18.37만원), 현대차 +3.16%, SK스퀘어 +2.88%, 삼성전기 +1.18% 상승. LG에너지솔루션 −3.15%, 삼성바이오로직스 −0.97%, 삼성생명 −0.89% 하락. 시총 상위 5개 중 4개 상승.</span><a href="https://www.wikitree.co.kr/articles/1186184" target="_blank" rel="noopener">원문 보기 ↗</a></span></span> SK하이닉스는 117만원대에서 <strong>강보합</strong>(소폭 상승)으로, 매체별로 등락폭 보도가 미세하게 엇갈려 구체 수치는 표기하지 않는다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">3</span>수급 — 기관 1.5조 순매수 vs 외국인 '팔자', 코스닥은 기관 매도</h2>
+  <p class="lead">오늘 지수의 성격은 <strong>수급</strong>이 전부 설명한다. 코스피는 기관의 대규모 순매수가 외국인·개인의 동반 매도를 눌러 상승을 지켰고, 코스닥은 기관이 매도로 돌아 반락했다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>시장 · 주체</th><th class="num">방향</th><th>메모</th></tr></thead>
+    <tbody>
+      <tr><td><strong>코스피 · 기관</strong></td><td class="num"><span class="up">순매수</span></td><td>약 <strong>1.5조원 이상</strong> 순매수 — 지수 방어의 주역(매체별 1.5조~1.8조대 집계 차이)<span class="evd"><button type="button" aria-expanded="false">근거4</button><span class="evd-pop"><span class="evd-src">코스피 수급 · 한국경제·이투데이 (2026-12-24)</span><span class="evd-sum">기관이 코스피에서 대규모 순매수로 지수를 떠받쳤다. 집계는 매체별로 <strong>약 1.54조원(한국경제)~1.8조원(이투데이)</strong> 수준으로 차이가 있어, 본문은 "1.5조원 이상"으로 보수 표기한다.</span><a href="https://www.etoday.co.kr/news/view/2665223" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>코스피 · 외국인</strong></td><td class="num"><span class="down">순매도</span></td><td>크리스마스 이브에도 '팔자' 지속 — 지수 상단을 누른 핵심<span class="evd"><button type="button" aria-expanded="false">근거5</button><span class="evd-pop"><span class="evd-src">외국인 매도 · 매일일보·파이낸셜뉴스 (2026-12-24)</span><span class="evd-sum">미·중 휴전 연장에 지수는 올랐지만 <strong>외국인은 순매도</strong>로 일관. "크리스마스 이브에도 돌아오지 않은 외국인"이 상승폭을 제한했다는 평가.</span><a href="https://www.m-i.kr/news/articleView.html?idxno=2035255" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td>코스피 · 개인</td><td class="num"><span class="down">순매도</span></td><td>기관에 물량 넘김</td></tr>
+      <tr><td><strong>코스닥 · 기관</strong></td><td class="num"><span class="down">순매도</span></td><td>약 510억원 순매도 — 코스닥 반락의 직접 원인</td></tr>
+      <tr><td>코스닥 · 개인/외국인</td><td class="num"><span class="up">순매수</span></td><td>개인 +590억·외국인 +340억(보도 기준)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note" style="margin-top:14px">
+    <strong>데이터 정직성.</strong> 투자자별 순매수 금액은 <strong>장 마감 공개 보도 기준</strong>이며 KRX 확정 집계는 익일 반영된다(매체별 수치 차이는 위 근거에 명시). KRX Open API 는 투자자별 수급을 제공하지 않아 당일 수치는 보도치를, 스마트머니 추세는 DART 5%룰 대량보유로 보완한다 — 오늘자 시황에선 개별 종목 대량보유 신규 신호는 확인되지 않았다.
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>왜 중요한가.</strong> 오늘의 상승은 <strong>외국인의 복귀가 아니라 기관의 단독 방어</strong>로 만들어졌다. 연말 배당·패시브·국내 기관의 수급이 지수를 받치는 전형적 연말 장세이되, <strong>외국인이 이틀째 돌아오지 않았다는 점</strong>은 추세 상승을 확신하기 어렵게 한다. 간밤 미 반도체 강세라는 호재에도 외국인이 사지 않은 것은, 5%대 미 장기금리와 원화 약세(환손실 부담)가 여전히 외국인 자금에 걸림돌이라는 해석과 맞닿는다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">4</span>매크로 — 원/달러·고금리, 그리고 간밤 미국 잔영</h2>
+  <p class="lead">한국은행 ECOS(기준금리·원/달러)·미 FRED(미 금리·달러지수) 실측 기준. <strong>소스별 확정 시점(기준일)을 함께 표기</strong>해 스테일 여부가 보이도록 한다. 간밤 미 증시(12/23 수)는 전부 상승 마감해 오늘 국내 개장에 호재로 작용했다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>지표</th><th class="num">값</th><th class="num">직전</th><th>기준일 · 출처</th></tr></thead>
+    <tbody>
+      <tr><td><strong>원/달러</strong></td><td class="num">1,337.6원</td><td class="num">1,337.2원</td><td>12-23 · ECOS <span class="down">(0.4원 약세)</span></td></tr>
+      <tr><td><strong>한국 기준금리</strong></td><td class="num">3.25%</td><td class="num">동결</td><td>12-21 · ECOS</td></tr>
+      <tr><td><strong>미 10년물 (FRED 확정)</strong></td><td class="num">5.02%</td><td class="num">—</td><td>12-21 · FRED DGS10</td></tr>
+      <tr><td><strong>달러지수</strong></td><td class="num">125.88</td><td class="num">—</td><td>12-18 · FRED DTWEXBGS</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>간밤 미국(12/23 수 마감).</strong> 뉴욕 3대 지수는 <strong>동반 상승</strong>했다 — <strong>나스닥 <span class="up">+1.14%</span>·S&amp;P 500 <span class="up">+0.82%</span>·다우 <span class="up">+0.70%</span>(50,106.46)</strong>. 엔비디아·브로드컴·AMD 등 반도체가 강세를 주도했고(엔비디아 거래대금 267억 달러), 장 마감 무렵 전해진 <strong>미·중 무역휴전 6개월 연장</strong>이 기술주 반발 매수와 맞물렸다.<span class="evd"><button type="button" aria-expanded="false">근거6</button><span class="evd-pop"><span class="evd-src">미 증시 12/23 마감 · 서울신문·베가스풍류객 (2026-12-23~24)</span><span class="evd-sum">나스닥 <strong>+1.14%</strong>·S&amp;P500 <strong>+0.82%</strong>·다우 <strong>+0.70%(50,106.46)</strong> 동반 상승. 엔비디아·브로드컴·AMD 등 반도체 강세, 미·중 무역휴전 6개월 연장 소식이 기술주 반발 매수와 맞물림.</span><a href="https://www.seoul.co.kr/news/economy/securities/2026/12/24/20261224500009" target="_blank" rel="noopener">원문 보기 ↗</a></span></span> 여기에 트럼프 대통령이 <strong>최첨단 칩을 제외한 반도체의 중국 판매를 허용해야 한다</strong>고 밝힌 점이 반도체 투자심리를 추가로 자극했다.</p>
+      <p><strong>국내로의 번역.</strong> 이 간밤 훈풍이 오늘 코스피 1% 상승 출발과 삼성전자 <span class="up">+1.6%</span>를 밀어올렸다. 다만 <strong>미 10년물이 5%대</strong>에 머물며 고금리 부담은 그대로고, 원/달러도 1,337원대에서 소폭 약세라 외국인 자금 유입 환경은 아직 우호적이지 않다 — 오늘 외국인 매도가 그 방증이다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">5</span>내일(다음 거래일) 관전 포인트 <span class="chip cool h2-chip">연말 수급·외국인 복귀</span></h2>
+  <div class="card">
+    <div class="prose">
+      <p><strong>한 문장.</strong> 간밤 미국發 반도체 훈풍과 미·중 휴전 연장이 코스피를 이틀째 밀어올렸지만 <strong>외국인이 끝내 돌아오지 않은 '기관 단독 반등'</strong>이라, 연말 랠리의 지속은 외국인 복귀 여부에 달렸다.</p>
+      <p><strong>체크포인트.</strong> ① <strong>외국인 수급 전환</strong> — 이틀 연속 매도한 외국인이 미 반도체 강세·미·중 휴전이라는 호재에도 돌아오지 않은 이유(5%대 미 금리·원화 약세)가 해소되는지. ② <strong>반도체 모멘텀 지속</strong> — 간밤 엔비디아·브로드컴 강세와 "중국 판매 허용" 발언이 삼성전자·SK하이닉스로 이어지는지, 아니면 하루짜리 반등에 그치는지. ③ <strong>코스피·코스닥 디커플링</strong> — 대형주는 오르고 코스닥이 반락한 온도차가 이어질지, 중소형·성장주로 온기가 번지는지. ④ <strong>연말 수급 변수</strong> — 배당락·패시브 리밸런싱·기관 윈도드레싱 등 연말 특유의 수급이 지수 변동성을 키울 수 있다.</p>
+      <p><strong>일정 메모.</strong> 12월 25일(금)은 <strong>성탄절로 국내 증시가 휴장</strong>한다. 연말 폐장을 앞둔 짧은 거래 구간이라 거래대금이 얇아질 수 있어, 특정 수급 주체의 움직임이 지수를 과도하게 흔들 수 있다. 예정 지표·이벤트는 <a href="/calendar.html">캘린더</a>에서 확인.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:16px">
+    <strong>주의.</strong> 본 브리핑은 국내 장 마감(16:00) 조회 기준으로, 당일 지수·수급은 공개 마감 보도 및 토스증권 Open API 에 기반한다. KRX 투자자별·지수 확정치는 익일 반영되며, 매체별로 방향 보도가 엇갈린 개별 종목 수치(SK하이닉스 등락폭 등)는 본문에서 제외했다. 특정 종목의 매수·매도를 권유하지 않는다.
+  </div>
+</section>
+
+<footer>
+  <strong>출처 — 본문의 근거N 팝업과 번호가 같다.</strong>
+  <div class="srclist">
+  <span>근거1 코스피 5,246.43(+0.44%) 이틀 연속 반등 — <a href="https://www.hankyung.com/article/202612240390i">한국경제</a>, <a href="https://www.etoday.co.kr/news/view/2665223">이투데이</a></span>
+  <span>근거2 코스피 1% 상승 출발·5,300선 근접 — <a href="https://www.etnews.com/20261224000023">전자신문</a>, <a href="https://view.asiae.co.kr/article/2026122409230791374">아시아경제</a></span>
+  <span>근거3 시총 상위 종목별 마감(삼성전자 +1.60% 등) — <a href="https://www.wikitree.co.kr/articles/1186184">위키트리</a></span>
+  <span>근거4 코스피 기관 1.5조+ 순매수 — <a href="https://www.etoday.co.kr/news/view/2665223">이투데이</a>, <a href="https://www.hankyung.com/article/2026122410406">한국경제</a></span>
+  <span>근거5 외국인 순매도 지속 — <a href="https://www.m-i.kr/news/articleView.html?idxno=2035255">매일일보</a>, <a href="https://www.fnnews.com/news/202612241538094057">파이낸셜뉴스</a></span>
+  <span>근거6 미 증시 12/23 동반 상승·미중 휴전 연장 — <a href="https://www.seoul.co.kr/news/economy/securities/2026/12/24/20261224500009">서울신문</a>, <a href="https://www.vegastooza.com/post/us-stock-market-wrap-2026-12-23">베가스풍류객</a></span>
+  </div>
+  데이터 출처: 토스증권 Open API(랭킹·시세·KODEX 200 프록시), 장 마감 공개 보도, 한국은행 ECOS(기준금리·원/달러·12-21~23 기준), 미 FRED(미 10년물 12-21·달러지수 12-18). 지수 당일 종가는 보도·프록시 기준이며 KRX 확정치는 익일 반영. 전일(12-23) KOSPI 5,223.44 는 KRX 확정치(macro_snapshot). 2026-12-24 16:00 KST 조회 기준(당일 국내 증시 마감·전일 12-23 미 증시 마감 반영). <strong>작성·발간: 2026-12-24 16:00 KST</strong>.<br>
+  본 자료는 개인 학습·정보 제공용이며 특정 종목의 매수·매도를 권유하지 않는다. 투자 판단과 그 결과의 책임은 투자자 본인에게 있다.
+</footer>
+
+</div>
+<script>
+(function () {
+  let open = null;
+  function close() { if (!open) return; open.classList.remove("on"); open.querySelector("button").setAttribute("aria-expanded", "false"); open = null; }
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest(".evd > button");
+    if (btn) { const host = btn.parentElement; if (open === host) { close(); return; } close(); open = host; host.classList.add("on"); btn.setAttribute("aria-expanded", "true");
+      const pop = host.querySelector(".evd-pop"), r = btn.getBoundingClientRect(); pop.style.left = "0px"; pop.style.top = "0px";
+      const pw = pop.offsetWidth, ph = pop.offsetHeight; const x = Math.min(Math.max(8, r.left), window.innerWidth - pw - 8); let y = r.bottom + 8; if (y + ph > window.innerHeight - 8) y = r.top - ph - 8;
+      pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+    } else if (!e.target.closest(".evd-pop")) close();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  window.addEventListener("scroll", close, true);
+})();
+</script>
+<script data-goatcounter="https://nextiar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
