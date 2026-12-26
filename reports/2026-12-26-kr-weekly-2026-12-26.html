@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-symbols" content="">
+<title>한국 증시 주간 총정리 (12/21~12/24) — 코스피는 대형주 업고 올랐고, 코스닥은 산타를 놓쳤다</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌏</text></svg>">
+<style>
+:root {
+  --page: #f9f9f7; --card: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e;
+  --muted: #898781; --grid: #e1e0d9; --axis: #c3c2b7; --accent: #2a78d6;
+  --hot: #d03b3b; --hot-bg: rgba(208,59,59,0.09);
+  --border: rgba(11,11,11,0.10); --tip-bg: rgba(252,252,251,0.97);
+  --up: #d03b3b; --down: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d0d0d; --card: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7;
+    --muted: #898781; --grid: #2c2c2a; --axis: #383835; --accent: #3987e5;
+    --hot: #e66767; --hot-bg: rgba(230,103,103,0.13);
+    --border: rgba(255,255,255,0.10); --tip-bg: rgba(26,26,25,0.97);
+    --up: #e66767; --down: #3987e5;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 40px 22px 64px; }
+.eyebrow { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+header h1 { font-size: 27px; line-height: 1.3; margin: 8px 0 10px; letter-spacing: -0.01em; }
+header .sub { color: var(--ink-2); font-size: 14.5px; margin: 0; }
+header .stamp { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums; border: 1px solid var(--border); border-radius: 99px; padding: 3px 12px; }
+section { margin-top: 52px; }
+h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center;
+  gap: 11px; margin: 0 0 4px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+h2 .idx { background: var(--accent); color: #fff; width: 28px; height: 28px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex: none; }
+h2 .h2-chip { margin-left: auto; }
+.lead { color: var(--ink-2); font-size: 13.5px; margin: 14px 0 16px; }
+.grid { display: grid; gap: 12px; }
+.tiles { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-top: 18px; }
+.tile { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px 17px 13px; }
+.tile.lead-tile { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile .lbl { font-size: 11.5px; color: var(--muted); }
+.tile .val { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .val small { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.tile .val.up { color: var(--up); } .tile .val.down { color: var(--down); }
+.tile .delta { font-size: 11.5px; color: var(--ink-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .delta.up { color: var(--up); font-weight: 600; } .tile .delta.down { color: var(--down); font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 4px; background: var(--hot-bg); color: var(--hot);
+  font-size: 11px; font-weight: 650; border-radius: 99px; padding: 2px 10px; }
+.chip.cool { background: rgba(42,120,214,0.10); color: var(--accent); }
+.chip.under { background: rgba(42,120,214,0.12); color: var(--down); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px 16px; }
+.card + .card { margin-top: 14px; }
+.card h3 { margin: 0 0 8px; font-size: 15px; }
+.prose p { margin: 0 0 12px; color: var(--ink-2); font-size: 14px; }
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { color: var(--ink); }
+.up { color: var(--up); font-weight: 600; }
+.down { color: var(--down); font-weight: 600; }
+.note { border-left: 3px solid var(--hot); background: var(--hot-bg); border-radius: 0 8px 8px 0;
+  padding: 10px 14px; font-size: 12.5px; color: var(--ink-2); margin: 0 0 16px; }
+.note strong { color: var(--hot); }
+.note.cool { border-left-color: var(--accent); background: rgba(42,120,214,0.08); }
+.note.cool strong { color: var(--accent); }
+.note.tldr .tldr-h { display:block; margin-bottom:7px; }
+.note.tldr .tldr-item { display:block; margin-top:7px; text-indent:-1.15em; padding-left:1.15em; }
+.note.tldr .tldr-item:first-of-type { margin-top:0; }
+.en-abstract { margin: 14px 0 0; border: 1px solid var(--border); border-radius: 10px; background: var(--card);
+  font-size: 13px; }
+.en-abstract summary { cursor: pointer; padding: 10px 14px; font-weight: 650; color: var(--ink-2);
+  font-size: 12px; letter-spacing: 0.02em; list-style: none; }
+.en-abstract summary::-webkit-details-marker { display: none; }
+.en-abstract[open] summary { border-bottom: 1px solid var(--border); }
+.en-abstract .en-body { padding: 12px 14px; color: var(--ink-2); line-height: 1.6; }
+.en-abstract .en-body p { margin: 0 0 9px; } .en-abstract .en-body p:last-child { margin: 0; }
+.tbl-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11.5px; letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--axis); padding: 7px 10px; white-space: nowrap; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td { border-bottom: 1px solid var(--grid); padding: 8px 10px; font-variant-numeric: tabular-nums; color: var(--ink-2); vertical-align: top; }
+td strong { color: var(--ink); font-weight: 650; }
+.evd { display: inline-block; line-height: 1; vertical-align: baseline; }
+.evd > button { all: unset; cursor: pointer; font-size: 10px; font-weight: 700; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 99px; padding: 1px 6px; line-height: 1.4;
+  background: rgba(42,120,214,0.08); white-space: nowrap; }
+.evd > button:hover, .evd.on > button { background: var(--accent); color: #fff; }
+.evd-pop { display: none; position: fixed; z-index: 30; width: min(340px, calc(100vw - 24px));
+  background: var(--tip-bg); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18); padding: 12px 14px; font-size: 12.5px; line-height: 1.6;
+  text-align: left; font-weight: 400; }
+.evd.on .evd-pop { display: block; }
+.evd-pop .evd-src { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.evd-pop .evd-sum { display: block; color: var(--ink-2); margin-bottom: 8px; }
+.evd-pop .evd-sum strong { color: var(--ink); }
+.evd-pop a { color: var(--accent); font-weight: 650; font-size: 12px; text-decoration: none; }
+.evd-pop .evd-nolink { font-size: 11px; color: var(--muted); }
+footer { color: var(--muted); font-size: 12px; line-height: 1.7; border-top: 1px solid var(--grid); padding-top: 18px; margin-top: 48px; }
+footer a { color: var(--accent); text-decoration: none; }
+footer .srclist span { display: block; margin-bottom: 3px; }
+</style>
+<link rel="canonical" href="https://report.devindgkim.net/reports/2026-12-26-kr-weekly-2026-12-26.html">
+<meta property="og:title" content="한국 증시 주간 총정리 (12/21~12/24) — 코스피는 대형주 업고 +1.86%, 코스닥은 산타를 놓쳤다 −1.30%">
+<meta property="og:description" content="기관의 9거래일 연속 대형주 매수가 코스피를 +1.86% 끌어올린 사이 외국인 이탈로 코스닥은 −1.30% 밀리며 대형주·중소형주 양극화가 선명했던 한 주.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI AGENT RESEARCH">
+<meta property="og:url" content="https://report.devindgkim.net/reports/2026-12-26-kr-weekly-2026-12-26.html">
+<meta name="description" content="기관의 9거래일 연속 대형주 매수가 코스피를 +1.86% 끌어올린 사이 외국인 이탈로 코스닥은 −1.30% 밀리며 대형주·중소형주 양극화가 선명했던 한 주.">
+<meta property="og:image" content="https://report.devindgkim.net/og/2026-12-26-kr-weekly-2026-12-26.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+<div class="report-home" style="margin:0 0 -8px;"><a href="/" aria-label="홈으로" title="홈으로" style="color:var(--accent);display:inline-flex;padding:2px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></a></div>
+
+<header>
+  <div class="eyebrow">개인용 투자 리서치 · 한국 증시 주간 시황 총정리 (KR Weekly Wrap)</div>
+  <h1>한국 증시 주간 총정리 (12/21~12/24) — 코스피는 <span class="up">대형주 업고 +1.86%</span>, 코스닥은 <span class="down">산타를 놓쳤다 −1.30%</span></h1>
+  <p class="sub">2026년 12월 26일(토) 오전 기준 · 지난 한 주(12/21 월~12/24 목, 12/25 금 성탄절 휴장) 정리. 이번 주 국내 증시는 <strong>기관의 9거래일 연속 대형주 매수</strong>가 코스피를 떠받쳤고, <strong>외국인은 삼성전자·SK하이닉스를 중심으로 계속 던지며</strong> 지수 상단을 눌렀다. 대형주로 자금이 쏠린 사이 <strong>코스닥은 홀로 밀려</strong> 대형주 ↔ 중소형주 양극화가 한 주 내내 선명했다. <strong>정보용이며 매매 권유가 아니다.</strong></p>
+  <span class="stamp nx-pubstamp">📝 작성·발간 2026-12-26 09:00 KST · 토요일 주간 총정리 슬롯</span>
+</header>
+
+<div class="note cool" style="margin-top:20px">
+  <strong>매크로 스냅샷 (기준일 병기).</strong> 원/달러 <strong>1,338.20원</strong>(12/24 종가, 전일 1,337.60 → 소폭 원화 약세) · 한국 기준금리 <strong>3.25%</strong>(12/23 기준) · 미 10년물 5.02%(12/22·FRED) · 달러지수 125.88(12/18·FRED). 원화는 1,330원대 중반에서 무겁게 횡보했고, 고금리·강달러 환경이 외국인 복귀를 가로막는 배경으로 작동했다.</div>
+
+<section>
+  <h2><span class="idx">1</span>한 주 한눈에 <span class="chip cool h2-chip">대형주 강세 · 코스닥 약세</span></h2>
+  <p class="lead">지수 확정치는 한국거래소(KRX) 공개 마감 보도 기준(주간 등락은 직전 주말 12/18 종가 대비). 등락 색은 국내 관례(상승 <span class="up">빨강</span>·하락 <span class="down">파랑</span>)를 따른다.</p>
+  <div class="grid tiles">
+    <div class="tile lead-tile"><div class="lbl">코스피 (12/24 종가)</div><div class="val up">5,246.43</div><div class="delta up">주간 ▲ +1.86% (+95.95p)</div></div>
+    <div class="tile"><div class="lbl">코스닥 (12/24 종가)</div><div class="val down">737.23</div><div class="delta down">주간 ▼ −1.30% (−9.69p)</div></div>
+    <div class="tile"><div class="lbl">주간 수급 핵심</div><div class="val up">기관 사자</div><div class="delta">기관 9거래일 연속 순매수 · 외국인 이탈 지속</div></div>
+    <div class="tile"><div class="lbl">원/달러 (12/24)</div><div class="val down">1,338.2원</div><div class="delta down">원화 약세 횡보 · 외국인에 역풍</div></div>
+  </div>
+  <div class="note cool tldr" style="margin-top:16px">
+    <strong class="tldr-h">세 줄 요약</strong>
+    <div class="tldr-item">① 코스피는 주간 <strong><span class="up">+1.86%</span></strong>(5,150→5,246) 상승했지만 코스닥은 <strong><span class="down">−1.30%</span></strong>(747→737) 하락 — <strong>월요일 급등(+2.72%)·화요일 급락(−2.21%) 후 수요·목요일 소폭 반등</strong>으로 변동성이 컸다.</div>
+    <div class="tldr-item">② 수급은 <strong>기관 vs 외국인</strong>의 대결이었다 — 기관은 12/14~12/23 <strong>9거래일 연속 6조원 넘게 순매수</strong>(삼성전자에 집중)했고, 외국인은 삼성전자·SK하이닉스 두 종목만 <strong>6조원 넘게 순매도</strong>하며 삼성전자 외국인 비중을 <strong>17년래 최저</strong>로 떨어뜨렸다.</div>
+    <div class="tldr-item">③ 다음 주는 <strong>연말 폐장 주간</strong>(통상 12/30이 올해 마지막 거래일)이다 — 배당락·연말 수급 공백에 더해 <strong>미·중 무역휴전 연장</strong>의 온기와 <strong>트럼프 반도체 수출통제</strong>의 냉기가 맞서는 구간이다.</div>
+  </div>
+  <details class="en-abstract">
+    <summary>English summary ▾</summary>
+    <div class="en-body">
+      <p>Over the shortened week (Dec 21–24; markets closed Dec 25 for Christmas), the KOSPI rose <strong>+1.86%</strong> to 5,246.43 while the KOSDAQ fell <strong>−1.30%</strong> to 737.23 — a sharp large-cap vs. small-cap divergence. The index swung hard: Monday jumped +2.72% on US–China trade-truce optimism, Tuesday dropped −2.21% as foreigners dumped roughly 1 trillion won, and Wednesday–Thursday edged back up.</p>
+      <p>Flows were the story. Institutions bought for nine straight sessions (Dec 14–23), accumulating over 6 trillion won concentrated in Samsung Electronics and SK Hynix, while foreigners kept selling those same two chip names (over 6 trillion won combined), pushing Samsung's foreign ownership to a 17-year low. A firm won near 1,338/USD and elevated US yields kept foreign capital away.</p>
+      <p>Next week is the year-end settlement week (Dec 30 typically the final session), with dividend ex-dates and thin liquidity meeting the cross-currents of an extended US–China trade truce and looming US semiconductor export controls. Watch whether foreigners return in the new year and whether the large-cap/small-cap gap narrows. Figures follow the Korean original.</p>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2><span class="idx">2</span>주간 지수·업종 승자/패자 — 대형주가 끌고, 코스닥이 발목</h2>
+  <p class="lead">한 주 동안 코스피는 오르고 코스닥은 내렸다. 자금이 삼성전자·SK하이닉스 등 반도체 대형주와 금융주로 쏠리면서 지수 레벨과 체감 온도가 갈렸다. 아래는 일자별 종가 흐름이다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>거래일</th><th class="num">코스피</th><th class="num">등락</th><th class="num">코스닥</th><th class="num">등락</th><th>그날의 한 줄</th></tr></thead>
+    <tbody>
+      <tr><td>12/18(금)·전주말 기준</td><td class="num">5,150.48</td><td class="num"><span class="down">−0.06%</span></td><td class="num">746.92</td><td class="num"><span class="up">+0.47%</span></td><td>한 주 출발점</td></tr>
+      <tr><td><strong>12/21(월)</strong></td><td class="num">5,290.34</td><td class="num"><span class="up">+2.72%</span></td><td class="num">759.19</td><td class="num"><span class="up">+1.64%</span></td><td>미·중 휴전 연장 기대 급등<span class="evd"><button type="button" aria-expanded="false">근거1</button><span class="evd-pop"><span class="evd-src">코스피 12/21 급등 · 마감 보도 (2026-12-21)</span><span class="evd-sum">코스피가 하루 <strong>+2.72%</strong> 오른 <strong>5,290.34</strong>, 코스닥은 +1.64% 오른 759.19 마감. 미·중 무역휴전 연장 기대가 투자심리를 끌어올리며 주초 강세로 출발.</span><a href="https://moneyer.genaian.com/todays-stock-market-12-21-kospi-kosdaq-close/" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>12/22(화)</strong></td><td class="num">5,173.41</td><td class="num"><span class="down">−2.21%</span></td><td class="num">744.27</td><td class="num"><span class="down">−1.97%</span></td><td>외국인 1조 매도, 5,200 붕괴<span class="evd"><button type="button" aria-expanded="false">근거2</button><span class="evd-pop"><span class="evd-src">외국인 매도·5,200 붕괴 · 뉴시스 (2026-12-22)</span><span class="evd-sum">외국인이 또 1조원 넘게 '팔자'에 나서며 코스피가 <strong>−2.21%</strong> 내린 <strong>5,173.41</strong>로 5,200선을 내줬다. 올해 누적 외국인 순매도는 232조원 규모로 집계.</span><a href="https://www.newsis.com/view/NISX20261222_0003919706" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>12/23(수)</strong></td><td class="num">5,223.44</td><td class="num"><span class="up">+0.97%</span></td><td class="num">740.53</td><td class="num"><span class="down">−0.50%</span></td><td>외국인 14일 만에 하루 순매수<span class="evd"><button type="button" aria-expanded="false">근거3</button><span class="evd-pop"><span class="evd-src">코스피 12/23 반등 · 해치저널 (2026-12-23)</span><span class="evd-sum">코스피가 <strong>+0.97%</strong> 오른 <strong>5,223.44</strong>로 마감, 외국인이 14거래일 만에 하루 순매수로 돌아섰다. 다만 코스닥은 −0.50%로 약세 지속 — 대형주·중소형주 온도 차가 이어짐.</span><a href="https://hcjournal.com/kospi-close-20261223/" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>12/24(목)</strong></td><td class="num">5,246.43</td><td class="num"><span class="up">+0.44%</span></td><td class="num">737.23</td><td class="num"><span class="down">−0.45%</span></td><td>기관 1.5조 매수, 이틀째 상승<span class="evd"><button type="button" aria-expanded="false">근거4</button><span class="evd-pop"><span class="evd-src">코스피 12/24 마감 · 한국경제 (2026-12-24)</span><span class="evd-sum">코스피가 <strong>+0.44%</strong> 오른 <strong>5,246.43</strong>으로 이틀째 상승. 기관이 <strong>1조5,440억원</strong> 순매수한 반면 외국인(−4,070억)·개인(−1조1,820억)은 순매도. 코스닥은 −0.45% 내린 737.23으로 하락 전환.</span><a href="https://www.hankyung.com/article/2026122410406" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td>12/25(금)</td><td class="num">휴장</td><td class="num">—</td><td class="num">휴장</td><td class="num">—</td><td>성탄절 휴장</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>승자 — 반도체 대형주·금융주.</strong> 이번 주 상승을 이끈 것은 <strong>삼성전자·SK하이닉스</strong> 등 반도체 대형주다. 기관 매수가 이들에 집중되며 코스피 시가총액 상단을 밀어올렸다. 올 한 해로 넓혀 봐도 <strong>금융주는 끝까지 버텼고</strong>, 작년 주도주였던 이른바 '조방원'(조선·방산·원전) 테마는 상대적으로 힘이 빠진 한 해로 정리됐다.<span class="evd"><button type="button" aria-expanded="false">근거5</button><span class="evd-pop"><span class="evd-src">2026 주도주 정리 · 한국경제 (2026-12-25)</span><span class="evd-sum">격동의 2026년 코스피에서 작년 주도주 '조방원(조선·방산·원전)'은 상대적으로 밀렸고 <strong>금융주는 버텼다</strong>는 연말 정리. 연말 수급이 대형·가치주로 쏠린 흐름과 맞닿는다.</span><a href="https://www.hankyung.com/article/2026122413131" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></p>
+      <p><strong>패자 — 코스닥·중소형주.</strong> 코스닥은 월요일 하루를 빼면 내내 밀렸다. 올해 전체로는 <strong>코스피 +24% vs 코스닥 −20%</strong>라는 극단적 양극화가 굳어졌고, "산타랠리가 코스닥만 비켜갔다"는 평가가 한 주 보도를 지배했다.<span class="evd"><button type="button" aria-expanded="false">근거6</button><span class="evd-pop"><span class="evd-src">코스피·코스닥 연간 격차 · 매일경제 마켓 (2026-12-26)</span><span class="evd-sum">올해 <strong>코스피는 +24%, 코스닥은 −20%</strong>로 희비가 극명하게 갈렸다. 대형주로의 쏠림과 코스닥 체질 개선 지연이 겹치며 "산타가 코스닥엔 오지 않았다"는 연말 평가.</span><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE10TzRnV0w0UDlIZVFuQmVjak00TG5tb3M2LWZKOVBJNEg1elZXXzhmemdHWXBNS0FkSjhwYW03OVd4eUo5UWNtQVRpQzB1X2Ytb0E?oc=5" target="_blank" rel="noopener">원문 보기 ↗</a></span></span> 개별 종목 단위 주간 등락은 매체별로 수치가 엇갈려 본문에선 지수·수급 레벨 중심으로만 다룬다.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:14px">
+    <strong>데이터 정직성.</strong> 지수 종가·등락률은 복수 마감 보도로 교차확인한 값이다. 업종·개별종목 주간 수익률은 매체 간 집계 기준이 달라 방향이 엇갈리는 수치는 <strong>싣지 않았다</strong> — 대신 수급 흐름과 지수 레벨로 승자/패자를 설명했다.
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">3</span>주간 수급 — 기관 9거래일 '사자' vs 외국인 '탈(脫)코리아'</h2>
+  <p class="lead">이번 주 국내 증시의 뼈대는 <strong>기관과 외국인의 정반대 행보</strong>였다. 기관이 대형주를 쓸어담는 동안 외국인은 반도체 투톱을 던지며 지수 상단을 눌렀다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>주체</th><th class="num">방향</th><th>핵심 내용</th></tr></thead>
+    <tbody>
+      <tr><td><strong>기관</strong></td><td class="num"><span class="up">순매수</span></td><td>12/14~12/23 <strong>9거래일 연속</strong> 유가증권시장 순매수, 누적 <strong>6조263억원</strong>. 삼성전자에만 9거래일간 <strong>2조3,131억원</strong> 집중<span class="evd"><button type="button" aria-expanded="false">근거7</button><span class="evd-pop"><span class="evd-src">기관 9거래일 6조 순매수 · 서울경제 마켓시그널 (2026-12-25)</span><span class="evd-sum">기관이 12/14~12/23 <strong>9거래일 연속</strong> 코스피를 순매수, 누적 <strong>6조263억원</strong>. 매수는 삼성전자(2조3,131억)·SK하이닉스 등 반도체 대형주에 집중됐다.</span><a href="https://m.sedaily.com/article/20131046" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>외국인</strong></td><td class="num"><span class="down">순매도</span></td><td>삼성전자·SK하이닉스 두 종목만 <strong>6조원 넘게 순매도</strong>(SK하이닉스 4.42조·삼성전자 4.04조). 삼성전자 <strong>외국인 비중 17년래 최저</strong><span class="evd"><button type="button" aria-expanded="false">근거8</button><span class="evd-pop"><span class="evd-src">외국인 반도체 투톱 매도 · 이투데이/연합뉴스 (2026-12-24~26)</span><span class="evd-sum">외국인이 삼전·하이닉스 두 종목만 6조원 넘게(SK하이닉스 4조4,204억·삼성전자 4조381억) 순매도. 삼성전자 <strong>외국인 지분율이 17년래(6년래 지분율 기준) 최저</strong>로 내려앉았다.</span><a href="https://www.etoday.co.kr/news/view/2662349" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>개인</strong></td><td class="num"><span class="up">순매수</span></td><td>외국인·기관이 비울 때 받아내는 수급. 12/24 당일에는 <strong>−1조1,820억</strong> 순매도로 차익실현에 나서는 등 날짜별로 방향이 바뀜</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>해석.</strong> 코스피가 외국인의 대규모 매도에도 주간 <span class="up">+1.86%</span>를 지킨 것은 전적으로 <strong>기관의 9거래일 연속 매수</strong> 덕이다. 특히 삼성전자에 매수가 집중되며, 외국인이 비운 자리를 국내 기관·개인이 메우는 <strong>'수급 손바뀜'</strong> 구도가 뚜렷했다. 시장에서는 내년 '삼전닉스' 주주환원 확대(연 260조원 규모 전망 보도) 기대가 이 손바뀜의 명분으로 거론됐다.<span class="evd"><button type="button" aria-expanded="false">근거9</button><span class="evd-pop"><span class="evd-src">삼전닉스 주주환원 전망 · 매일경제 마켓 (2026-12-25)</span><span class="evd-sum">내년 '삼전닉스'(삼성전자+SK하이닉스) 주주환원이 260조원 규모로 확대될 수 있다는 전망이 제기되며, 코스피 수급의 판이 바뀔 수 있다는 분석. 수치는 증권가 추정치로 매체 보도 기준.</span><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE5lVEdHbm4tX0tia2lKQmJZQkhqVHZSVF9JQlVOTU1OdzFhakpQY0prZGhMS3FEcVNMS055RHFFVXFfMktNSC0wc3M4eFBDN2xpRXc?oc=5" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></p>
+      <p><strong>수급 정직성.</strong> KRX Open API는 투자자별 순매수 확정치가 익일 반영되고 공매도·세부 수급은 제공하지 않는다. 위 주간 누적치는 <strong>복수 마감 보도의 집계값</strong>이며, 당일 12/24 순매수(기관 +1조5,440억·외국인 −4,070억·개인 −1조1,820억)는 거래소 잠정치 기준이다. 주체별 수치가 매체마다 소폭 다를 수 있다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">4</span>한 주의 사건 타임라인 — 휴전의 온기, 규제의 냉기</h2>
+  <p class="lead">지수를 움직인 대외·정책 이벤트를 요일 흐름으로 정리했다. 미국발 두 힘(무역휴전 연장 ↔ 반도체 수출통제)이 반대 방향으로 작동한 한 주였다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>시점</th><th>이벤트</th><th>시장 영향</th></tr></thead>
+    <tbody>
+      <tr><td><strong>월 12/21</strong></td><td>미·중 무역휴전 연장 기대 확산</td><td><span class="up">코스피 +2.72% 급등</span> — 위험선호 회복, 주초 강세 출발</td></tr>
+      <tr><td><strong>화 12/22</strong></td><td>외국인 대규모 매도(1조+), 연 누적 232조 순매도</td><td><span class="down">코스피 −2.21%</span> — 5,200선 붕괴, 삼성전자 시총 1,000조 아래 위협</td></tr>
+      <tr><td><strong>수 12/23</strong></td><td>외국인 14거래일 만에 하루 순매수 전환</td><td><span class="up">코스피 +0.97%</span> 반등, 그러나 코스닥은 약세 지속</td></tr>
+      <tr><td><strong>목 12/24</strong></td><td>기관 1.5조 순매수 · 미·중 휴전 연장에 미 산타랠리 첫날 출발<span class="evd"><button type="button" aria-expanded="false">근거10</button><span class="evd-pop"><span class="evd-src">미 산타랠리 첫날 · 제민일보 등 (2026-12-26)</span><span class="evd-sum">미국 증시가 산타랠리 첫날 상승 — S&amp;P500 약 <strong>7,430</strong>, 다우 <strong>5만539</strong>선. 미·중 무역휴전 연장이 투자심리를 지지. 수치는 해외 마감 보도 기준.</span><a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9YaWJyel9kTklQRUdlbzlnQkF3bU12NFQ4X1RHQS15R290cVoxRDdFRWdVX2R3Nl8xMmtzcnRSSndWS0QxdU82UWhjX2U2cnFRUzEtZHppcmRMR0lzd09hSHJfZFJ3Yzg?oc=5" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td><td><span class="up">코스피 이틀째 상승</span>, 성탄절 연휴 앞 거래 둔화</td></tr>
+      <tr><td><strong>주간 내내</strong></td><td>트럼프 반도체 수출통제법 서명 예고 → 중국·일본·대만 증시 약세<span class="evd"><button type="button" aria-expanded="false">근거11</button><span class="evd-pop"><span class="evd-src">트럼프 반도체 수출통제 · 연합인포맥스 (2026-12-25)</span><span class="evd-sum">트럼프의 반도체 수출통제(칩 통제법) 서명 예고에 중국(선전 2%대↓)·일본(약보합)·대만 증시가 약세. 반도체 공급망 전반에 규제 리스크가 재부각됐다.</span><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE9qZkVnSWlUSDQzUjYwaVc2NWN2anQ0V0ZVaklneFllX3haZGctMTdHSW03cjZFbFR4R2VZOU11cmV2VFVfOHlDODZZaXBVRVdwa1dMT0dJY3pXbllOWnQ5NVMxd1ZMeFpnTl9qYWdBWjc?oc=5" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td><td>반도체 심리에 간헐적 냉각 — 지수 상단 제약 요인</td></tr>
+      <tr><td><strong>정책</strong></td><td>국민연금 국내주식 투자한도 축소 결단 보도</td><td>'큰손'의 매수 여력 축소 우려 — 수급 구조 논쟁 재점화<span class="evd"><button type="button" aria-expanded="false">근거12</button><span class="evd-pop"><span class="evd-src">국민연금 한도축소 · 전자신문 (2026-12-25)</span><span class="evd-sum">코스피 부진 속 국민연금이 국내주식 투자 <strong>한도 축소</strong>를 결정했다는 보도. 올해 평가손실(108조원 거론) 부담이 배경으로, 국내 수급의 큰손 역할 축소 우려가 제기됐다.</span><a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTFA1cmZVSFVzandXNjdZN2dKdWZfWWtHdnc3bFBUb0phOWdVaFNDVUt1aFNhYmFSZGtfZFBjT0x6YnFnTjhsYmgtZjZXMUFOZw?oc=5" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">5</span>다음 주 관전 포인트 <span class="chip h2-chip">연말 폐장 주간</span></h2>
+  <div class="card">
+    <div class="prose">
+      <p><strong>한 문장.</strong> 다음 주는 <strong>2026년 증시가 문을 닫는 주</strong>(통상 12/30이 마지막 거래일·반일장)로, <strong>배당락·연말 수급 공백</strong> 속에서 거래가 얇아지는 가운데 미·중 휴전의 온기와 반도체 규제의 냉기가 지수 방향을 가른다.</p>
+      <p><strong>① 연말 폐장·배당락.</strong> 2026년 마지막 거래일(통상 12/30)과 배당락이 겹치며 수급이 얇아진다. 배당 기준일 전후 <strong>프로그램·배당 플레이</strong>에 따른 변동성이 커질 수 있다.<span class="evd"><button type="button" aria-expanded="false">근거13</button><span class="evd-pop"><span class="evd-src">연말 폐장·배당 일정 · 서플/이투데이 (2026-12)</span><span class="evd-sum">올해 증시 마지막 거래일(통상 12/30 반일장)과 배당락이 다가오며, "배당 막차"·배당락 전후 수급 변동성이 관전 포인트로 거론됨. 구체 일정·반일장 여부는 거래소 공지로 최종 확인 필요.</span><a href="https://www.etoday.co.kr/news/view/2665252" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></p>
+      <p><strong>② 외국인의 신년 복귀 여부.</strong> 이번 주 삼성전자 외국인 비중이 17년래 최저로 내려앉은 만큼, <strong>연초 외국인이 돌아오는지</strong>가 코스피 5,300선 재도전의 열쇠다. 원/달러가 1,330원대 중반 아래로 내려 원화가 강세로 돌면 복귀 명분이 생긴다 — 환율을 함께 봐야 한다.</p>
+      <p><strong>③ 코스닥 반등 vs 양극화 고착.</strong> 올해 −20%로 소외된 코스닥이 <strong>연말·연초 저가 매수세</strong>로 반등할지, 아니면 대형주 쏠림이 계속될지가 다음 주 체감 온도를 가른다. 내년 '코스닥 승강제·사이드카 손질' 등 제도 개편 기대도 변수다.</p>
+      <p><strong>④ 대외 변수 — 휴전 ↔ 규제.</strong> 미 산타랠리 지속 여부(미·중 휴전 연장 효과)와 <strong>트럼프 반도체 수출통제법 서명</strong>의 실제 강도가 반도체 투톱 심리를 좌우한다. 증권가 2027년 코스피 전망은 <strong>최고 9,000(국내)</strong> ~ <strong>5,000~7,000(월가)</strong>로 편차가 커, 연초 눈높이 조정 과정의 변동성에 유의한다.<span class="evd"><button type="button" aria-expanded="false">근거14</button><span class="evd-pop"><span class="evd-src">2027 코스피 전망 · 더구루/뉴시스 (2026-12-25~26)</span><span class="evd-sum">2027년 코스피 전망이 국내 증권사 <strong>최고 9,000</strong>선 vs 월가 <strong>5,000~7,000</strong>선으로 크게 엇갈림. 올해 예상치 대부분이 빗나간 전례가 있어 전망치는 참고용으로만 활용.</span><a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE9hYUpyS2dRUnhaNlRPb3dRU25WMlFIbkYyY0tFbjZhRDI2MGVmeHp3WmZ4OFc1ZEpwV0pWS3UzdnZrMW1yQTZNUWRGMVh6QlNfT0xzZm8yUEt6RFgyNUE?oc=5" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:16px">
+    <strong>주의.</strong> 본 주간 총정리는 12/26(토) 오전 조회 기준으로, 지난 한 주 마감 보도·수급 집계를 정리한 것이다. 지수 종가는 KRX 확정치이나 투자자별 수급·업종 수치는 매체 집계 기준에 따라 소폭 다를 수 있다. 다음 주 일정(폐장일·배당락·반일장)은 거래소 공지로 최종 확인하라. 특정 종목의 매수·매도를 권유하지 않는다.
+  </div>
+</section>
+
+<footer>
+  <strong>출처 — 본문의 근거N 팝업과 번호가 같다.</strong>
+  <div class="srclist">
+  <span>근거1 코스피 12/21 +2.72% 5,290.34 급등 — <a href="https://moneyer.genaian.com/todays-stock-market-12-21-kospi-kosdaq-close/">Moneyer</a></span>
+  <span>근거2 12/22 외국인 1조 매도·5,200 붕괴 — <a href="https://www.newsis.com/view/NISX20261222_0003919706">뉴시스</a></span>
+  <span>근거3 12/23 +0.97% 반등·외국인 14일만 순매수 — <a href="https://hcjournal.com/kospi-close-20261223/">해치저널</a></span>
+  <span>근거4 12/24 +0.44% 5,246.43·기관 1.5조 매수 — <a href="https://www.hankyung.com/article/2026122410406">한국경제</a></span>
+  <span>근거5 2026 주도주 정리(금융주 선방) — <a href="https://www.hankyung.com/article/2026122413131">한국경제</a></span>
+  <span>근거6 코스피 +24% vs 코스닥 −20% 양극화 — <a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE10TzRnV0w0UDlIZVFuQmVjak00TG5tb3M2LWZKOVBJNEg1elZXXzhmemdHWXBNS0FkSjhwYW03OVd4eUo5UWNtQVRpQzB1X2Ytb0E?oc=5">매일경제 마켓</a></span>
+  <span>근거7 기관 9거래일 연속 6조263억 순매수 — <a href="https://m.sedaily.com/article/20131046">서울경제 마켓시그널</a></span>
+  <span>근거8 외국인 삼전·하이닉스 6조+ 매도·비중 17년래 최저 — <a href="https://www.etoday.co.kr/news/view/2662349">이투데이</a></span>
+  <span>근거9 삼전닉스 주주환원 260조 전망 — <a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE5lVEdHbm4tX0tia2lKQmJZQkhqVHZSVF9JQlVOTU1OdzFhakpQY0prZGhMS3FEcVNMS055RHFFVXFfMktNSC0wc3M4eFBDN2xpRXc?oc=5">매일경제 마켓</a></span>
+  <span>근거10 미 산타랠리 첫날 S&amp;P500 7,430·다우 5만539 — <a href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9YaWJyel9kTklQRUdlbzlnQkF3bU12NFQ4X1RHQS15R290cVoxRDdFRWdVX2R3Nl8xMmtzcnRSSndWS0QxdU82UWhjX2U2cnFRUzEtZHppcmRMR0lzd09hSHJfZFJ3Yzg?oc=5">제민일보</a></span>
+  <span>근거11 트럼프 반도체 수출통제 서명 예고·아시아 증시 약세 — <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE9qZkVnSWlUSDQzUjYwaVc2NWN2anQ0V0ZVaklneFllX3haZGctMTdHSW03cjZFbFR4R2VZOU11cmV2VFVfOHlDODZZaXBVRVdwa1dMT0dJY3pXbllOWnQ5NVMxd1ZMeFpnTl9qYWdBWjc?oc=5">연합인포맥스</a></span>
+  <span>근거12 국민연금 국내주식 한도축소 — <a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTFA1cmZVSFVzandXNjdZN2dKdWZfWWtHdnc3bFBUb0phOWdVaFNDVUt1aFNhYmFSZGtfZFBjT0x6YnFnTjhsYmgtZjZXMUFOZw?oc=5">전자신문</a></span>
+  <span>근거13 연말 폐장·배당락 일정 — <a href="https://www.etoday.co.kr/news/view/2665252">이투데이</a></span>
+  <span>근거14 2027 코스피 전망 최고 9,000 vs 월가 5,000~7,000 — <a href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE9hYUpyS2dRUnhaNlRPb3dRU25WMlFIbkYyY0tFbjZhRDI2MGVmeHp3WmZ4OFc1ZEpwV0pWS3UzdnZrMW1yQTZNUWRGMVh6QlNfT0xzZm8yUEt6RFgyNUE?oc=5">더구루</a></span>
+  </div>
+  데이터 출처: 한국거래소(KRX) 공개 마감 보도(지수·수급), 토스증권 Open API(시세 프록시·랭킹), 한국은행 ECOS(기준금리·원/달러), 미 FRED(미 10년물·달러지수), Google News 아카이브. 2026-12-26(토) 오전 조회 기준(지난 주 12/21~12/24 반영, 12/25 성탄절 휴장). 각 지표는 소스별 확정 시점(기준일)을 표기했다. <strong>작성·발간: 2026-12-26 09:00 KST</strong>.<br>
+  본 자료는 개인 학습·정보 제공용이며 특정 종목의 매수·매도를 권유하지 않는다. 투자 판단과 그 결과의 책임은 투자자 본인에게 있다.
+</footer>
+
+</div>
+<script>
+(function () {
+  let open = null;
+  function close() { if (!open) return; open.classList.remove("on"); open.querySelector("button").setAttribute("aria-expanded", "false"); open = null; }
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest(".evd > button");
+    if (btn) { const host = btn.parentElement; if (open === host) { close(); return; } close(); open = host; host.classList.add("on"); btn.setAttribute("aria-expanded", "true");
+      const pop = host.querySelector(".evd-pop"), r = btn.getBoundingClientRect(); pop.style.left = "0px"; pop.style.top = "0px";
+      const pw = pop.offsetWidth, ph = pop.offsetHeight; const x = Math.min(Math.max(8, r.left), window.innerWidth - pw - 8); let y = r.bottom + 8; if (y + ph > window.innerHeight - 8) y = r.top - ph - 8;
+      pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+    } else if (!e.target.closest(".evd-pop")) close();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  window.addEventListener("scroll", close, true);
+})();
+</script>
+<script data-goatcounter="https://nextiar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
