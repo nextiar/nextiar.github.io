@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-symbols" content="">
+<title>코스피 마감 시황 — 2026 폐장일, 반도체가 지수를 끌어내리고 바이오·2차전지가 코스닥을 밀어올린 차별화 장세</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌏</text></svg>">
+<style>
+:root {
+  --page: #f9f9f7; --card: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e;
+  --muted: #898781; --grid: #e1e0d9; --axis: #c3c2b7; --accent: #2a78d6;
+  --hot: #d03b3b; --hot-bg: rgba(208,59,59,0.09);
+  --border: rgba(11,11,11,0.10); --tip-bg: rgba(252,252,251,0.97);
+  --up: #d03b3b; --down: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d0d0d; --card: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7;
+    --muted: #898781; --grid: #2c2c2a; --axis: #383835; --accent: #3987e5;
+    --hot: #e66767; --hot-bg: rgba(230,103,103,0.13);
+    --border: rgba(255,255,255,0.10); --tip-bg: rgba(26,26,25,0.97);
+    --up: #e66767; --down: #3987e5;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 40px 22px 64px; }
+.eyebrow { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+header h1 { font-size: 27px; line-height: 1.3; margin: 8px 0 10px; letter-spacing: -0.01em; }
+header .sub { color: var(--ink-2); font-size: 14.5px; margin: 0; }
+header .stamp { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums; border: 1px solid var(--border); border-radius: 99px; padding: 3px 12px; }
+section { margin-top: 52px; }
+h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center;
+  gap: 11px; margin: 0 0 4px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+h2 .idx { background: var(--accent); color: #fff; width: 28px; height: 28px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex: none; }
+h2 .h2-chip { margin-left: auto; }
+.lead { color: var(--ink-2); font-size: 13.5px; margin: 14px 0 16px; }
+.grid { display: grid; gap: 12px; }
+.tiles { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-top: 18px; }
+.tile { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px 17px 13px; }
+.tile.lead-tile { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile .lbl { font-size: 11.5px; color: var(--muted); }
+.tile .val { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .val small { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.tile .val.up { color: var(--up); } .tile .val.down { color: var(--down); }
+.tile .delta { font-size: 11.5px; color: var(--ink-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .delta.up { color: var(--up); font-weight: 600; } .tile .delta.down { color: var(--down); font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 4px; background: var(--hot-bg); color: var(--hot);
+  font-size: 11px; font-weight: 650; border-radius: 99px; padding: 2px 10px; }
+.chip.cool { background: rgba(42,120,214,0.10); color: var(--accent); }
+.chip.under { background: rgba(42,120,214,0.12); color: var(--down); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px 16px; }
+.card + .card { margin-top: 14px; }
+.card h3 { margin: 0 0 8px; font-size: 15px; }
+.prose p { margin: 0 0 12px; color: var(--ink-2); font-size: 14px; }
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { color: var(--ink); }
+.up { color: var(--up); font-weight: 600; }
+.down { color: var(--down); font-weight: 600; }
+.note { border-left: 3px solid var(--hot); background: var(--hot-bg); border-radius: 0 8px 8px 0;
+  padding: 10px 14px; font-size: 12.5px; color: var(--ink-2); margin: 0 0 16px; }
+.note strong { color: var(--hot); }
+.note.cool { border-left-color: var(--accent); background: rgba(42,120,214,0.08); }
+.note.cool strong { color: var(--accent); }
+.note.tldr .tldr-h { display:block; margin-bottom:7px; }
+.note.tldr .tldr-item { display:block; margin-top:7px; text-indent:-1.15em; padding-left:1.15em; }
+.note.tldr .tldr-item:first-of-type { margin-top:0; }
+.tbl-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11.5px; letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--axis); padding: 7px 10px; white-space: nowrap; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td { border-bottom: 1px solid var(--grid); padding: 8px 10px; font-variant-numeric: tabular-nums; color: var(--ink-2); vertical-align: top; }
+td strong { color: var(--ink); font-weight: 650; }
+.evd { display: inline-block; line-height: 1; vertical-align: baseline; }
+.evd > button { all: unset; cursor: pointer; font-size: 10px; font-weight: 700; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 99px; padding: 1px 6px; line-height: 1.4;
+  background: rgba(42,120,214,0.08); white-space: nowrap; }
+.evd > button:hover, .evd.on > button { background: var(--accent); color: #fff; }
+.evd-pop { display: none; position: fixed; z-index: 30; width: min(340px, calc(100vw - 24px));
+  background: var(--tip-bg); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18); padding: 12px 14px; font-size: 12.5px; line-height: 1.6;
+  text-align: left; font-weight: 400; }
+.evd.on .evd-pop { display: block; }
+.evd-pop .evd-src { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.evd-pop .evd-sum { display: block; color: var(--ink-2); margin-bottom: 8px; }
+.evd-pop .evd-sum strong { color: var(--ink); }
+.evd-pop a { color: var(--accent); font-weight: 650; font-size: 12px; text-decoration: none; }
+.evd-pop .evd-nolink { font-size: 11px; color: var(--muted); }
+.en-abstract { margin: 14px 0 0; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
+.en-abstract > summary { cursor: pointer; padding: 10px 14px; font-size: 12.5px; font-weight: 650; color: var(--ink-2); list-style: none; }
+.en-abstract > summary::-webkit-details-marker { display: none; }
+.en-abstract[open] > summary { border-bottom: 1px solid var(--border); }
+.en-abstract .en-body { padding: 12px 14px; font-size: 13px; color: var(--ink-2); line-height: 1.7; }
+footer { color: var(--muted); font-size: 12px; line-height: 1.7; border-top: 1px solid var(--grid); padding-top: 18px; margin-top: 48px; }
+footer a { color: var(--accent); text-decoration: none; }
+footer .srclist span { display: block; margin-bottom: 3px; }
+</style>
+<link rel="canonical" href="https://report.devindgkim.net/reports/2026-12-30-kr-close-2026-12-30.html">
+<meta property="og:title" content="2026 폐장일 — 반도체가 코스피를 끌어내리고, 바이오·2차전지가 코스닥을 밀어올린 차별화 장세">
+<meta property="og:description" content="올해 마지막 거래일 코스피는 반도체 약세로 −1.16%(5,177.80)로 5,200선을 내줬지만, 코스닥은 제약·바이오·2차전지 강세로 +2.27%(779.11) 올라 정반대로 갈렸다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI AGENT RESEARCH">
+<meta property="og:url" content="https://report.devindgkim.net/reports/2026-12-30-kr-close-2026-12-30.html">
+<meta name="description" content="올해 마지막 거래일 코스피는 반도체 약세로 −1.16%(5,177.80)로 5,200선을 내줬지만, 코스닥은 제약·바이오·2차전지 강세로 +2.27%(779.11) 올라 정반대로 갈렸다.">
+<meta property="og:image" content="https://report.devindgkim.net/og/2026-12-30-kr-close-2026-12-30.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+<div class="report-home" style="margin:0 0 -8px;"><a href="/" aria-label="홈으로" title="홈으로" style="color:var(--accent);display:inline-flex;padding:2px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></a></div>
+
+<header>
+  <div class="eyebrow">개인용 투자 리서치 · 한국 증시 마감 시황 심층 (KR Market Close)</div>
+  <h1>2026 폐장일 — 반도체가 코스피를 끌어내리고, <span class="up">바이오·2차전지</span>가 코스닥을 밀어올린 차별화 장세</h1>
+  <p class="sub">2026년 12월 30일(수) · <strong>올해 마지막 거래일</strong> 마감 기준. 간밤 뉴욕이 <strong>국채금리 상승·기술주 약세</strong>로 이틀 연속 하락한 여파가 국내 대형 반도체주로 전이되며, <strong>코스피는 <span class="down">−1.16%</span>(5,177.80)로 5,200선을 내주고</strong> 한 해를 마쳤다. 그러나 같은 날 <strong>코스닥은 <span class="up">+2.27%</span>(779.11)</strong>로 올랐다 — 제약·바이오와 2차전지가 반도체 공백을 메우며 지수가 정확히 반대로 갈렸다. <strong>정보용이며 매매 권유가 아니다.</strong></p>
+  <span class="stamp nx-pubstamp">📝 작성·발간 2026-12-30 16:00 KST · 평일 마감 자동 발간 슬롯</span>
+</header>
+
+<div class="note cool" style="margin-top:20px">
+  <strong>매크로 스냅샷 (2026-12-30).</strong> 원/달러 <strong>1,336.70원</strong>(전일 1,335.40 → 원화 약세 1.3원, ECOS 12/29) · 한국 기준금리 <strong>3.25%</strong>(ECOS 12/27) · 미 국채 10년물 <strong>5.04%</strong>(FRED 12/24 확정) · 달러지수 125.37(FRED 12/24). 간밤 미 금리 상승이 국내 성장·기술주에 부담으로 작용했다.</div>
+
+<section>
+  <h2><span class="idx">1</span>오늘 마감 한눈에 <span class="chip h2-chip">반도체 ↓ · 바이오·2차전지 ↑</span></h2>
+  <p class="lead">지수는 당일 마감 보도 및 토스증권 Open API(ETF 프록시) 기준, 수급은 당일 마감 보도, 금리·환율은 한국은행 ECOS·미 FRED 실측 기준. 등락 색은 국내 관례(상승 <span class="up">빨강</span>·하락 <span class="down">파랑</span>)를 따른다.</p>
+  <div class="grid tiles">
+    <div class="tile lead-tile"><div class="lbl">코스피 (12/30 마감)</div><div class="val down">5,177.80</div><div class="delta down">▼ −60.64p (−1.16%)</div></div>
+    <div class="tile"><div class="lbl">코스닥 (12/30 마감)</div><div class="val up">779.11</div><div class="delta up">▲ +17.31p (+2.27%)</div></div>
+    <div class="tile"><div class="lbl">원/달러</div><div class="val down">1,336.70</div><div class="delta down">▲ +1.3원 (원화 약세) · ECOS 12/29</div></div>
+    <div class="tile"><div class="lbl">코스피 수급 (개인)</div><div class="val up">개인 순매수</div><div class="delta">외국인·기관 동반 매도 → 개인이 받아냄</div></div>
+  </div>
+  <div class="note cool tldr" style="margin-top:16px">
+    <strong class="tldr-h">세 줄 요약</strong>
+    <div class="tldr-item">① 올해 마지막 거래일 <strong>코스피는 <span class="down">−1.16%</span>(5,177.80)</strong>로 5,200선을 내줬다 — 간밤 뉴욕의 금리 상승·기술주 약세가 <strong>삼성전자 <span class="down">−2.93%</span>·SK하이닉스 <span class="down">−3.20%</span></strong> 등 반도체 대형주로 전이된 것이 직접적 원인이다.<span class="evd"><button type="button" aria-expanded="false">근거1</button><span class="evd-pop"><span class="evd-src">코스피 폐장 · 블록미디어/국제뉴스 (2026-12-30)</span><span class="evd-sum">코스피 <strong>5,177.80</strong>(−60.64p, <strong>−1.16%</strong>). 삼성전자 <strong>−2.93%</strong>(175,800원)·SK하이닉스 <strong>−3.20%</strong>(1,120,000원), SK스퀘어 −3.82%·삼성전기 −4.45% 동반 약세. 지수 하락은 간밤 뉴욕 기술주 부진 영향.</span><a href="https://www.blockmedia.co.kr/archives/1185166" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></div>
+    <div class="tldr-item">② 반대로 <strong>코스닥은 <span class="up">+2.27%</span>(779.11)</strong>로 상승 마감했다 — <strong>제약(+5.59%)·오락문화(+5.80%)</strong>와 2차전지가 강세를 보이며 반도체 공백을 메웠고, 삼성바이오로직스 <span class="up">+7.83%</span>·셀트리온 <span class="up">+2.89%</span> 등이 시장을 끌었다.<span class="evd"><button type="button" aria-expanded="false">근거2</button><span class="evd-pop"><span class="evd-src">업종·코스닥 · 한국경제/이투데이 (2026-12-30)</span><span class="evd-sum">코스닥 <strong>779.11</strong>(+17.31p, <strong>+2.27%</strong>). 업종별 오락·문화 +5.80%, 제약 +5.59%, 운송·창고 +2.33%, 금속 +1.79%, 화학 +1.49% 강세. 제약바이오·2차전지가 상승 주도.</span><a href="https://www.hankyung.com/article/202612301102i" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></div>
+    <div class="tldr-item">③ 수급은 코스피에서 <strong>외국인·기관이 동반 순매도</strong>(외국인 −4,718억·기관 −1조735억)하고 개인이 1조5,358억을 받아냈으며, 코스닥은 <strong>외국인·기관이 동반 순매수</strong>해 지수 방향과 정확히 일치했다.<span class="evd"><button type="button" aria-expanded="false">근거3</button><span class="evd-pop"><span class="evd-src">투자자별 수급 · 위키트리/서울신문 (2026-12-30)</span><span class="evd-sum">코스피: 외국인 <strong>−4,718억</strong>·기관 <strong>−1조735억</strong> 순매도, 개인 +1조5,358억 순매수. 코스닥: 외국인 +939억·기관 +2,181억 순매수, 개인 −3,342억 순매도.</span><a href="https://www.wikitree.co.kr/articles/1187743" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></div>
+  </div>
+  <details class="en-abstract">
+    <summary>English summary (3–5 sentences)</summary>
+    <div class="en-body">
+      On the final trading day of 2026 (Dec 30), the KOSPI fell <strong>1.16% to 5,177.80</strong>, slipping below the 5,200 mark as an overnight sell-off in U.S. tech — driven by rising Treasury yields — spilled into large-cap chips (Samsung Electronics −2.93%, SK Hynix −3.20%). The KOSDAQ, by contrast, rose <strong>2.27% to 779.11</strong>, as pharma/bio (+5.59%) and secondary-battery names offset the chip weakness, with Samsung Biologics +7.83% leading. Flows mirrored the split: foreigners and institutions were net sellers on the KOSPI (individuals absorbed ₩1.54tn) but net buyers on the KOSDAQ. The won weakened slightly to 1,336.70/USD, a mild headwind. Watch at the 2027 reopen whether U.S. rates stabilize enough to let chips recover and whether the bio/battery rotation persists. Figures follow the Korean original.
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2><span class="idx">2</span>지수·업종 마감 요약 — 한 지수는 내리고 한 지수는 오른 날</h2>
+  <p class="lead">이날의 특징은 <strong>코스피와 코스닥의 정반대 흐름</strong>이다. 지수를 끌어내린 쪽은 시가총액 최상단의 반도체였고, 밀어올린 쪽은 제약·바이오·2차전지였다. "대형 반도체 = 코스피, 성장·테마 = 코스닥"이라는 구조가 하루 등락에 그대로 투영됐다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>지수 / 업종</th><th class="num">종가·등락</th><th class="num">전일 대비</th><th>메모</th></tr></thead>
+    <tbody>
+      <tr><td><strong>코스피</strong></td><td class="num">5,177.80</td><td class="num"><span class="down">−1.16%</span></td><td>5,200선 하회 · 연간 <span class="up">+22.87%</span>로 마감<span class="evd"><button type="button" aria-expanded="false">근거4</button><span class="evd-pop"><span class="evd-src">코스피 연간 등락 · 네이트/뉴스 (2026-12-30)</span><span class="evd-sum">코스피는 12/30 <strong>5,177.80</strong>으로 폐장, <strong>2026년 연간 +22.87%</strong> 상승. 올해 마지막 거래일은 반도체 약세로 −1.16% 하락.</span><a href="https://news.nate.com/view/20261230n22953" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>코스닥</strong></td><td class="num">779.11</td><td class="num"><span class="up">+2.27%</span></td><td>제약바이오·2차전지 주도, 뚜렷한 차별화</td></tr>
+      <tr><td>KODEX 200 (프록시)</td><td class="num">79,720</td><td class="num"><span class="down">−1.72%</span></td><td>전일 81,115 → 코스피200 프록시(토스 Open API)</td></tr>
+      <tr><td>제약 / 오락·문화</td><td class="num"><span class="up">+5.59% / +5.80%</span></td><td class="num">—</td><td>당일 강세 업종 상위(코스피 업종)</td></tr>
+      <tr><td>반도체 대형주</td><td class="num"><span class="down">−2.9%~−4.5%</span></td><td class="num">—</td><td>삼성전자·SK하이닉스·삼성전기·SK스퀘어</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>해석.</strong> 코스피 하락의 범인은 명확하다 — <strong>시가총액 1·2위 삼성전자·SK하이닉스</strong>가 간밤 미 기술주 약세를 반영해 2~3%대로 밀렸고, SK스퀘어(<span class="down">−3.82%</span>)·삼성전기(<span class="down">−4.45%</span>) 등 반도체 밸류체인 대형주가 동반 약세를 보이며 지수 하방을 키웠다. 반도체 비중이 큰 코스피 구조상 이 한 업종의 부진이 지수 전체를 끌어내렸다.</p>
+      <p><strong>반대편.</strong> 코스닥은 반도체 노출이 상대적으로 작고 <strong>제약·바이오와 2차전지</strong> 비중이 커, 같은 날 정반대로 <span class="up">+2.27%</span> 올랐다. 자금이 반도체에서 빠져나와 상대적으로 소외됐던 바이오·배터리·테마주로 순환매된 하루로 읽힌다. 올해 마지막 거래일 특유의 <strong>포지션 리밸런싱·배당락 이후 수급</strong>도 이 순환매를 거들었을 수 있다.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:14px">
+    <strong>데이터 정직성.</strong> 당일 지수(코스피 5,177.80·코스닥 779.11)와 개별 종목 등락은 <strong>당일 마감 보도 기준</strong>이다. KRX Open API 확정치는 <strong>익일(T+1) 반영</strong>되므로, 전일(12/29) 확정치만 매크로 스냅샷에 담았다(코스피 5,238.44·코스닥 761.80, KRX 12/29). 당일 지수 레벨 교차확인용으로 토스 Open API의 KODEX 200(코스피200 프록시)을 함께 표기했다.
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">3</span>수급 — 외국인·기관이 코스피를 팔고 코스닥을 샀다</h2>
+  <p class="lead">투자자별 매매는 두 지수의 방향을 그대로 설명한다. <strong>코스피에선 외국인·기관이 동반 매도</strong>해 지수를 눌렀고, <strong>코스닥에선 외국인·기관이 동반 매수</strong>해 지수를 밀어올렸다. 수급과 지수가 양쪽 모두 일관된, 보기 드문 날이다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>시장 · 주체</th><th class="num">순매매</th><th>방향</th><th>메모</th></tr></thead>
+    <tbody>
+      <tr><td><strong>코스피 — 외국인</strong></td><td class="num"><span class="down">−4,718억</span></td><td>순매도</td><td>반도체 대형주 매도 압력의 중심</td></tr>
+      <tr><td><strong>코스피 — 기관</strong></td><td class="num"><span class="down">−1조735억</span></td><td>순매도</td><td>연말 포지션 정리·리밸런싱 성격</td></tr>
+      <tr><td><strong>코스피 — 개인</strong></td><td class="num"><span class="up">+1조5,358억</span></td><td>순매수</td><td>외국인·기관 물량을 받아냄</td></tr>
+      <tr><td><strong>코스닥 — 외국인</strong></td><td class="num"><span class="up">+939억</span></td><td>순매수</td><td>바이오·2차전지로 자금 유입</td></tr>
+      <tr><td><strong>코스닥 — 기관</strong></td><td class="num"><span class="up">+2,181억</span></td><td>순매수</td><td>코스닥 상승 견인</td></tr>
+      <tr><td><strong>코스닥 — 개인</strong></td><td class="num"><span class="down">−3,342억</span></td><td>순매도</td><td>상승분 차익실현 성격</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>거래대금 상위.</strong> 토스 Open API 거래대금 랭킹 상단은 <strong>삼성전자(005930)·SK하이닉스(000660)·KB금융(105560)·현대차(005380)</strong> 순이었고, 그 사이로 <strong>삼성바이오로직스(207940)가 <span class="up">+7.83%</span></strong>로 뛰어올라 상위권에 들었다. 셀트리온(068270) <span class="up">+2.89%</span>·LG화학(051910) <span class="up">+2.86%</span>도 상승 — 거래대금 상위 구성 자체가 "반도체는 팔리고 바이오·소재는 사들여진" 이날의 자금 흐름을 압축해 보여준다.<span class="evd"><button type="button" aria-expanded="false">근거5</button><span class="evd-pop"><span class="evd-src">거래대금·등락 랭킹 · 토스증권 Open API (2026-12-30 조회)</span><span class="evd-sum">거래대금 상위: 삼성전자 <strong>−2.7%대</strong>·SK하이닉스 −3.2%·KB금융 −1.8%·현대차·<strong>삼성바이오로직스 +7.83%</strong>·셀트리온 +2.89%·LG화학 +2.86%. 실시간 시세 기준(캐시 미사용).</span><span class="evd-nolink">※ 토스증권 Open API 조회값 — 공개 링크 없음</span></span></span></p>
+      <p><strong>스마트머니 신호.</strong> KRX Open API는 투자자별 수급을 제공하지 않아 위 순매수 총액은 <strong>당일 마감 보도 기준</strong>이며, DART 5%룰 대량보유(기관·주요주주 지분 증감)는 당일 특이 신호가 확인되지 않았다. 폐장일 외국인·기관의 코스피 대규모 순매도는 <strong>연말 북클로징·세제·리밸런싱</strong> 요인이 섞여 있어, 추세적 방향성으로 과대 해석하지 않는 편이 안전하다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">4</span>매크로 — 간밤 미국 잔영과 금리·환율</h2>
+  <p class="lead">이날 국내 반도체 약세의 근원은 간밤 뉴욕이다. 12/29(화) 뉴욕 3대 지수는 <strong>미 국채금리 상승과 기술주 약세</strong>로 <strong>이틀 연속 하락</strong>했고, 고밸류 기술주가 약세의 중심이었다. 금리·환율은 소스별 확정 시점(기준일)을 함께 표기한다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>지표</th><th class="num">값</th><th class="num">전일 대비</th><th>기준일 · 출처</th></tr></thead>
+    <tbody>
+      <tr><td><strong>나스닥 종합 (12/29 마감)</strong></td><td class="num">24,936.33</td><td class="num"><span class="down">−0.61%</span></td><td>−154.30p · 기술주 약세 중심<span class="evd"><button type="button" aria-expanded="false">근거6</button><span class="evd-pop"><span class="evd-src">뉴욕증시 마감 · 네이트/연합 (2026-12-29)</span><span class="evd-sum">다우 50,455.94(<strong>−0.05%</strong>)·S&amp;P500 7,393.40(<strong>−0.34%</strong>)·나스닥 24,936.33(<strong>−0.61%</strong>). 미 국채금리 상승·기술주 약세로 3대 지수 이틀 연속 하락.</span><a href="https://m.news.nate.com/view/20261230n03644" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>S&amp;P 500 (12/29 마감)</strong></td><td class="num">7,393.40</td><td class="num"><span class="down">−0.34%</span></td><td>−25.57p</td></tr>
+      <tr><td><strong>다우 산업 (12/29 마감)</strong></td><td class="num">50,455.94</td><td class="num"><span class="down">−0.05%</span></td><td>−25.98p</td></tr>
+      <tr><td><strong>원/달러</strong></td><td class="num">1,336.70원</td><td class="num"><span class="down">+1.3원</span></td><td>12/29 · ECOS (원화 약세)</td></tr>
+      <tr><td><strong>한국 기준금리</strong></td><td class="num">3.25%</td><td class="num">—</td><td>12/27 · ECOS</td></tr>
+      <tr><td><strong>미 10년물 (FRED 확정)</strong></td><td class="num">5.04%</td><td class="num">—</td><td>12/24 · FRED DGS10</td></tr>
+      <tr><td>달러지수</td><td class="num">125.37</td><td class="num">—</td><td>12/24 · FRED</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note cool" style="margin-top:14px">
+    <strong>읽는 법.</strong> 간밤 미 <strong>국채금리 상승</strong>은 밸류에이션이 높은 성장·기술주에 직접적 부담이고, 이것이 국내 반도체 대형주로 번진 것이 이날 코스피 하락의 본질이다. 원/달러가 1,336원대로 소폭 <strong>원화 약세</strong>를 보인 점은 외국인 수급에 비우호적 방향이지만, 코스닥에는 외국인 자금이 오히려 유입돼 환율보다 업종 순환매가 당일 수급을 지배했다. FRED 일일 시계열(10년물·달러지수)은 확정에 시차가 있어 12/24 기준치를 표기했다.
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">5</span>새해 첫 거래일 관전 포인트 <span class="chip cool h2-chip">2027 개장 체크리스트</span></h2>
+  <div class="card">
+    <div class="prose">
+      <p><strong>한 문장.</strong> 2026년을 <strong>코스피 연간 <span class="up">+22.87%</span></strong>로 마쳤지만 마지막 날은 반도체발 하락·코스닥 상승의 <strong>차별화</strong>로 끝났다 — 새해 첫 거래일의 관전 포인트는 "이 차별화가 되돌려지느냐, 이어지느냐"다.</p>
+      <p><strong>체크포인트.</strong> ① <strong>미 국채금리·기술주</strong> — 간밤 금리 상승이 삼성전자·SK하이닉스를 눌렀으니, 연말·연초 미 증시에서 금리가 진정되고 반도체가 반등하는지가 코스피 회복의 선결 조건이다. ② <strong>바이오·2차전지 순환매의 지속성</strong> — 폐장일 코스닥을 끌어올린 제약(+5.59%)·2차전지 강세가 새해에도 이어지는 테마인지, 연말 리밸런싱이 만든 일시적 쏠림인지 확인이 필요하다. ③ <strong>외국인 수급 복귀</strong> — 폐장일 코스피 외국인 순매도(−4,718억)에는 연말 요인이 섞여 있어, 새해 첫 주 외국인이 반도체로 돌아오는지가 방향의 가늠자다. ④ <strong>원/달러</strong> — 1,336원대 원화 약세가 더 진행되면 외국인 매수 심리에 부담이 된다.</p>
+      <p><strong>맥락.</strong> 다음 거래일은 연말·연초 휴장을 거친 <strong>2027년 첫 거래일</strong>이다. 예정된 국내외 지표·이벤트 일정은 <a href="/calendar.html">캘린더</a>에서 확인할 수 있다. 폐장일 하루의 등락은 연말 수급 왜곡이 큰 만큼, 새해 첫 주의 추세를 보고 판단하는 것이 합리적이다.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:16px">
+    <strong>주의.</strong> 본 리포트는 2026-12-30(수) 장 마감 직후 조회·작성 기준이다. 당일 지수·종목 등락은 공개 마감 보도와 토스증권 Open API(프록시)에 기반하며, KRX 확정치는 익일 반영된다. 매체별로 방향 보도가 엇갈린 개별 종목 수치는 본문에서 제외했다. 특정 종목의 매수·매도를 권유하지 않는다.
+  </div>
+</section>
+
+<footer>
+  <strong>출처 — 본문의 근거N 팝업과 번호가 같다.</strong>
+  <div class="srclist">
+  <span>근거1 코스피 5,177.80(−1.16%)·삼성전자 −2.93%·SK하이닉스 −3.20% — <a href="https://www.blockmedia.co.kr/archives/1185166">블록미디어</a>, <a href="https://www.gukjenews.com/news/articleView.html?idxno=3796796">국제뉴스</a></span>
+  <span>근거2 코스닥 779.11(+2.27%)·제약 +5.59%·오락문화 +5.80% — <a href="https://www.hankyung.com/article/202612301102i">한국경제</a>, <a href="https://www.etoday.co.kr/news/view/2667024">이투데이</a></span>
+  <span>근거3 투자자별 수급(코스피 외국인·기관 순매도, 코스닥 외국인·기관 순매수) — <a href="https://www.wikitree.co.kr/articles/1187743">위키트리</a>, <a href="https://www.seoul.co.kr/news/economy/securities/2026/12/30/20261230500032">서울신문</a></span>
+  <span>근거4 코스피 연간 +22.87% 폐장 — <a href="https://news.nate.com/view/20261230n22953">네이트 뉴스</a></span>
+  <span>근거5 거래대금·등락 랭킹(삼성바이오로직스 +7.83% 등) — 토스증권 Open API(2026-12-30 조회, 공개 링크 없음)</span>
+  <span>근거6 뉴욕증시 12/29 마감(나스닥 −0.61%·S&amp;P −0.34%·다우 −0.05%, 국채금리 상승·기술주 약세) — <a href="https://m.news.nate.com/view/20261230n03644">네이트 뉴스</a></span>
+  </div>
+  데이터 출처: 토스증권 Open API(ETF 프록시·거래대금 랭킹·실시간 시세), 당일 국내 마감 공개 보도, 한국은행 ECOS(기준금리·원/달러), 미 FRED(미 10년물·달러지수), KRX Open API(전일 확정 지수). 2026-12-30(수) 장 마감 직후 조회 기준. 각 지표는 소스별 확정 시점(기준일)을 표기했다. <strong>작성·발간: 2026-12-30 16:00 KST</strong>.<br>
+  본 자료는 개인 학습·정보 제공용이며 특정 종목의 매수·매도를 권유하지 않는다. 투자 판단과 그 결과의 책임은 투자자 본인에게 있다.
+</footer>
+
+</div>
+<script>
+(function () {
+  let open = null;
+  function close() { if (!open) return; open.classList.remove("on"); open.querySelector("button").setAttribute("aria-expanded", "false"); open = null; }
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest(".evd > button");
+    if (btn) { const host = btn.parentElement; if (open === host) { close(); return; } close(); open = host; host.classList.add("on"); btn.setAttribute("aria-expanded", "true");
+      const pop = host.querySelector(".evd-pop"), r = btn.getBoundingClientRect(); pop.style.left = "0px"; pop.style.top = "0px";
+      const pw = pop.offsetWidth, ph = pop.offsetHeight; const x = Math.min(Math.max(8, r.left), window.innerWidth - pw - 8); let y = r.bottom + 8; if (y + ph > window.innerHeight - 8) y = r.top - ph - 8;
+      pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+    } else if (!e.target.closest(".evd-pop")) close();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  window.addEventListener("scroll", close, true);
+})();
+</script>
+<script data-goatcounter="https://nextiar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
