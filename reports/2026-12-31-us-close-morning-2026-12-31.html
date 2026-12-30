@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="report-symbols" content="">
+<title>US 마감 시황 — 3대 지수 3거래일 연속 하락, 매파 FOMC 의사록·5% 국채금리에 반도체 균열</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌏</text></svg>">
+<style>
+:root {
+  --page: #f9f9f7; --card: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e;
+  --muted: #898781; --grid: #e1e0d9; --axis: #c3c2b7; --accent: #2a78d6;
+  --hot: #d03b3b; --hot-bg: rgba(208,59,59,0.09);
+  --border: rgba(11,11,11,0.10); --tip-bg: rgba(252,252,251,0.97);
+  --up: #d03b3b; --down: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d0d0d; --card: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7;
+    --muted: #898781; --grid: #2c2c2a; --axis: #383835; --accent: #3987e5;
+    --hot: #e66767; --hot-bg: rgba(230,103,103,0.13);
+    --border: rgba(255,255,255,0.10); --tip-bg: rgba(26,26,25,0.97);
+    --up: #e66767; --down: #3987e5;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 40px 22px 64px; }
+.eyebrow { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+header h1 { font-size: 27px; line-height: 1.3; margin: 8px 0 10px; letter-spacing: -0.01em; }
+header .sub { color: var(--ink-2); font-size: 14.5px; margin: 0; }
+header .stamp { display: inline-block; margin-top: 12px; font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums; border: 1px solid var(--border); border-radius: 99px; padding: 3px 12px; }
+section { margin-top: 52px; }
+h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center;
+  gap: 11px; margin: 0 0 4px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+h2 .idx { background: var(--accent); color: #fff; width: 28px; height: 28px; border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; flex: none; }
+h2 .h2-chip { margin-left: auto; }
+.lead { color: var(--ink-2); font-size: 13.5px; margin: 14px 0 16px; }
+.grid { display: grid; gap: 12px; }
+.tiles { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-top: 18px; }
+.tile { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px 17px 13px; }
+.tile.lead-tile { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile .lbl { font-size: 11.5px; color: var(--muted); }
+.tile .val { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .val small { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.tile .val.up { color: var(--up); } .tile .val.down { color: var(--down); }
+.tile .delta { font-size: 11.5px; color: var(--ink-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile .delta.up { color: var(--up); font-weight: 600; } .tile .delta.down { color: var(--down); font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 4px; background: var(--hot-bg); color: var(--hot);
+  font-size: 11px; font-weight: 650; border-radius: 99px; padding: 2px 10px; }
+.chip.cool { background: rgba(42,120,214,0.10); color: var(--accent); }
+.chip.under { background: rgba(42,120,214,0.12); color: var(--down); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px 16px; }
+.card + .card { margin-top: 14px; }
+.card h3 { margin: 0 0 8px; font-size: 15px; }
+.prose p { margin: 0 0 12px; color: var(--ink-2); font-size: 14px; }
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { color: var(--ink); }
+.up { color: var(--up); font-weight: 600; }
+.down { color: var(--down); font-weight: 600; }
+.note { border-left: 3px solid var(--hot); background: var(--hot-bg); border-radius: 0 8px 8px 0;
+  padding: 10px 14px; font-size: 12.5px; color: var(--ink-2); margin: 0 0 16px; }
+.note strong { color: var(--hot); }
+.note.cool { border-left-color: var(--accent); background: rgba(42,120,214,0.08); }
+.note.cool strong { color: var(--accent); }
+.note.tldr .tldr-h { display:block; margin-bottom:7px; }
+.note.tldr .tldr-item { display:block; margin-top:7px; text-indent:-1.15em; padding-left:1.15em; }
+.note.tldr .tldr-item:first-of-type { margin-top:0; }
+.tbl-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11.5px; letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--axis); padding: 7px 10px; white-space: nowrap; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td { border-bottom: 1px solid var(--grid); padding: 8px 10px; font-variant-numeric: tabular-nums; color: var(--ink-2); vertical-align: top; }
+td strong { color: var(--ink); font-weight: 650; }
+.evd { display: inline-block; line-height: 1; vertical-align: baseline; }
+.evd > button { all: unset; cursor: pointer; font-size: 10px; font-weight: 700; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 99px; padding: 1px 6px; line-height: 1.4;
+  background: rgba(42,120,214,0.08); white-space: nowrap; }
+.evd > button:hover, .evd.on > button { background: var(--accent); color: #fff; }
+.evd-pop { display: none; position: fixed; z-index: 30; width: min(340px, calc(100vw - 24px));
+  background: var(--tip-bg); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18); padding: 12px 14px; font-size: 12.5px; line-height: 1.6;
+  text-align: left; font-weight: 400; }
+.evd.on .evd-pop { display: block; }
+.evd-pop .evd-src { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.evd-pop .evd-sum { display: block; color: var(--ink-2); margin-bottom: 8px; }
+.evd-pop .evd-sum strong { color: var(--ink); }
+.evd-pop a { color: var(--accent); font-weight: 650; font-size: 12px; text-decoration: none; }
+.evd-pop .evd-nolink { font-size: 11px; color: var(--muted); }
+details.en-abstract { border: 1px solid var(--border); border-radius: 12px; background: var(--card); margin: 16px 0 0; }
+details.en-abstract summary { cursor: pointer; padding: 12px 18px; list-style: none; display: flex; align-items: center; gap: 8px; }
+details.en-abstract summary::-webkit-details-marker { display: none; }
+details.en-abstract summary::before { content: "▸"; color: var(--muted); font-size: 13px; }
+details.en-abstract[open] summary::before { content: "▾"; }
+details.en-abstract .ena-t { font-weight: 650; font-size: 13.5px; }
+details.en-abstract .ena-s { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-left: auto; }
+details.en-abstract .inner { padding: 0 18px 14px; }
+details.en-abstract .inner p { margin: 0 0 10px; font-size: 13.5px; color: var(--ink-2); line-height: 1.7; }
+details.en-abstract .inner p:last-child { margin-bottom: 0; }
+details.en-abstract .inner strong { color: var(--ink); }
+details.en-abstract .ena-note { font-size: 11.5px; color: var(--muted); }
+footer { color: var(--muted); font-size: 12px; line-height: 1.7; border-top: 1px solid var(--grid); padding-top: 18px; margin-top: 48px; }
+footer a { color: var(--accent); text-decoration: none; }
+footer .srclist span { display: block; margin-bottom: 3px; }
+</style>
+<link rel="canonical" href="https://report.devindgkim.net/reports/2026-12-31-us-close-morning-2026-12-31.html">
+<meta property="og:title" content="US 마감 시황 — 3대 지수 3거래일 연속 하락, 매파 FOMC 의사록·5% 국채금리에 반도체 균열">
+<meta property="og:description" content="간밤 뉴욕은 매파 FOMC 의사록과 5%를 넘은 미 10년물에 3대 지수가 3거래일 연속 하락했고, 반도체는 중국 수출통제·AI 투자 논란에 밀려 오늘 국내 삼성·하이닉스의 HBM 수출 리스크 전이가 관건이다.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI AGENT RESEARCH">
+<meta property="og:url" content="https://report.devindgkim.net/reports/2026-12-31-us-close-morning-2026-12-31.html">
+<meta name="description" content="간밤 뉴욕은 매파 FOMC 의사록과 5%를 넘은 미 10년물에 3대 지수가 3거래일 연속 하락했고, 반도체는 중국 수출통제·AI 투자 논란에 밀려 오늘 국내 삼성·하이닉스의 HBM 수출 리스크 전이가 관건이다.">
+<meta property="og:image" content="https://report.devindgkim.net/og/2026-12-31-us-close-morning-2026-12-31.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+<div class="report-home" style="margin:0 0 -8px;"><a href="/" aria-label="홈으로" title="홈으로" style="color:var(--accent);display:inline-flex;padding:2px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></a></div>
+
+<header>
+  <div class="eyebrow">개인용 투자 리서치 · US 마감 시황 심층 (US Close Wrap)</div>
+  <h1>US 마감 시황 — 3대 지수 <span class="down">3거래일 연속 하락</span>, 매파 FOMC 의사록·5% 국채금리에 <span class="down">반도체 균열</span></h1>
+  <p class="sub">2026년 12월 31일(목) 국내 장 시작 전 기준 · 전일 미 증시(12/30 수 마감) 반영. 간밤 뉴욕 3대 지수는 <strong>동반 하락</strong>하며 3거래일 연속 밀렸다 — <strong>매파적 FOMC 의사록</strong>(거의 모든 위원이 추가 인상 지지)과 <strong>5%를 넘은 미 10년물</strong>이 성장주를 눌렀고, <strong>다우는 장중 5만선을 내줬다</strong>. AI·반도체는 중국 수출통제·AI 투자 지속성 논란이 겹쳐 <strong>필라델피아 반도체가 하락을 주도</strong>했다. 오늘 국내 장의 핵심은 이 <strong>간밤 반도체 약세와 메모리(HBM) 수출 리스크가 삼성전자·SK하이닉스로 어떻게 전이되느냐</strong>다. <strong>정보용이며 매매 권유가 아니다.</strong></p>
+  <span class="stamp nx-pubstamp">📝 작성·발간 2026-12-31 06:00 KST · 화~토 자동 발간 슬롯</span>
+</header>
+
+<div class="note cool" style="margin-top:20px">
+  <strong>매크로 스냅샷 (2026-12-31 오전).</strong> 원/달러 <strong>1,332.80원</strong>(전일 1,336.70 → 원화 소폭 강세) · 미 국채 10년물 <strong>약 5.08%</strong>(12/30 마감 보도, FRED 확정 5.04%) · 한국 기준금리 3.25% · 달러지수 125.37. 간밤 미 증시는 금리 상단 압력과 반도체 약세가 겹쳐 위험회피로 기울었다.</div>
+
+<section>
+  <h2><span class="idx">1</span>간밤 뉴욕 한눈에 <span class="chip h2-chip">리스크 오프 · 반도체 주도 하락</span></h2>
+  <p class="lead">미 지수·금리는 공개 마감 보도, 환율·기준금리는 한국은행 ECOS, 미 달러지수·10년물 확정치는 FRED 기준. 등락 색은 국내 관례(상승 <span class="up">빨강</span>·하락 <span class="down">파랑</span>)를 따른다.</p>
+  <div class="grid tiles">
+    <div class="tile lead-tile"><div class="lbl">간밤 뉴욕 (12/30 마감)</div><div class="val down">리스크 오프</div><div class="delta">3대 지수 동반 하락 · 3거래일 연속</div></div>
+    <div class="tile"><div class="lbl">S&amp;P 500</div><div class="val down">7,333.97</div><div class="delta down">▼ −0.80%</div></div>
+    <div class="tile"><div class="lbl">나스닥 종합</div><div class="val down">24,739.44</div><div class="delta down">▼ −0.79% · 반도체 약세</div></div>
+    <div class="tile"><div class="lbl">오늘 국내 장 관전</div><div class="val down">HBM 수출 리스크</div><div class="delta">간밤 美 반도체發 → 삼성·하이닉스 압력</div></div>
+  </div>
+  <div class="note cool tldr" style="margin-top:16px">
+    <strong class="tldr-h">세 줄 요약</strong>
+    <div class="tldr-item">① 간밤 뉴욕은 <strong>3대 지수 동반 하락(−0.8% 안팎), 3거래일 연속</strong> — 12/30 공개된 <strong>FOMC 의사록</strong>에서 "거의 모든 위원이 추가 금리 인상이 적절"이라 판단했고, 미 10년물이 <strong>5%를 넘어서며</strong> 성장주를 눌렀다. <strong>다우는 장중 5만선을 하회</strong>했다.</div>
+    <div class="tldr-item">② 섹터는 <strong>에너지만 홀로 강세(+1.3%)</strong>였고 <strong>기술·커뮤니케이션서비스가 약세</strong>를 주도했다 — 반도체는 중국 수출통제·AI 투자 지속성 논란이 겹쳐 <strong>필라델피아 반도체 지수가 −1% 넘게</strong> 밀렸다.</div>
+    <div class="tldr-item">③ 오늘 국내 장은 <strong>메모리(HBM)·장비 수출 리스크</strong>가 변수다 — 수출통제법이 발효를 앞둔 데다 SK하이닉스의 美 장비 반입 라이선스가 12/31 만료돼, 삼성전자·SK하이닉스의 전이 여부가 방향을 가른다.</div>
+  </div>
+  <details class="en-abstract">
+    <summary><span class="ena-t">🌐 English Summary</span><span class="ena-s">EN brief</span></summary>
+    <div class="inner" lang="en">
+      <p><strong>Wall Street fell for a third straight session on Dec 30, 2026.</strong> The S&amp;P 500 slid 0.80% to 7,333.97, the Nasdaq 0.79% to 24,739.44 and the Dow 0.90% to 50,000.68, briefly dipping below 50,000. Hawkish FOMC minutes — in which almost all officials saw further rate hikes as likely appropriate — and a 10-year Treasury yield above 5% weighed on growth stocks.</p>
+      <p>Energy was the lone clear gainer (+1.3%), while technology and communication services led the decline. Semiconductors drove the weakness, with the chip group down more than 1% as China export curbs, AI-spending sustainability doubts and rising yields converged. Nvidia, Micron and Broadcom led chip losses.</p>
+      <p>For Korea, the read-through runs through memory/HBM: the Export Control Modernization Act is set to take effect and SK hynix's US equipment licenses expire Dec 31, keeping Samsung Electronics and SK hynix in focus at today's open.</p>
+      <p class="ena-note">Figures follow the Korean original.</p>
+    </div>
+  </details>
+</section>
+
+<section>
+  <h2><span class="idx">2</span>간밤 뉴욕 마감 — 매파 의사록·5% 금리가 누른 하루</h2>
+  <p class="lead">연말 '산타 랠리' 기대가 식으며 3거래일 연속 하락. 12/30 공개된 <strong>FOMC 의사록</strong>이 매파적으로 해석됐고, 미 10년물이 5%를 넘어서며 밸류에이션 부담을 키웠다. 섹터는 <strong>에너지만 홀로 강세</strong>, 기술·커뮤니케이션서비스가 약세를 주도했다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>지수 / 지표</th><th class="num">12/30 종가</th><th class="num">전일 대비</th><th>메모</th></tr></thead>
+    <tbody>
+      <tr><td><strong>S&amp;P 500</strong></td><td class="num">7,333.97</td><td class="num"><span class="down">−0.80%</span></td><td>3거래일 연속 하락<span class="evd"><button type="button" aria-expanded="false">근거1</button><span class="evd-pop"><span class="evd-src">미 증시 마감 · Business Upturn / BNN Bloomberg (2026-12-30)</span><span class="evd-sum">12/30(수) 뉴욕 3대 지수 동반 하락 — S&amp;P 500 <strong>7,333.97(−0.80%)</strong>, 다우 <strong>50,000.68(−0.90%)</strong>, 나스닥 <strong>24,739.44(−0.79%)</strong>. 연말 산타 랠리 기대가 식으며 <strong>3거래일 연속</strong> 하락.</span><a href="https://businessupturn.com/usa/money/us-markets/us-stocks-fall-across-the-board-as-2026-draws-to-a-close/" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>나스닥 종합</strong></td><td class="num">24,739.44</td><td class="num"><span class="down">−0.79%</span></td><td>반도체·기술 약세</td></tr>
+      <tr><td><strong>다우 산업</strong></td><td class="num">50,000.68</td><td class="num"><span class="down">−0.90%</span></td><td>장중 5만선 하회<span class="evd"><button type="button" aria-expanded="false">근거2</button><span class="evd-pop"><span class="evd-src">다우 5만선 · Star-Advertiser (2026-12-30)</span><span class="evd-sum">"다우, AI 트레이드 의구심에 5만선 하회" — 간밤 세션에서 다우가 장중 50,000선을 내줬고 종가도 <strong>50,000.68</strong>에 턱걸이. AI·반도체 밸류에이션 재점검이 배경.</span><a href="https://www.staradvertiser.com/2026/12/30/breaking-news/dow-drops-below-50000-as-ai-trade-faces-fresh-doubts/" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td>FOMC 의사록 (12월 회의)</td><td class="num"><span class="down">매파</span></td><td class="num">12/30 공개</td><td>"거의 모든 위원 추가 인상 적절"<span class="evd"><button type="button" aria-expanded="false">근거3</button><span class="evd-pop"><span class="evd-src">FOMC 의사록 · Unbiased Headlines / Kiplinger (2026-12-30)</span><span class="evd-sum">12월 회의 의사록: "<strong>거의 모든 참가자가 추가 금리 인상이 적절</strong>하다고 판단". 18명 중 17명이 2027년 말까지 최소 2회 추가 인상을 전망, 인하는 논의되지 않음. 12월 회의에서 FFR을 25bp 올려 <strong>4.00~4.25%</strong>로 상향. CME 페드워치 기준 1월 인상 확률 약 85%.</span><a href="https://unbiasedheadlines.com/article/fed-minutes-almost-all-officials-see-more-rate-hikes-and-a-couple-weighed-50" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td>미 국채 10년물</td><td class="num">≈5.08%</td><td class="num">5% 상회</td><td>의사록 전후 5.1% 부근까지</td></tr>
+      <tr><td>미 국채 2년물</td><td class="num">≈4.85%</td><td class="num">—</td><td>정책금리 기대 반영</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>해석.</strong> 하락의 방아쇠는 <strong>금리</strong>였다. 12/30 공개된 FOMC 의사록이 "거의 모든 위원이 추가 인상을 적절하다고 봤다"는 매파 기조를 드러냈고, 미 10년물이 <span class="down">5%를 넘어서며</span> 최근 수주 내 최고 수준으로 올라섰다. 금리 상단이 높아질수록 멀티플이 높은 성장·AI 관련주의 할인 부담이 커진다. 연말 '산타 랠리' 기대가 꺾이며 <strong>3거래일 연속 하락</strong>으로 이어졌다.</p>
+      <p><strong>섹터.</strong> <strong>에너지(XLE)가 +1.3%로 홀로 앞장</strong>서며 이틀 연속 섹터 선두를 지켰고, 소재·헬스케어가 소폭 플러스로 방어적이었다. 반면 <strong>기술(XLK)이 반도체 약세로 −0.6%대</strong>, 커뮤니케이션서비스가 약세를 주도했다.<span class="evd"><button type="button" aria-expanded="false">근거4</button><span class="evd-pop"><span class="evd-src">섹터 등락 · 마감 보도 집계 (2026-12-30)</span><span class="evd-sum">에너지(XLE) <strong>+1.3%</strong>로 선두, 소재(+0.2%)·헬스케어(+0.2%) 방어적. 부동산(−0.7%)·기술(−0.6%, 칩 약세)·커뮤니케이션서비스가 약세 주도. 2년물 4.85%·10년물은 장중 5.1%대까지.</span><a href="https://www.newsy-today.com/wall-street-falls-treasury-yields-rise-fed-rate-hike/" target="_blank" rel="noopener">원문 보기 ↗</a></span></span> 개별 종목의 당일 등락률은 매체별로 수치가 엇갈려(종가 vs 장중) 본문에서 제외하고, 방향과 YTD 성과 위주로 정리한다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">3</span>반도체·AI 다이버전스 — 메모리 vs 로직 vs 장비 <span class="chip cool h2-chip">국내 직결</span></h2>
+  <p class="lead">이날 지수 하락의 중심엔 반도체가 있었다. 필라델피아 반도체 지수가 <strong>−1% 넘게</strong> 밀렸고, 하락을 이끈 건 <strong>엔비디아·마이크론·브로드컴</strong>이었다. 다만 '칩 전체 붕괴'라기보다 중국 수출통제·AI 투자 지속성·금리라는 공통 악재 위에서 <strong>메모리·로직·장비가 결이 달랐다</strong>. 국내 삼성·하이닉스와 직결되는 부분이라 하위로 갈라 본다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>하위 섹터</th><th>간밤 방향</th><th>2026 YTD (12/29 기준)</th><th>국내 직결 포인트</th></tr></thead>
+    <tbody>
+      <tr><td><strong>메모리</strong> (MU·SNDK)</td><td><span class="down">하락 주도</span></td><td>마이크론 <span class="up">+126%</span> · 샌디스크 <span class="up">+192%</span></td><td>중국 AI칩 제한 → <strong>HBM 수요 둔화 우려</strong>가 삼성·하이닉스로 직접 전이<span class="evd"><button type="button" aria-expanded="false">근거5</button><span class="evd-pop"><span class="evd-src">AI·메모리 2026 성과 · Benzinga (2026-12)</span><span class="evd-sum">2026년 AI 메모리 사이클의 명암 — <strong>샌디스크 +192%, 마이크론 약 +126%</strong>로 메모리가 올해 최대 승자군. 반면 <strong>SK하이닉스는 −30%</strong>로 부진. "AI=일괄 상승"이 아니라 종목·지역별 차별화가 컸다.</span><a href="https://www.benzinga.com/markets/tech/26/12/64498678/ai-memory-semiconductorb-2026" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></td></tr>
+      <tr><td><strong>로직·GPU</strong> (NVDA·AMD·AVGO)</td><td><span class="down">하락 주도</span></td><td>AMD <span class="up">+113%</span> · 엔비디아 <span class="down">−25.8%</span></td><td>대중 AI 가속기 수출 제한이 핵심 — GPU 수요가 HBM 수요를 끌어당기는 연결고리</td></tr>
+      <tr><td><strong>장비</strong> (ASML·AMAT·LRCX)</td><td><span class="down">정책 리스크</span></td><td>—</td><td>美 대중 반도체 <strong>장비 반입 라이선스 12/31 만료</strong> — SK하이닉스 등 국내 팹 영향</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note" style="margin-top:14px">
+    <strong>데이터 정직성.</strong> 간밤 개별 반도체주의 <strong>당일(12/30) 등락률</strong>은 매체별로 종가·장중 수치가 엇갈려 지어내지 않고 제외했다. 표의 <strong>YTD 성과는 12/29 기준</strong> 보도치, 방향(하락 주도)은 다수 매체가 일치한 정성 신호다. 미 증시 지수 종가는 공개 마감 보도 기준이며, 토스 실시간 시세로 교차확인을 권한다.
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="prose">
+      <p><strong>왜 중요한가.</strong> 간밤 반도체 약세의 뿌리는 <strong>세 갈래</strong>다 — ① 의회를 통과한 <strong>수출통제현대화법(Export Control Modernization Act)</strong>이 대중 AI칩 수출을 더 조이고(대통령 서명·거부 없이 발효 예정), ② AI 인프라 투자의 지속성에 대한 의구심, ③ 5%를 넘은 금리. 로직(엔비디아·AMD)에 대한 대중 제한은 그 칩에 실리는 <strong>HBM 수요로 전이</strong>되기 때문에, 메모리 비중이 큰 <strong>삼성전자·SK하이닉스에 직접적인 read-through</strong>가 된다.<span class="evd"><button type="button" aria-expanded="false">근거6</button><span class="evd-pop"><span class="evd-src">수출통제·칩 약세 · Kotak Neo / Korea 보도 (2026-12)</span><span class="evd-sum">수출통제현대화법이 의회를 통과(대통령 서명·거부 없이 발효 예정). 중국의 엔비디아 AI 프로세서 접근 제한이 거기 탑재되는 <strong>HBM 수요를 줄일 수 있다</strong>는 우려가 한국 메모리 제조사에 부담. 일부 업체의 <strong>美 장비 반입 연간 라이선스가 12/31 만료</strong>.</span><span class="evd-nolink">원문 링크 미확정 — 다수 매체 종합(확인된 상세는 근거7 참조)</span></span></span></p>
+      <p><strong>다만 균형도 있다.</strong> SK하이닉스는 차세대 <strong>8단 HBM4E 양산 개시</strong>를 알리며 AI 메모리 경쟁에서 입지 강화를 시도했다. 즉 정책·금리 역풍과 제품 사이클 상향이 맞물린 국면이라, "반도체를 한 덩어리로 보지 말라"는 관점이 유효하다.<span class="evd"><button type="button" aria-expanded="false">근거7</button><span class="evd-pop"><span class="evd-src">SK하이닉스 HBM4E 양산 · Korea 보도 (2026-12)</span><span class="evd-sum">SK하이닉스가 차세대 <strong>8단 HBM4E 양산을 시작</strong>했다고 발표 — AI 메모리 시장 주도권 강화 목적. 수출통제·수요 우려와 별개로 제품 로드맵은 전진 중.</span><a href="https://www.koreatimes.co.kr/economy/20261228/kospi-slides-as-us-chip-export-curbs-fuel-trade-fears" target="_blank" rel="noopener">원문 보기 ↗</a></span></span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">4</span>매크로 스냅샷 — 금리·환율·정책</h2>
+  <p class="lead">한국은행 ECOS(기준금리·원/달러)·미 FRED(미 금리·달러지수) 기준. <strong>데이터 기준일을 함께 표기</strong>한다 — 소스별 확정 시점이 달라, 스테일 여부가 보이도록 하는 것이 원칙이다.</p>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>지표</th><th class="num">값</th><th class="num">직전</th><th>기준일 · 출처</th></tr></thead>
+    <tbody>
+      <tr><td><strong>원/달러</strong></td><td class="num">1,332.80원</td><td class="num">1,336.70원</td><td>12/31 · ECOS <span class="down">(원화 강세 3.9원)</span></td></tr>
+      <tr><td><strong>한국 기준금리</strong></td><td class="num">3.25%</td><td class="num">동결</td><td>12월 · ECOS</td></tr>
+      <tr><td><strong>미 기준금리 (FFR)</strong></td><td class="num">4.00~4.25%</td><td class="num">+25bp</td><td>12월 FOMC · 의사록 공개 12/30</td></tr>
+      <tr><td><strong>미 10년물 (FRED 확정)</strong></td><td class="num">5.04%</td><td class="num">—</td><td>스냅샷 · FRED DGS10</td></tr>
+      <tr><td>미 10년물 (12/30 마감 보도)</td><td class="num">≈5.08%</td><td class="num">5% 상회</td><td>12/30 · 마감 보도(장중 5.1%대)</td></tr>
+      <tr><td><strong>달러지수</strong></td><td class="num">125.37</td><td class="num">—</td><td>스냅샷 · FRED</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note cool" style="margin-top:14px">
+    <strong>읽는 법.</strong> FRED 일일 시계열은 확정에 하루가량 시차가 있어 <strong>10년물이 표에 두 값</strong>으로 보인다 — 스냅샷 확정치(5.04%)와 12/30 마감 보도치(≈5.08%, 장중 5.1%대). 시황 해석엔 간밤 보도치를, 매크로 추세엔 FRED 확정치를 쓴다. 정책 측면에선 <strong>인하가 아니라 추가 인상</strong>이 기본 시나리오라는 점(1월 인상 확률 약 85%)이 금리 상단을 떠받친다. 환율은 원화가 소폭 강세로, 외국인 수급엔 우호적 방향이다.
+  </div>
+</section>
+
+<section>
+  <h2><span class="idx">5</span>오늘(12/31) 국내 장 시사점 <span class="chip h2-chip">연말·반도체 경계</span></h2>
+  <div class="card">
+    <div class="prose">
+      <p><strong>한 문장.</strong> 간밤 뉴욕은 매파 의사록·5% 금리·반도체 약세로 3거래일 연속 밀렸고, <strong>중국 수출통제發 HBM 수요 우려</strong>가 더해져 <strong>삼성전자·SK하이닉스가 이 신호를 얼마나 반영하느냐</strong>가 오늘(연말 마지막 거래일)의 핵심이다.</p>
+      <p><strong>맥락.</strong> 매크로 스냅샷상 전일(12/29) 국내 지수는 <strong>코스피 5,238.44(<span class="up">+1.93%</span>)·코스닥 761.80(<span class="up">+3.27%</span>)</strong>로 강했다(확정치).<span class="evd"><button type="button" aria-expanded="false">근거8</button><span class="evd-pop"><span class="evd-src">KR 지수 스냅샷 · ECOS/집계 (2026-12-29 확정치)</span><span class="evd-sum">전일 국내 지수 확정치: <strong>코스피 5,238.44(+1.93%)</strong>, <strong>코스닥 761.80(+3.27%)</strong>. 원/달러 1,332.80원(전일 1,336.70). 수출통제 우려 속에서도 지수는 연말 강세를 유지.</span><span class="evd-nolink">build_briefing 스냅샷 집계 — 원문 링크 없음</span></span></span> 다만 12월 내내 <strong>미 대중 칩 수출통제</strong>가 외국인 수급을 흔들어, 삼성전자·SK하이닉스가 수차례 급락한 바 있다. 수출통제현대화법 발효가 임박했고 <strong>SK하이닉스의 美 장비 반입 라이선스가 오늘(12/31) 만료</strong>되는 일정이 겹쳐, 간밤 미 반도체 약세는 반등 지속에 부담이다. 개별 KR 종목의 12/30 정확한 등락률은 매체별로 엇갈려 본문에서 제외했다.</p>
+      <p><strong>체크포인트.</strong> ① 삼성전자·SK하이닉스가 간밤 엔비디아·마이크론 하락과 <strong>HBM 수출 리스크</strong>를 개장 갭·초반 거래대금으로 얼마나 반영하는지, ② SK하이닉스 <strong>HBM4E 양산 개시</strong> 같은 제품 사이클 호재가 정책 역풍을 상쇄하는지, ③ 원/달러 원화 강세에 <strong>외국인 순매수</strong>가 실제로 붙는지, ④ 5%를 넘은 미 금리·매파 의사록이 이어질 <strong>1월 FOMC(26~27일)</strong> 경계심으로 연말 위험선호를 제약하는지.</p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:16px">
+    <strong>주의.</strong> 본 브리핑은 국내 장 시작 전(오전 6시대) 조회 기준으로, 간밤 미 증시 마감·매크로 스냅샷을 정리한 것이다. 개별 종목 등락은 공개 마감 보도에 기반하며 개장 후 실제 흐름은 다를 수 있다. 특정 종목의 매수·매도를 권유하지 않는다.
+  </div>
+</section>
+
+<footer>
+  <strong>출처 — 본문의 근거N 팝업과 번호가 같다.</strong>
+  <div class="srclist">
+  <span>근거1 미 증시 3대 지수 12/30 마감(S&amp;P 7,333.97 −0.80% 등)·3거래일 연속 하락 — <a href="https://businessupturn.com/usa/money/us-markets/us-stocks-fall-across-the-board-as-2026-draws-to-a-close/">Business Upturn</a>, <a href="https://www.bnnbloomberg.ca/investing/investor-outlook/2026/12/30/us-stocks-slide-for-third-straight-day-as-wall-street-rounds-out-final-days-of-trading-in-2026/">BNN Bloomberg</a></span>
+  <span>근거2 다우 5만선 하회·AI 트레이드 의구심 — <a href="https://www.staradvertiser.com/2026/12/30/breaking-news/dow-drops-below-50000-as-ai-trade-faces-fresh-doubts/">Star-Advertiser</a></span>
+  <span>근거3 FOMC 의사록 매파(거의 모든 위원 추가 인상·1월 85%) — <a href="https://unbiasedheadlines.com/article/fed-minutes-almost-all-officials-see-more-rate-hikes-and-a-couple-weighed-50">Unbiased Headlines</a>, <a href="https://www.kiplinger.com/investing/live/december-fed-meeting-2026-updates-and-commentary">Kiplinger</a></span>
+  <span>근거4 섹터 등락(에너지 +1.3%·기술 −0.6%)·국채금리 — <a href="https://www.newsy-today.com/wall-street-falls-treasury-yields-rise-fed-rate-hike/">Newsy Today</a></span>
+  <span>근거5 2026 AI·메모리 성과(샌디스크 +192%·마이크론 +126%·SK하이닉스 −30%) — <a href="https://www.benzinga.com/markets/tech/26/12/64498678/ai-memory-semiconductorb-2026">Benzinga</a></span>
+  <span>근거6 반도체 약세 동인(수출통제·AI 투자·금리)·HBM 수요 우려 — 다수 매체 종합(<a href="https://www.koreatimes.co.kr/economy/20261228/kospi-slides-as-us-chip-export-curbs-fuel-trade-fears">Korea Times</a> 포함)</span>
+  <span>근거7 SK하이닉스 8단 HBM4E 양산 개시 — <a href="https://www.koreatimes.co.kr/economy/20261228/kospi-slides-as-us-chip-export-curbs-fuel-trade-fears">Korea Times</a></span>
+  <span>근거8 전일(12/29) 국내 지수 확정치(코스피 5,238.44 등) — build_briefing 스냅샷 집계</span>
+  </div>
+  데이터 출처: 토스증권 Open API(미 ETF·시세), 미 마감 공개 보도, 한국은행 ECOS(기준금리·원/달러), 미 FRED(미 10년물·달러지수). 2026-12-31 오전 조회 기준(전일 12/30 미 증시 마감 반영). 각 지표는 소스별 확정 시점(기준일)을 표기했다. <strong>작성·발간: 2026-12-31 06:00 KST</strong>.<br>
+  본 자료는 개인 학습·정보 제공용이며 특정 종목의 매수·매도를 권유하지 않는다. 투자 판단과 그 결과의 책임은 투자자 본인에게 있다.
+</footer>
+
+</div>
+<script>
+(function () {
+  let open = null;
+  function close() { if (!open) return; open.classList.remove("on"); open.querySelector("button").setAttribute("aria-expanded", "false"); open = null; }
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest(".evd > button");
+    if (btn) { const host = btn.parentElement; if (open === host) { close(); return; } close(); open = host; host.classList.add("on"); btn.setAttribute("aria-expanded", "true");
+      const pop = host.querySelector(".evd-pop"), r = btn.getBoundingClientRect(); pop.style.left = "0px"; pop.style.top = "0px";
+      const pw = pop.offsetWidth, ph = pop.offsetHeight; const x = Math.min(Math.max(8, r.left), window.innerWidth - pw - 8); let y = r.bottom + 8; if (y + ph > window.innerHeight - 8) y = r.top - ph - 8;
+      pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
+    } else if (!e.target.closest(".evd-pop")) close();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  window.addEventListener("scroll", close, true);
+})();
+</script>
+<script data-goatcounter="https://nextiar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
